@@ -1,0 +1,8 @@
+services:
+  migrate:
+    image: nimbusdesk-hw3:local
+    environment:
+      DATABASE_URL: postgresql+asyncpg://postgres:${POSTGRES_PASSWORD}@postgres/nimbus
+      AGENT_PASSWORD: ${AGENT_PASSWORD}
+      DOMAIN_PASSWORD: ${DOMAIN_PASSWORD}
+    command: alembic upgrade head

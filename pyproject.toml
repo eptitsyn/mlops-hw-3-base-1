@@ -1,0 +1,16 @@
+[project]
+name = "nimbusdesk"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+ "fastapi", "uvicorn", "httpx", "sqlalchemy[asyncio]", "asyncpg", "aiosqlite", "alembic",
+ "hydra-core", "pydantic-ai-slim[openai]>=1.40,<2", "qdrant-client>=1.15,<1.17",
+ "opentelemetry-sdk", "opentelemetry-exporter-otlp-proto-http",
+ "typer", "rich", "tokenizers", "onnxruntime", "huggingface-hub", "numpy"
+]
+[dependency-groups]
+dev = ["pytest", "pytest-asyncio", "ruff"]
+[tool.pytest.ini_options]
+asyncio_default_fixture_loop_scope = "function"
+asyncio_mode = "auto"
+pythonpath = ["."]

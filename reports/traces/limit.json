@@ -1,0 +1,205 @@
+{
+  "request_id": "c759fadebee34490862a80fd9c738123",
+  "ttft": null,
+  "config": {
+    "model": "gpt-4o-mini",
+    "temperature": 0.0,
+    "deadline": 60,
+    "timeout": 18,
+    "concurrency": 8,
+    "calls": 6,
+    "tools": 8,
+    "repeat": 2,
+    "input_tokens": 64000,
+    "output_tokens": 1536,
+    "context": 32768,
+    "chunk": 256,
+    "overlap": 32,
+    "top": 5,
+    "pool": 15,
+    "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "index": "e5-v1",
+    "prompt": "v1",
+    "hybrid": false,
+    "name": "baseline",
+    "prompt_hash": "5a09f41e5da3df5151da203e6bb241203e6014ff8602c8b12357b73840a8722c",
+    "actual_model": "function::loop"
+  },
+  "request_digest": "e4af7c12d115a8a95615a2f634102914d1cb7af7cf1e4cef8ed632dbff442f86",
+  "trace_id": "2bea3f5799ba1e7aa77b3a355a2f7f63",
+  "stages": [
+    {
+      "stage": "history",
+      "seconds": 0.0014747920213267207
+    },
+    {
+      "stage": "memory",
+      "seconds": 0.0006770000327378511
+    },
+    {
+      "stage": "stream",
+      "error": "UsageLimitExceeded",
+      "seconds": 0.014173957984894514
+    },
+    {
+      "stage": "model",
+      "attempt": 0,
+      "preflight_bytes": 3769,
+      "first_fragment": 0.00032308301888406277,
+      "model": "function::loop",
+      "temperature": 0.0,
+      "prompt": "v1",
+      "started_at": 440773.003692958,
+      "input": 50,
+      "output": 1,
+      "seconds": 0.0005128749762661755
+    },
+    {
+      "stage": "http",
+      "path": "/account",
+      "attempt": 0,
+      "status": 200,
+      "seconds": 0.0015279590152204037
+    },
+    {
+      "stage": "model",
+      "attempt": 0,
+      "preflight_bytes": 6411,
+      "first_fragment": 0.00038400001358240843,
+      "model": "function::loop",
+      "temperature": 0.0,
+      "prompt": "v1",
+      "started_at": 440773.007483583,
+      "input": 50,
+      "output": 1,
+      "seconds": 0.0005516670062206686
+    },
+    {
+      "stage": "http",
+      "path": "/account",
+      "attempt": 0,
+      "status": 200,
+      "seconds": 0.0015157499583438039
+    },
+    {
+      "stage": "model",
+      "attempt": 0,
+      "preflight_bytes": 9053,
+      "first_fragment": 0.00028783397283405066,
+      "model": "function::loop",
+      "temperature": 0.0,
+      "prompt": "v1",
+      "started_at": 440773.011338416,
+      "input": 50,
+      "output": 1,
+      "seconds": 0.0004240840207785368
+    },
+    {
+      "stage": "persist",
+      "seconds": 0.001965667004697025
+    }
+  ],
+  "calls": [
+    {
+      "stage": "model",
+      "attempt": 0,
+      "preflight_bytes": 3769,
+      "first_fragment": 0.00032308301888406277,
+      "model": "function::loop",
+      "temperature": 0.0,
+      "prompt": "v1",
+      "started_at": 440773.003692958,
+      "input": 50,
+      "output": 1,
+      "seconds": 0.0005128749762661755
+    },
+    {
+      "stage": "model",
+      "attempt": 0,
+      "preflight_bytes": 6411,
+      "first_fragment": 0.00038400001358240843,
+      "model": "function::loop",
+      "temperature": 0.0,
+      "prompt": "v1",
+      "started_at": 440773.007483583,
+      "input": 50,
+      "output": 1,
+      "seconds": 0.0005516670062206686
+    },
+    {
+      "stage": "model",
+      "attempt": 0,
+      "preflight_bytes": 9053,
+      "first_fragment": 0.00028783397283405066,
+      "model": "function::loop",
+      "temperature": 0.0,
+      "prompt": "v1",
+      "started_at": 440773.011338416,
+      "input": 50,
+      "output": 1,
+      "seconds": 0.0004240840207785368
+    }
+  ],
+  "tools": [
+    {
+      "name": "get_account",
+      "args": "{}",
+      "id": "pyd_ai_c2409c31a9e54e3ba23e08f88d412718",
+      "start": 440773.004783875,
+      "seconds": 0.0018793749623000622,
+      "valid": true
+    },
+    {
+      "name": "get_account",
+      "args": "{}",
+      "id": "pyd_ai_6120e63fdec742db9c634fc313cfe100",
+      "start": 440773.008656458,
+      "seconds": 0.0018432919750921428,
+      "valid": true
+    },
+    {
+      "name": "get_account",
+      "args": "{}",
+      "id": "pyd_ai_1049996f640f4d3689a94f811dac46e8",
+      "start": 440773.012443375
+    }
+  ],
+  "input": 150,
+  "output": 3,
+  "context": {
+    "question": "Тариф?",
+    "history": [],
+    "memory": [],
+    "draft": null
+  },
+  "pricing": {
+    "INPUT_USD_PER_MILLION": null,
+    "OUTPUT_USD_PER_MILLION": null,
+    "PRICE_DATE": null,
+    "PRICE_SOURCE": null
+  },
+  "results": [
+    {
+      "tenant_id": "aurora",
+      "name": "Aurora",
+      "plan": "Team",
+      "region": "eu",
+      "storage_used_gib": 480,
+      "storage_limit_gib": 500
+    },
+    {
+      "tenant_id": "aurora",
+      "name": "Aurora",
+      "plan": "Team",
+      "region": "eu",
+      "storage_used_gib": 480,
+      "storage_limit_gib": 500
+    }
+  ],
+  "cost_usd": null,
+  "usage_source": "scripted estimate",
+  "cost_status": "missing usage or pricing",
+  "retries": 0,
+  "status": "limit_exceeded",
+  "total": 0.021750040992628783
+}

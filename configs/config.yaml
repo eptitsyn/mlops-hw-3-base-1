@@ -1,0 +1,24 @@
+defaults:
+  - _self_
+hydra:
+  job:
+    chdir: false
+model: qwen/qwen3.8-omni-flash
+temperature: 0.0
+deadline: 60
+timeout: 18
+concurrency: 8
+calls: 6
+tools: 8
+repeat: 2
+input_tokens: 64000
+output_tokens: 1536
+context: 32768
+chunk: 256
+overlap: 32
+top: 5
+pool: 15
+revision: 614241f622f53c4eeff9890bdc4f31cfecc418b3
+index: e5-v1
+prompt: v1
+hybrid: false

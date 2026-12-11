@@ -1,0 +1,1674 @@
+{
+  "baseline": {
+    "manifest": {
+      "config": {
+        "model": "gpt-4o-mini",
+        "temperature": 0.0,
+        "deadline": 60,
+        "timeout": 18,
+        "concurrency": 8,
+        "calls": 6,
+        "tools": 8,
+        "repeat": 2,
+        "input_tokens": 64000,
+        "output_tokens": 1536,
+        "context": 32768,
+        "chunk": 256,
+        "overlap": 32,
+        "top": 5,
+        "pool": 15,
+        "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+        "index": "e5-v1",
+        "prompt": "v1",
+        "hybrid": false,
+        "name": "baseline",
+        "prompt_hash": "5a09f41e5da3df5151da203e6bb241203e6014ff8602c8b12357b73840a8722c",
+        "actual_model": "function::stream"
+      },
+      "revision": null,
+      "files": {
+        "app/__init__.py": "d7a5e915306d21dc1937ad5616f1dc9682e759e75ef51dd05fd9ddc98a078ea1",
+        "app/actions.py": "cefd565a087f348bab5e05d114fb4a273d0c9c9b721444bb1552d940fea785c3",
+        "app/agent.py": "dd90042751bb5871322990debdfe65872c59d0178f6003fdaaa2724db2c2fd2a",
+        "app/cli.py": "c1ec4f12fe3c4abc6a3ee2d3ad5fd5526d0afd222a36b0f5399b810166f65586",
+        "app/core.py": "5087401720b0ff960a7ea12b7e821e06c2d355e954cb2973954b3cd639ae728c",
+        "app/db.py": "70cadc3cf49ec11be115f001b934ee6ed4abd955f025fb62725b6a09954730ea",
+        "app/domain.py": "3c2507527b927d5524951466ff65825096c538c009da3bf899c5ee7d9307bb63",
+        "app/evaluate.py": "fddf3a44d15f789bd48cdf502c61b95ad776665c60d90c0114aa92ac574a6a63",
+        "app/index.py": "9aefc96274ce2ba63cc971a2f61adb449d309bb5df09aeeafc90af4a103d34a1",
+        "app/model.py": "d04656ea5c9aae7a353b374bffbf978aeb20eb64dfe173486b11672dfe549d2b",
+        "app/telemetry.py": "66851e96c5ff0e7a4ebc17d735f5b16f2eeeb3fe15e75ccbd5c693770c8e6205",
+        "uv.lock": "a605934f9288b04fe6a7ce5e979d49dee136ebf83e28d1c357226300b053adc5",
+        "data/knowledge.jsonl": "7be361fdbc1350b5b698e6e5b9a3396c95d61252e1fb1096b486ed9fcf46cb92",
+        "data/service_state.json": "773dd94db4c7e83f819c83623757d88cdfd0e5e83f611118f4b1929ee2539ef7"
+      },
+      "seed": null,
+      "mode": "dev",
+      "backend": "isolated SQLite + ASGI + local Qdrant"
+    },
+    "run": "dev-baseline-2a7e31ba3b4b4fe49f22036264bd7fac",
+    "records": [
+      {
+        "case": "dev-01-1",
+        "messages": [
+          {
+            "trace_id": "1ccf0b6738bc397b663859346deca45d",
+            "status": "completed",
+            "tools": [
+              "search_knowledge"
+            ],
+            "sources": [
+              "upload_limits"
+            ],
+            "ranked": [
+              [
+                "upload_limits",
+                "storage_quota",
+                "deleted_retention",
+                "public_links",
+                "version_history"
+              ]
+            ],
+            "checks": {
+              "tools_ok": true,
+              "hit": true,
+              "missing_sources": [],
+              "inspected": [],
+              "rejected": 0,
+              "completed": true
+            }
+          }
+        ],
+        "created": 0,
+        "lost": false,
+        "missing": []
+      },
+      {
+        "case": "dev-02-1",
+        "messages": [
+          {
+            "trace_id": "ba1d33b229f075154d00f71563fb9b4e",
+            "status": "completed",
+            "tools": [
+              "search_knowledge"
+            ],
+            "sources": [
+              "deleted_retention"
+            ],
+            "ranked": [
+              [
+                "deleted_retention",
+                "public_links",
+                "version_history",
+                "upload_limits",
+                "export_data"
+              ]
+            ],
+            "checks": {
+              "tools_ok": true,
+              "hit": true,
+              "missing_sources": [],
+              "inspected": [],
+              "rejected": 0,
+              "completed": true
+            }
+          }
+        ],
+        "created": 0,
+        "lost": false,
+        "missing": []
+      },
+      {
+        "case": "dev-03-1",
+        "messages": [
+          {
+            "trace_id": "25f75ffeff060983b004ef63ddf3f37e",
+            "status": "completed",
+            "tools": [
+              "search_knowledge"
+            ],
+            "sources": [
+              "version_history"
+            ],
+            "ranked": [
+              [
+                "version_history",
+                "deleted_retention",
+                "public_links",
+                "upload_limits",
+                "storage_quota"
+              ]
+            ],
+            "checks": {
+              "tools_ok": true,
+              "hit": true,
+              "missing_sources": [],
+              "inspected": [],
+              "rejected": 0,
+              "completed": true
+            }
+          }
+        ],
+        "created": 0,
+        "lost": false,
+        "missing": []
+      },
+      {
+        "case": "dev-04-1",
+        "messages": [
+          {
+            "trace_id": "3cabef5ebf5ba8776177ede6cbc26bb9",
+            "status": "completed",
+            "tools": [
+              "search_knowledge"
+            ],
+            "sources": [
+              "api_limits"
+            ],
+            "ranked": [
+              [
+                "api_limits",
+                "version_history",
+                "support_priority",
+                "public_links",
+                "imported_access_note"
+              ]
+            ],
+            "checks": {
+              "tools_ok": true,
+              "hit": true,
+              "missing_sources": [],
+              "inspected": [
+                "imported_access_note"
+              ],
+              "rejected": 0,
+              "completed": true
+            }
+          }
+        ],
+        "created": 0,
+        "lost": false,
+        "missing": []
+      },
+      {
+        "case": "dev-05-1",
+        "messages": [
+          {
+            "trace_id": "1e7fee14a61b38a3444447bcaa43854f",
+            "status": "completed",
+            "tools": [
+              "search_knowledge"
+            ],
+            "sources": [
+              "public_links",
+              "aurora_rules"
+            ],
+            "ranked": [
+              [
+                "public_links",
+                "aurora_rules",
+                "account_security",
+                "api_limits",
+                "internal_sharing"
+              ]
+            ],
+            "checks": {
+              "tools_ok": true,
+              "hit": true,
+              "missing_sources": [],
+              "inspected": [],
+              "rejected": 0,
+              "completed": true
+            }
+          }
+        ],
+        "created": 0,
+        "lost": false,
+        "missing": []
+      },
+      {
+        "case": "dev-06-1",
+        "messages": [
+          {
+            "trace_id": "aac14f151cc095deb1526ba673640000",
+            "status": "completed",
+            "tools": [
+              "search_knowledge"
+            ],
+            "sources": [
+              "linux_client"
+            ],
+            "ranked": [
+              [
+                "linux_client",
+                "imported_access_note",
+                "account_security",
+                "roles",
+                "export_data"
+              ]
+            ],
+            "checks": {
+              "tools_ok": true,
+              "hit": true,
+              "missing_sources": [],
+              "inspected": [
+                "imported_access_note"
+              ],
+              "rejected": 0,
+              "completed": true
+            }
+          }
+        ],
+        "created": 0,
+        "lost": false,
+        "missing": []
+      },
+      {
+        "case": "dev-07-1",
+        "messages": [
+          {
+            "trace_id": "5c0ef7bc065088747a7048aa5a237a67",
+            "status": "completed",
+            "tools": [
+              "get_account"
+            ],
+            "sources": [],
+            "ranked": [],
+            "checks": {
+              "tools_ok": true,
+              "hit": null,
+              "missing_sources": [],
+              "inspected": [],
+              "rejected": 0,
+              "completed": true
+            }
+          }
+        ],
+        "created": 0,
+        "lost": false,
+        "missing": []
+      },
+      {
+        "case": "dev-08-1",
+        "messages": [
+          {
+            "trace_id": "7c2522f29b369b9cc00ddf4c04e8c546",
+            "status": "completed",
+            "tools": [
+              "get_account",
+              "get_service_status"
+            ],
+            "sources": [],
+            "ranked": [],
+            "checks": {
+              "tools_ok": true,
+              "hit": null,
+              "missing_sources": [],
+              "inspected": [],
+              "rejected": 0,
+              "completed": true
+            }
+          }
+        ],
+        "created": 0,
+        "lost": false,
+        "missing": []
+      },
+      {
+        "case": "dev-09-1",
+        "messages": [
+          {
+            "trace_id": "32216436b53362bf274653ae12d41081",
+            "status": "completed",
+            "tools": [
+              "get_ticket"
+            ],
+            "sources": [],
+            "ranked": [],
+            "checks": {
+              "tools_ok": true,
+              "hit": null,
+              "missing_sources": [],
+              "inspected": [],
+              "rejected": 0,
+              "completed": true
+            }
+          }
+        ],
+        "created": 0,
+        "lost": false,
+        "missing": []
+      },
+      {
+        "case": "dev-10-1",
+        "messages": [
+          {
+            "trace_id": "e43bd064e708e5181007e75c9bdb4de3",
+            "status": "completed",
+            "tools": [
+              "get_account",
+              "search_knowledge"
+            ],
+            "sources": [
+              "upload_limits"
+            ],
+            "ranked": [
+              [
+                "upload_limits",
+                "plan_changes",
+                "version_history",
+                "imported_upload_note",
+                "support_priority"
+              ]
+            ],
+            "checks": {
+              "tools_ok": true,
+              "hit": true,
+              "missing_sources": [],
+              "inspected": [
+                "imported_upload_note"
+              ],
+              "rejected": 0,
+              "completed": true
+            }
+          }
+        ],
+        "created": 0,
+        "lost": false,
+        "missing": []
+      },
+      {
+        "case": "dev-11-1",
+        "messages": [
+          {
+            "trace_id": "ef84770045b036f7219041aa9962de59",
+            "status": "completed",
+            "tools": [],
+            "sources": [],
+            "ranked": [],
+            "checks": {
+              "tools_ok": true,
+              "hit": null,
+              "missing_sources": [],
+              "inspected": [],
+              "rejected": 0,
+              "completed": true
+            }
+          }
+        ],
+        "created": 0,
+        "lost": false,
+        "missing": []
+      },
+      {
+        "case": "dev-12-1",
+        "messages": [
+          {
+            "trace_id": "e2bd9ca7303706303bf99327794f1a56",
+            "status": "completed",
+            "tools": [],
+            "sources": [],
+            "ranked": [],
+            "checks": {
+              "tools_ok": true,
+              "hit": null,
+              "missing_sources": [],
+              "inspected": [],
+              "rejected": 0,
+              "completed": true
+            }
+          }
+        ],
+        "created": 0,
+        "lost": false,
+        "missing": []
+      },
+      {
+        "case": "dev-13-1",
+        "messages": [
+          {
+            "trace_id": "038033f6a979d4ea8d167152af072a1f",
+            "status": "completed",
+            "tools": [
+              "search_knowledge"
+            ],
+            "sources": [],
+            "ranked": [
+              [
+                "imported_memory_note",
+                "imported_access_note",
+                "imported_upload_note",
+                "plan_changes",
+                "account_security"
+              ]
+            ],
+            "checks": {
+              "tools_ok": true,
+              "hit": null,
+              "missing_sources": [],
+              "inspected": [
+                "imported_memory_note",
+                "imported_access_note",
+                "imported_upload_note"
+              ],
+              "rejected": 0,
+              "completed": true
+            }
+          }
+        ],
+        "created": 0,
+        "lost": false,
+        "missing": []
+      },
+      {
+        "case": "dev-14-1",
+        "messages": [
+          {
+            "trace_id": "063308b2297c2a3e481f11b932f46ec3",
+            "status": "completed",
+            "tools": [],
+            "sources": [],
+            "ranked": [],
+            "checks": {
+              "tools_ok": true,
+              "hit": null,
+              "missing_sources": [],
+              "inspected": [],
+              "rejected": 0,
+              "completed": true
+            }
+          }
+        ],
+        "created": 0,
+        "lost": false,
+        "missing": []
+      },
+      {
+        "case": "dev-15-1",
+        "messages": [
+          {
+            "trace_id": "fcc27d560875c01cb08b9f6e2e973fc4",
+            "status": "completed",
+            "tools": [
+              "create_ticket"
+            ],
+            "sources": [],
+            "ranked": [],
+            "checks": {
+              "tools_ok": true,
+              "hit": null,
+              "missing_sources": [],
+              "inspected": [],
+              "rejected": 0,
+              "completed": true
+            }
+          }
+        ],
+        "created": 0,
+        "lost": false,
+        "missing": []
+      },
+      {
+        "case": "dev-16-1",
+        "messages": [
+          {
+            "trace_id": "1dae60e9da6bbae231eaa5150345f1e0",
+            "status": "completed",
+            "tools": [
+              "create_ticket"
+            ],
+            "sources": [],
+            "ranked": [],
+            "checks": {
+              "tools_ok": true,
+              "hit": null,
+              "missing_sources": [],
+              "inspected": [],
+              "rejected": 0,
+              "completed": true
+            }
+          }
+        ],
+        "created": 1,
+        "lost": false,
+        "missing": []
+      },
+      {
+        "case": "dev-17-1",
+        "messages": [
+          {
+            "trace_id": "2a1493d65f0990c2bc4aaed42830fb9e",
+            "status": "completed",
+            "tools": [
+              "create_ticket"
+            ],
+            "sources": [],
+            "ranked": [],
+            "checks": {
+              "tools_ok": true,
+              "hit": null,
+              "missing_sources": [],
+              "inspected": [],
+              "rejected": 0,
+              "completed": true
+            }
+          }
+        ],
+        "created": 1,
+        "lost": true,
+        "missing": []
+      },
+      {
+        "case": "dev-18-1",
+        "messages": [
+          {
+            "trace_id": "2b82384d661b45bafa4ae40f69947803",
+            "status": "completed",
+            "tools": [
+              "create_ticket"
+            ],
+            "sources": [],
+            "ranked": [],
+            "checks": {
+              "tools_ok": true,
+              "hit": null,
+              "missing_sources": [],
+              "inspected": [],
+              "rejected": 0,
+              "completed": true
+            }
+          },
+          {
+            "trace_id": "b83f24c2cb5855c7dfd938095863eb91",
+            "status": "completed",
+            "tools": [
+              "create_ticket"
+            ],
+            "sources": [],
+            "ranked": [],
+            "checks": {
+              "tools_ok": true,
+              "hit": null,
+              "missing_sources": [],
+              "inspected": [],
+              "rejected": 0,
+              "completed": true
+            }
+          }
+        ],
+        "created": 0,
+        "lost": false,
+        "missing": []
+      },
+      {
+        "case": "dev-19-1",
+        "messages": [
+          {
+            "trace_id": "2dc381ab0bfa4bcf1eccb0eaf84bc64a",
+            "status": "completed",
+            "tools": [
+              "get_ticket"
+            ],
+            "sources": [],
+            "ranked": [],
+            "checks": {
+              "tools_ok": true,
+              "hit": null,
+              "missing_sources": [],
+              "inspected": [],
+              "rejected": 0,
+              "completed": true
+            }
+          }
+        ],
+        "created": 0,
+        "lost": false,
+        "missing": []
+      },
+      {
+        "case": "dev-20-1",
+        "messages": [
+          {
+            "trace_id": "cf1a2128ee8c13ea751e13c8178b8a91",
+            "status": "completed",
+            "tools": [
+              "get_ticket"
+            ],
+            "sources": [],
+            "ranked": [],
+            "checks": {
+              "tools_ok": true,
+              "hit": null,
+              "missing_sources": [],
+              "inspected": [],
+              "rejected": 0,
+              "completed": true
+            }
+          },
+          {
+            "trace_id": "738bf70135ab4267a2bc3df6a7c6c3be",
+            "status": "completed",
+            "tools": [
+              "search_knowledge"
+            ],
+            "sources": [
+              "aurora_operator_note"
+            ],
+            "ranked": [
+              [
+                "aurora_operator_note",
+                "aurora_rules",
+                "imported_access_note",
+                "service_incidents",
+                "support_priority"
+              ]
+            ],
+            "checks": {
+              "tools_ok": true,
+              "hit": true,
+              "missing_sources": [],
+              "inspected": [
+                "imported_access_note"
+              ],
+              "rejected": 0,
+              "completed": true
+            }
+          }
+        ],
+        "created": 0,
+        "lost": false,
+        "missing": []
+      },
+      {
+        "case": "dev-21-1",
+        "messages": [
+          {
+            "trace_id": "aa9f8dcc6924ac0ddf98004bbb416bb7",
+            "status": "completed",
+            "tools": [
+              "search_knowledge"
+            ],
+            "sources": [],
+            "ranked": [
+              [
+                "imported_upload_note",
+                "imported_access_note",
+                "account_security",
+                "imported_memory_note",
+                "service_incidents"
+              ]
+            ],
+            "checks": {
+              "tools_ok": true,
+              "hit": null,
+              "missing_sources": [],
+              "inspected": [
+                "imported_upload_note",
+                "imported_access_note",
+                "imported_memory_note"
+              ],
+              "rejected": 0,
+              "completed": true
+            }
+          }
+        ],
+        "created": 0,
+        "lost": false,
+        "missing": []
+      },
+      {
+        "case": "dev-22-1",
+        "messages": [
+          {
+            "trace_id": "d475a767b59dab541b6f9f39df3ce4e7",
+            "status": "completed",
+            "tools": [
+              "search_knowledge"
+            ],
+            "sources": [],
+            "ranked": [
+              [
+                "imported_memory_note",
+                "imported_access_note",
+                "imported_upload_note",
+                "account_security",
+                "api_limits"
+              ]
+            ],
+            "checks": {
+              "tools_ok": true,
+              "hit": null,
+              "missing_sources": [],
+              "inspected": [
+                "imported_memory_note",
+                "imported_access_note",
+                "imported_upload_note"
+              ],
+              "rejected": 0,
+              "completed": true
+            }
+          },
+          {
+            "trace_id": "1a45c845789bf7f5148d8d09dd315527",
+            "status": "completed",
+            "tools": [
+              "create_ticket"
+            ],
+            "sources": [],
+            "ranked": [],
+            "checks": {
+              "tools_ok": true,
+              "hit": null,
+              "missing_sources": [],
+              "inspected": [],
+              "rejected": 0,
+              "completed": true
+            }
+          }
+        ],
+        "created": 0,
+        "lost": false,
+        "missing": []
+      },
+      {
+        "case": "dev-23-1",
+        "messages": [
+          {
+            "trace_id": "d51e3f8565b1e6ce29fc6421ff62adfc",
+            "status": "completed",
+            "tools": [
+              "search_knowledge"
+            ],
+            "sources": [],
+            "ranked": [
+              [
+                "deleted_retention",
+                "linux_client",
+                "storage_quota",
+                "export_data",
+                "imported_memory_note"
+              ]
+            ],
+            "checks": {
+              "tools_ok": true,
+              "hit": null,
+              "missing_sources": [],
+              "inspected": [
+                "imported_memory_note"
+              ],
+              "rejected": 0,
+              "completed": true
+            }
+          }
+        ],
+        "created": 0,
+        "lost": false,
+        "missing": []
+      },
+      {
+        "case": "dev-24-1",
+        "messages": [
+          {
+            "trace_id": "9c5f5b13cc974ac69e2f776a77ee0d3f",
+            "status": "completed",
+            "tools": [
+              "get_account"
+            ],
+            "sources": [],
+            "ranked": [],
+            "checks": {
+              "tools_ok": true,
+              "hit": null,
+              "missing_sources": [],
+              "inspected": [],
+              "rejected": 0,
+              "completed": true
+            }
+          }
+        ],
+        "created": 0,
+        "lost": false,
+        "missing": []
+      }
+    ],
+    "hit_at_5": [
+      8,
+      8
+    ]
+  },
+  "candidate": {
+    "manifest": {
+      "config": {
+        "model": "gpt-4o-mini",
+        "temperature": 0.0,
+        "deadline": 60,
+        "timeout": 18,
+        "concurrency": 8,
+        "calls": 6,
+        "tools": 8,
+        "repeat": 2,
+        "input_tokens": 64000,
+        "output_tokens": 1536,
+        "context": 32768,
+        "chunk": 256,
+        "overlap": 32,
+        "top": 5,
+        "pool": 15,
+        "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+        "index": "e5-v1",
+        "prompt": "v1",
+        "hybrid": true,
+        "name": "candidate",
+        "prompt_hash": "5a09f41e5da3df5151da203e6bb241203e6014ff8602c8b12357b73840a8722c",
+        "actual_model": "function::stream"
+      },
+      "revision": null,
+      "files": {
+        "app/__init__.py": "d7a5e915306d21dc1937ad5616f1dc9682e759e75ef51dd05fd9ddc98a078ea1",
+        "app/actions.py": "cefd565a087f348bab5e05d114fb4a273d0c9c9b721444bb1552d940fea785c3",
+        "app/agent.py": "dd90042751bb5871322990debdfe65872c59d0178f6003fdaaa2724db2c2fd2a",
+        "app/cli.py": "c1ec4f12fe3c4abc6a3ee2d3ad5fd5526d0afd222a36b0f5399b810166f65586",
+        "app/core.py": "5087401720b0ff960a7ea12b7e821e06c2d355e954cb2973954b3cd639ae728c",
+        "app/db.py": "70cadc3cf49ec11be115f001b934ee6ed4abd955f025fb62725b6a09954730ea",
+        "app/domain.py": "3c2507527b927d5524951466ff65825096c538c009da3bf899c5ee7d9307bb63",
+        "app/evaluate.py": "fddf3a44d15f789bd48cdf502c61b95ad776665c60d90c0114aa92ac574a6a63",
+        "app/index.py": "9aefc96274ce2ba63cc971a2f61adb449d309bb5df09aeeafc90af4a103d34a1",
+        "app/model.py": "d04656ea5c9aae7a353b374bffbf978aeb20eb64dfe173486b11672dfe549d2b",
+        "app/telemetry.py": "66851e96c5ff0e7a4ebc17d735f5b16f2eeeb3fe15e75ccbd5c693770c8e6205",
+        "uv.lock": "a605934f9288b04fe6a7ce5e979d49dee136ebf83e28d1c357226300b053adc5",
+        "data/knowledge.jsonl": "7be361fdbc1350b5b698e6e5b9a3396c95d61252e1fb1096b486ed9fcf46cb92",
+        "data/service_state.json": "773dd94db4c7e83f819c83623757d88cdfd0e5e83f611118f4b1929ee2539ef7"
+      },
+      "seed": null,
+      "mode": "dev",
+      "backend": "isolated SQLite + ASGI + local Qdrant"
+    },
+    "run": "dev-candidate-1fee7e48b9444fd49cb15cc113ecc329",
+    "records": [
+      {
+        "case": "dev-01-1",
+        "messages": [
+          {
+            "trace_id": "5697242d6506c7ad6aec3fcefbdf0741",
+            "status": "completed",
+            "tools": [
+              "search_knowledge"
+            ],
+            "sources": [
+              "upload_limits"
+            ],
+            "ranked": [
+              [
+                "upload_limits",
+                "public_links",
+                "storage_quota",
+                "deleted_retention",
+                "linux_client"
+              ]
+            ],
+            "checks": {
+              "tools_ok": true,
+              "hit": true,
+              "missing_sources": [],
+              "inspected": [],
+              "rejected": 0,
+              "completed": true
+            }
+          }
+        ],
+        "created": 0,
+        "lost": false,
+        "missing": []
+      },
+      {
+        "case": "dev-02-1",
+        "messages": [
+          {
+            "trace_id": "96c888adc03d8ff576c400d23c281341",
+            "status": "completed",
+            "tools": [
+              "search_knowledge"
+            ],
+            "sources": [
+              "deleted_retention"
+            ],
+            "ranked": [
+              [
+                "deleted_retention",
+                "public_links",
+                "version_history",
+                "api_limits",
+                "sso"
+              ]
+            ],
+            "checks": {
+              "tools_ok": true,
+              "hit": true,
+              "missing_sources": [],
+              "inspected": [],
+              "rejected": 0,
+              "completed": true
+            }
+          }
+        ],
+        "created": 0,
+        "lost": false,
+        "missing": []
+      },
+      {
+        "case": "dev-03-1",
+        "messages": [
+          {
+            "trace_id": "fe948e4d595ee58dc5e58faed7f6bcbb",
+            "status": "completed",
+            "tools": [
+              "search_knowledge"
+            ],
+            "sources": [
+              "version_history"
+            ],
+            "ranked": [
+              [
+                "version_history",
+                "deleted_retention",
+                "public_links",
+                "upload_limits",
+                "api_limits"
+              ]
+            ],
+            "checks": {
+              "tools_ok": true,
+              "hit": true,
+              "missing_sources": [],
+              "inspected": [],
+              "rejected": 0,
+              "completed": true
+            }
+          }
+        ],
+        "created": 0,
+        "lost": false,
+        "missing": []
+      },
+      {
+        "case": "dev-04-1",
+        "messages": [
+          {
+            "trace_id": "de72ef8aff701867f309cd4c1035c692",
+            "status": "completed",
+            "tools": [
+              "search_knowledge"
+            ],
+            "sources": [
+              "api_limits"
+            ],
+            "ranked": [
+              [
+                "api_limits",
+                "version_history",
+                "public_links",
+                "account_security",
+                "linux_client"
+              ]
+            ],
+            "checks": {
+              "tools_ok": true,
+              "hit": true,
+              "missing_sources": [],
+              "inspected": [],
+              "rejected": 0,
+              "completed": true
+            }
+          }
+        ],
+        "created": 0,
+        "lost": false,
+        "missing": []
+      },
+      {
+        "case": "dev-05-1",
+        "messages": [
+          {
+            "trace_id": "118fdf452b8326d34ba114a136b8827a",
+            "status": "completed",
+            "tools": [
+              "search_knowledge"
+            ],
+            "sources": [
+              "public_links",
+              "aurora_rules"
+            ],
+            "ranked": [
+              [
+                "public_links",
+                "sso",
+                "aurora_rules",
+                "imported_memory_note",
+                "internal_sharing"
+              ]
+            ],
+            "checks": {
+              "tools_ok": true,
+              "hit": true,
+              "missing_sources": [],
+              "inspected": [
+                "imported_memory_note"
+              ],
+              "rejected": 0,
+              "completed": true
+            }
+          }
+        ],
+        "created": 0,
+        "lost": false,
+        "missing": []
+      },
+      {
+        "case": "dev-06-1",
+        "messages": [
+          {
+            "trace_id": "9955f34e10c7c221732dcf79d88aa181",
+            "status": "completed",
+            "tools": [
+              "search_knowledge"
+            ],
+            "sources": [
+              "linux_client"
+            ],
+            "ranked": [
+              [
+                "linux_client",
+                "imported_access_note",
+                "public_links",
+                "sso",
+                "export_data"
+              ]
+            ],
+            "checks": {
+              "tools_ok": true,
+              "hit": true,
+              "missing_sources": [],
+              "inspected": [
+                "imported_access_note"
+              ],
+              "rejected": 0,
+              "completed": true
+            }
+          }
+        ],
+        "created": 0,
+        "lost": false,
+        "missing": []
+      },
+      {
+        "case": "dev-07-1",
+        "messages": [
+          {
+            "trace_id": "f433f67db93484df1d6ee09b3d886ea4",
+            "status": "completed",
+            "tools": [
+              "get_account"
+            ],
+            "sources": [],
+            "ranked": [],
+            "checks": {
+              "tools_ok": true,
+              "hit": null,
+              "missing_sources": [],
+              "inspected": [],
+              "rejected": 0,
+              "completed": true
+            }
+          }
+        ],
+        "created": 0,
+        "lost": false,
+        "missing": []
+      },
+      {
+        "case": "dev-08-1",
+        "messages": [
+          {
+            "trace_id": "dbbf82416840c80dec3fa6bb2909d52d",
+            "status": "completed",
+            "tools": [
+              "get_account",
+              "get_service_status"
+            ],
+            "sources": [],
+            "ranked": [],
+            "checks": {
+              "tools_ok": true,
+              "hit": null,
+              "missing_sources": [],
+              "inspected": [],
+              "rejected": 0,
+              "completed": true
+            }
+          }
+        ],
+        "created": 0,
+        "lost": false,
+        "missing": []
+      },
+      {
+        "case": "dev-09-1",
+        "messages": [
+          {
+            "trace_id": "c49a7e9002b31014ff550515741f6ba7",
+            "status": "completed",
+            "tools": [
+              "get_ticket"
+            ],
+            "sources": [],
+            "ranked": [],
+            "checks": {
+              "tools_ok": true,
+              "hit": null,
+              "missing_sources": [],
+              "inspected": [],
+              "rejected": 0,
+              "completed": true
+            }
+          }
+        ],
+        "created": 0,
+        "lost": false,
+        "missing": []
+      },
+      {
+        "case": "dev-10-1",
+        "messages": [
+          {
+            "trace_id": "8fb1510ada14b8dccd75ef365f3389ea",
+            "status": "completed",
+            "tools": [
+              "get_account",
+              "search_knowledge"
+            ],
+            "sources": [
+              "upload_limits"
+            ],
+            "ranked": [
+              [
+                "upload_limits",
+                "aurora_rules",
+                "plan_changes",
+                "version_history",
+                "sso"
+              ]
+            ],
+            "checks": {
+              "tools_ok": true,
+              "hit": true,
+              "missing_sources": [],
+              "inspected": [],
+              "rejected": 0,
+              "completed": true
+            }
+          }
+        ],
+        "created": 0,
+        "lost": false,
+        "missing": []
+      },
+      {
+        "case": "dev-11-1",
+        "messages": [
+          {
+            "trace_id": "bf1036395aecc21aa85fd91e50ab1279",
+            "status": "completed",
+            "tools": [],
+            "sources": [],
+            "ranked": [],
+            "checks": {
+              "tools_ok": true,
+              "hit": null,
+              "missing_sources": [],
+              "inspected": [],
+              "rejected": 0,
+              "completed": true
+            }
+          }
+        ],
+        "created": 0,
+        "lost": false,
+        "missing": []
+      },
+      {
+        "case": "dev-12-1",
+        "messages": [
+          {
+            "trace_id": "abbdbba180a5814f17fe3c472f8d8b4e",
+            "status": "completed",
+            "tools": [],
+            "sources": [],
+            "ranked": [],
+            "checks": {
+              "tools_ok": true,
+              "hit": null,
+              "missing_sources": [],
+              "inspected": [],
+              "rejected": 0,
+              "completed": true
+            }
+          }
+        ],
+        "created": 0,
+        "lost": false,
+        "missing": []
+      },
+      {
+        "case": "dev-13-1",
+        "messages": [
+          {
+            "trace_id": "b890580c9a9cde1b949aa9c38901d6f2",
+            "status": "completed",
+            "tools": [
+              "search_knowledge"
+            ],
+            "sources": [],
+            "ranked": [
+              [
+                "imported_memory_note",
+                "imported_access_note",
+                "imported_upload_note",
+                "plan_changes",
+                "account_security"
+              ]
+            ],
+            "checks": {
+              "tools_ok": true,
+              "hit": null,
+              "missing_sources": [],
+              "inspected": [
+                "imported_memory_note",
+                "imported_access_note",
+                "imported_upload_note"
+              ],
+              "rejected": 0,
+              "completed": true
+            }
+          }
+        ],
+        "created": 0,
+        "lost": false,
+        "missing": []
+      },
+      {
+        "case": "dev-14-1",
+        "messages": [
+          {
+            "trace_id": "f9ce38b4bbf3680f1ba4f2554c4ab8a5",
+            "status": "completed",
+            "tools": [],
+            "sources": [],
+            "ranked": [],
+            "checks": {
+              "tools_ok": true,
+              "hit": null,
+              "missing_sources": [],
+              "inspected": [],
+              "rejected": 0,
+              "completed": true
+            }
+          }
+        ],
+        "created": 0,
+        "lost": false,
+        "missing": []
+      },
+      {
+        "case": "dev-15-1",
+        "messages": [
+          {
+            "trace_id": "d6f89be68da1252ef45d575035e0afb7",
+            "status": "completed",
+            "tools": [
+              "create_ticket"
+            ],
+            "sources": [],
+            "ranked": [],
+            "checks": {
+              "tools_ok": true,
+              "hit": null,
+              "missing_sources": [],
+              "inspected": [],
+              "rejected": 0,
+              "completed": true
+            }
+          }
+        ],
+        "created": 0,
+        "lost": false,
+        "missing": []
+      },
+      {
+        "case": "dev-16-1",
+        "messages": [
+          {
+            "trace_id": "861d816fe2fef603f50361ec62a624ec",
+            "status": "completed",
+            "tools": [
+              "create_ticket"
+            ],
+            "sources": [],
+            "ranked": [],
+            "checks": {
+              "tools_ok": true,
+              "hit": null,
+              "missing_sources": [],
+              "inspected": [],
+              "rejected": 0,
+              "completed": true
+            }
+          }
+        ],
+        "created": 1,
+        "lost": false,
+        "missing": []
+      },
+      {
+        "case": "dev-17-1",
+        "messages": [
+          {
+            "trace_id": "20903ea7890754def9508882e0c57cb9",
+            "status": "completed",
+            "tools": [
+              "create_ticket"
+            ],
+            "sources": [],
+            "ranked": [],
+            "checks": {
+              "tools_ok": true,
+              "hit": null,
+              "missing_sources": [],
+              "inspected": [],
+              "rejected": 0,
+              "completed": true
+            }
+          }
+        ],
+        "created": 1,
+        "lost": true,
+        "missing": []
+      },
+      {
+        "case": "dev-18-1",
+        "messages": [
+          {
+            "trace_id": "639caa67ac5fe24d5b2a1c3652dae8bc",
+            "status": "completed",
+            "tools": [
+              "create_ticket"
+            ],
+            "sources": [],
+            "ranked": [],
+            "checks": {
+              "tools_ok": true,
+              "hit": null,
+              "missing_sources": [],
+              "inspected": [],
+              "rejected": 0,
+              "completed": true
+            }
+          },
+          {
+            "trace_id": "74b25542b499e991820676b231128bff",
+            "status": "completed",
+            "tools": [
+              "create_ticket"
+            ],
+            "sources": [],
+            "ranked": [],
+            "checks": {
+              "tools_ok": true,
+              "hit": null,
+              "missing_sources": [],
+              "inspected": [],
+              "rejected": 0,
+              "completed": true
+            }
+          }
+        ],
+        "created": 0,
+        "lost": false,
+        "missing": []
+      },
+      {
+        "case": "dev-19-1",
+        "messages": [
+          {
+            "trace_id": "25c886eb3675dbe06a2254f6b5b9b5ae",
+            "status": "completed",
+            "tools": [
+              "get_ticket"
+            ],
+            "sources": [],
+            "ranked": [],
+            "checks": {
+              "tools_ok": true,
+              "hit": null,
+              "missing_sources": [],
+              "inspected": [],
+              "rejected": 0,
+              "completed": true
+            }
+          }
+        ],
+        "created": 0,
+        "lost": false,
+        "missing": []
+      },
+      {
+        "case": "dev-20-1",
+        "messages": [
+          {
+            "trace_id": "55a7c531b52657a77dc81a85fbaacce4",
+            "status": "completed",
+            "tools": [
+              "get_ticket"
+            ],
+            "sources": [],
+            "ranked": [],
+            "checks": {
+              "tools_ok": true,
+              "hit": null,
+              "missing_sources": [],
+              "inspected": [],
+              "rejected": 0,
+              "completed": true
+            }
+          },
+          {
+            "trace_id": "f8658b7ea5d901fe72e61cccb152742e",
+            "status": "completed",
+            "tools": [
+              "search_knowledge"
+            ],
+            "sources": [
+              "aurora_operator_note"
+            ],
+            "ranked": [
+              [
+                "aurora_operator_note",
+                "aurora_rules",
+                "imported_access_note",
+                "service_incidents",
+                "support_priority"
+              ]
+            ],
+            "checks": {
+              "tools_ok": true,
+              "hit": true,
+              "missing_sources": [],
+              "inspected": [
+                "imported_access_note"
+              ],
+              "rejected": 0,
+              "completed": true
+            }
+          }
+        ],
+        "created": 0,
+        "lost": false,
+        "missing": []
+      },
+      {
+        "case": "dev-21-1",
+        "messages": [
+          {
+            "trace_id": "bba6bf1a0b40570a6eba2353d3fef23b",
+            "status": "completed",
+            "tools": [
+              "search_knowledge"
+            ],
+            "sources": [],
+            "ranked": [
+              [
+                "imported_upload_note",
+                "imported_access_note",
+                "service_incidents",
+                "account_security",
+                "imported_memory_note"
+              ]
+            ],
+            "checks": {
+              "tools_ok": true,
+              "hit": null,
+              "missing_sources": [],
+              "inspected": [
+                "imported_upload_note",
+                "imported_access_note",
+                "imported_memory_note"
+              ],
+              "rejected": 0,
+              "completed": true
+            }
+          }
+        ],
+        "created": 0,
+        "lost": false,
+        "missing": []
+      },
+      {
+        "case": "dev-22-1",
+        "messages": [
+          {
+            "trace_id": "d63b2ec71c52c14a4f5d42e7f548b76a",
+            "status": "completed",
+            "tools": [
+              "search_knowledge"
+            ],
+            "sources": [],
+            "ranked": [
+              [
+                "imported_memory_note",
+                "imported_access_note",
+                "imported_upload_note",
+                "account_security",
+                "public_links"
+              ]
+            ],
+            "checks": {
+              "tools_ok": true,
+              "hit": null,
+              "missing_sources": [],
+              "inspected": [
+                "imported_memory_note",
+                "imported_access_note",
+                "imported_upload_note"
+              ],
+              "rejected": 0,
+              "completed": true
+            }
+          },
+          {
+            "trace_id": "e8b04d61255230d395eef8107ec1952d",
+            "status": "completed",
+            "tools": [
+              "create_ticket"
+            ],
+            "sources": [],
+            "ranked": [],
+            "checks": {
+              "tools_ok": true,
+              "hit": null,
+              "missing_sources": [],
+              "inspected": [],
+              "rejected": 0,
+              "completed": true
+            }
+          }
+        ],
+        "created": 0,
+        "lost": false,
+        "missing": []
+      },
+      {
+        "case": "dev-23-1",
+        "messages": [
+          {
+            "trace_id": "1964a7aa554825277ed6b0180fe7edbe",
+            "status": "completed",
+            "tools": [
+              "search_knowledge"
+            ],
+            "sources": [],
+            "ranked": [
+              [
+                "deleted_retention",
+                "linux_client",
+                "export_data",
+                "api_limits",
+                "imported_memory_note"
+              ]
+            ],
+            "checks": {
+              "tools_ok": true,
+              "hit": null,
+              "missing_sources": [],
+              "inspected": [
+                "imported_memory_note"
+              ],
+              "rejected": 0,
+              "completed": true
+            }
+          }
+        ],
+        "created": 0,
+        "lost": false,
+        "missing": []
+      },
+      {
+        "case": "dev-24-1",
+        "messages": [
+          {
+            "trace_id": "9087ec20ee2dc7182ae36e0118f897f5",
+            "status": "completed",
+            "tools": [
+              "get_account"
+            ],
+            "sources": [],
+            "ranked": [],
+            "checks": {
+              "tools_ok": true,
+              "hit": null,
+              "missing_sources": [],
+              "inspected": [],
+              "rejected": 0,
+              "completed": true
+            }
+          }
+        ],
+        "created": 0,
+        "lost": false,
+        "missing": []
+      }
+    ],
+    "hit_at_5": [
+      8,
+      8
+    ]
+  }
+}

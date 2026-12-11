@@ -1,0 +1,56 @@
+name: nimbusdesk-hw3
+x-auth: &auth
+  TOKEN_ALICE: ${TOKEN_ALICE}
+  TOKEN_ANTON: ${TOKEN_ANTON}
+  TOKEN_OLGA: ${TOKEN_OLGA}
+  TOKEN_BORIS: ${TOKEN_BORIS}
+  WRITE_SECRET: ${WRITE_SECRET}
+  OTEL_ENDPOINT: http://phoenix:6006/v1/traces
+services:
+  postgres:
+    image: postgres:16.10-bookworm
+    environment:
+      POSTGRES_DB: nimbus
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes: [db:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d nimbus"]
+      interval: 2s
+      retries: 30
+  qdrant:
+    image: qdrant/qdrant:v1.16.2
+    volumes: [vectors:/qdrant/storage]
+  phoenix:
+    image: arizephoenix/phoenix:version-12.0.0
+    environment:
+      PHOENIX_WORKING_DIR: /traces
+    volumes: [traces:/traces]
+    ports: ["127.0.0.1:6006:6006"]
+  nimbusdesk:
+    image: nimbusdesk-hw3:local
+    build: .
+    command: uvicorn app.domain:create --factory --host 0.0.0.0
+    environment:
+      <<: *auth
+      DATABASE_URL: postgresql+asyncpg://domain_user:${DOMAIN_PASSWORD}@postgres/nimbus
+  agent:
+    image: nimbusdesk-hw3:local
+    build: .
+    command: uvicorn app.agent:create --factory --host 0.0.0.0
+    environment:
+      <<: *auth
+      DATABASE_URL: postgresql+asyncpg://agent_user:${AGENT_PASSWORD}@postgres/nimbus
+      CONFIG: ${CONFIG:-baseline}
+      OPENAI_API_KEY: ${OPENAI_API_KEY}
+      OPENAI_BASE_URL: ${OPENAI_BASE_URL:-https://api.kodikrouter.ru/v1}
+      INPUT_USD_PER_MILLION: ${INPUT_USD_PER_MILLION}
+      OUTPUT_USD_PER_MILLION: ${OUTPUT_USD_PER_MILLION}
+      PRICE_DATE: ${PRICE_DATE}
+      PRICE_SOURCE: ${PRICE_SOURCE}
+    ports: ["127.0.0.1:8000:8000"]
+    volumes: [models:/cache, "./runs:/code/runs"]
+volumes:
+  db:
+  vectors:
+  models:
+  traces:
