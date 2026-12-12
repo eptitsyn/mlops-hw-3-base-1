@@ -1,6 +1,7 @@
-CONFIG ?= baseline
 CONCURRENCY ?= 4
+ifneq ($(strip $(CONFIG)),)
 export CONFIG
+endif
 .PHONY: up seed test health down clean dev eval load rebuild
 up:
 	docker compose build agent
@@ -13,11 +14,11 @@ seed:
 rebuild:
 	docker compose exec agent python -m app.index rebuild
 health:
-	docker compose exec agent python -m app.cli health
+	docker compose exec -T agent python tools/health.py
 test:
 	uv run --frozen pytest -q
 dev eval load:
-	docker compose exec -e CODE_REV=$$(git rev-parse HEAD) agent python -m app.evaluate $@ $(CONFIG) $(CONCURRENCY)
+	docker compose exec -T -e CODE_REV=$$(git rev-parse HEAD) -e EVAL_CONCURRENCY=$(CONCURRENCY) agent python -m app.evaluate $@ $(CONFIG)
 down:
 	docker compose down
 clean:

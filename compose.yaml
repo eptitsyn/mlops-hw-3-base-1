@@ -6,6 +6,7 @@ x-auth: &auth
   TOKEN_BORIS: ${TOKEN_BORIS}
   WRITE_SECRET: ${WRITE_SECRET}
   OTEL_ENDPOINT: http://phoenix:6006/v1/traces
+  PHOENIX_PROJECT_NAME: ${PHOENIX_PROJECT_NAME:-nimbusdesk}
 services:
   postgres:
     image: postgres:16.10-bookworm
@@ -32,6 +33,7 @@ services:
     command: uvicorn app.domain:create --factory --host 0.0.0.0
     environment:
       <<: *auth
+      OTEL_SERVICE_NAME: nimbusdesk
       DATABASE_URL: postgresql+asyncpg://domain_user:${DOMAIN_PASSWORD}@postgres/nimbus
   agent:
     image: nimbusdesk-hw3:local
@@ -39,6 +41,7 @@ services:
     command: uvicorn app.agent:create --factory --host 0.0.0.0
     environment:
       <<: *auth
+      OTEL_SERVICE_NAME: agent
       DATABASE_URL: postgresql+asyncpg://agent_user:${AGENT_PASSWORD}@postgres/nimbus
       CONFIG: ${CONFIG:-baseline}
       OPENAI_API_KEY: ${OPENAI_API_KEY}

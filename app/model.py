@@ -12,6 +12,7 @@ from pydantic_ai import Agent, RunContext, UsageLimits
 from pydantic_ai.exceptions import ModelAPIError, UsageLimitExceeded
 from pydantic_ai.messages import (
     FunctionToolCallEvent,
+    ModelMessagesTypeAdapter,
     PartDeltaEvent,
     PartStartEvent,
     TextPart,
@@ -159,6 +160,17 @@ def pricing():
     }
 
 
+def trace_messages(messages):
+    serialized = ModelMessagesTypeAdapter.dump_python(messages, mode="json")
+    for message in serialized:
+        message["parts"] = [
+            part
+            for part in message["parts"]
+            if part["part_kind"] not in ("thinking", "compaction")
+        ]
+    return serialized
+
+
 class Meter(WrapperModel):
     def __init__(self, model, session):
         super().__init__(model)
@@ -173,6 +185,10 @@ class Meter(WrapperModel):
         estimate = len(
             (str(messages) + str(model_request_parameters.function_tools)).encode()
         )
+        trace_input = {
+            "messages": trace_messages(messages),
+            "tools": [tool.name for tool in model_request_parameters.function_tools],
+        }
         for attempt in range(3):
             remaining = cfg.output_tokens - log["output"]
             if (
@@ -186,6 +202,7 @@ class Meter(WrapperModel):
             with stage(
                 log,
                 "model",
+                input_data=trace_input,
                 attempt=attempt,
                 preflight_bytes=estimate,
                 first_fragment=None,
@@ -206,6 +223,7 @@ class Meter(WrapperModel):
                         try:
                             yield response
                         finally:
+                            call["result"] = trace_messages([response.get()])[0]
                             usage = response.usage
                             call.update(
                                 input=usage.input_tokens, output=usage.output_tokens
@@ -221,6 +239,11 @@ class Meter(WrapperModel):
                 ) as exc:
                     code = getattr(exc, "status_code", None)
                     call["failure"] = code or type(exc).__name__
+                    if not entered:
+                        call["result"] = {
+                            "error": type(exc).__name__,
+                            "status_code": code,
+                        }
                     if entered or attempt == 2 or (code and code != 429 and code < 500):
                         raise
             await asyncio.sleep(0.1 * 2**attempt)
@@ -258,31 +281,52 @@ async def generate(session, model, context):
     async def get_account(ctx: RunContext[Session]):
         """Read the caller's current account, quota and region."""
         d = admit(ctx, {})
-        return await api(d.client, d.token, "/account", Account, d.log)
+        return await api(
+            d.client, d.token, "/account", Account, d.log, tool=ctx.tool_name
+        )
 
     @bot.tool
     async def get_service_status(ctx: RunContext[Session], service_id: Service):
         """Check live status for this account's region."""
         d = admit(ctx, service_id)
-        return await api(d.client, d.token, "/status/" + service_id, Status, d.log)
+        return await api(
+            d.client,
+            d.token,
+            "/status/" + service_id,
+            Status,
+            d.log,
+            tool=ctx.tool_name,
+        )
 
     @bot.tool
     async def get_ticket(ctx: RunContext[Session], ticket_id: TicketID):
         """Read an accessible ticket."""
         d = admit(ctx, ticket_id)
-        return await api(d.client, d.token, "/tickets/" + ticket_id, Ticket, d.log)
+        return await api(
+            d.client,
+            d.token,
+            "/tickets/" + ticket_id,
+            Ticket,
+            d.log,
+            tool=ctx.tool_name,
+        )
 
     @bot.tool
     async def create_ticket(ctx: RunContext[Session], draft: Draft):
         """Prepare or edit a draft for separate approval. Does not submit."""
-        admit(ctx, draft.model_dump()).draft = draft
-        return {"draft": draft.model_dump(), "requires_confirmation": True}
+        payload = draft.model_dump()
+        with stage(log, "draft", tool=ctx.tool_name, input_data=payload) as record:
+            admit(ctx, payload).draft = draft
+            record["result"] = {"draft": payload, "requires_confirmation": True}
+            return record["result"]
 
     @bot.tool
     async def search_knowledge(ctx: RunContext[Session], query: str):
         """Search authorized policy sources. Include relevant terms and codes."""
         d = admit(ctx, query)
-        with stage(log, "retrieval"):
+        with stage(
+            log, "retrieval", tool=ctx.tool_name, input_data={"query": query}
+        ) as retrieval:
             docs = await d.index.search(d.user, query, d.log)
             while (
                 docs
@@ -290,6 +334,11 @@ async def generate(session, model, context):
                 > cfg.context // 3
             ):
                 docs.pop()
+            retrieval["documents"] = [
+                {"document_id": doc["document_id"], "version": doc["version"]}
+                for doc in docs
+            ]
+            retrieval["result"] = docs
             return docs
 
     limits = UsageLimits(

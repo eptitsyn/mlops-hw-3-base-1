@@ -17,6 +17,7 @@ from sqlalchemy.dialects.postgresql import insert
 
 from .core import ROOT, Strict, engine, one, settings
 from .db import chunks, documents, events, facts
+from .rbac import can_read_document, tenant_scopes
 
 
 class Document(Strict):
@@ -88,7 +89,7 @@ def condition(key, value):
 def acl(user, memory):
     if memory:
         return [condition("tenant", user.tenant_id), condition("uid", user.user_id)]
-    scopes = ["tenant", "operator"] if user.role == "operator" else ["tenant"]
+    scopes = tenant_scopes(user)
     return [
         q.Filter(
             should=[
@@ -102,13 +103,6 @@ def acl(user, memory):
             ]
         )
     ]
-
-
-def visible(doc, user):
-    return doc.scope == "public" or (
-        doc.tenant_id == user.tenant_id
-        and (doc.scope == "tenant" or user.role == "operator")
-    )
 
 
 def point(*parts):
@@ -251,7 +245,9 @@ class Index:
         if not row:
             return
         d = Document(**row.data)
-        if d.status != "current" or (user and not visible(d, user)):
+        if d.status != "current" or (
+            user and not can_read_document(user, d.scope, d.tenant_id)
+        ):
             return
         return {
             "document_id": d.document_id,
@@ -426,18 +422,8 @@ class Index:
                         and payload.get("uid") == user.user_id
                     )
                     if memory
-                    else (
-                        payload.get("scope") == "public"
-                        or (
-                            payload.get("tenant") == user.tenant_id
-                            and (
-                                payload.get("scope") == "tenant"
-                                or (
-                                    payload.get("scope") == "operator"
-                                    and user.role == "operator"
-                                )
-                            )
-                        )
+                    else can_read_document(
+                        user, payload.get("scope"), payload.get("tenant")
                     )
                 )
                 record.update(

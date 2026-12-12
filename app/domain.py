@@ -10,6 +10,7 @@ from sqlalchemy.dialects.postgresql import insert
 
 from .core import Strict, User, digest, engine, one, state, tokens
 from .db import accounts, statuses, tickets
+from .rbac import can_read_ticket
 from .telemetry import instrument
 
 Service = Literal["upload", "auth", "search"]
@@ -117,7 +118,7 @@ def create(db=None):
     async def read(ticket_id: TicketID, user: User) -> Ticket:
         async with db.connect() as c:
             row = await one(c, tickets, id=ticket_id, tenant=user.tenant_id)
-            if not row or (row.uid != user.user_id and user.role != "operator"):
+            if not row or not can_read_ticket(user, row.tenant, row.uid):
                 raise HTTPException(404)
             return Ticket(**row.data)
 

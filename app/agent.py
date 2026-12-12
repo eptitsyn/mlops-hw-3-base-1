@@ -8,20 +8,27 @@ from typing import Annotated
 
 import anyio
 import httpx
-from fastapi import FastAPI, HTTPException, Path, Request
-from fastapi.responses import JSONResponse, StreamingResponse
+from fastapi import FastAPI, HTTPException, Path, Query, Request
+from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
+from fastapi.staticfiles import StaticFiles
+from opentelemetry.trace import StatusCode
 from pydantic import Field
 from pydantic_ai.exceptions import UsageLimitExceeded
 from sqlalchemy import func, select, text
 
 from .actions import Approval, confirm, propose
-from .core import Strict, User, digest, engine, one, settings, tokens
+from .core import ROOT, Identity, Strict, User, digest, engine, one, settings, tokens
 from .db import documents, facts, proposals, requests
 from .index import Index, save_fact
 from .model import Session, generate, pricing, prompt, provider
+from .rbac import Permission, permissions
 from .telemetry import safe, stage, tracer
 
 FactName = Annotated[str, Path(pattern=r"^[a-zA-Z0-9_-]{1,64}$")]
+
+
+class Profile(Identity):
+    permissions: list[Permission]
 
 
 class Fact(Strict):
@@ -83,6 +90,17 @@ def create(db=None, transport=None, model=None, cfg=None, index=None):
     app = FastAPI(lifespan=lifespan)
     app.state.tokens = tokens()
 
+    web = ROOT / "app" / "web"
+    app.mount("/assets", StaticFiles(directory=web), name="assets")
+
+    @app.get("/", include_in_schema=False)
+    async def frontend():
+        return FileResponse(web / "index.html")
+
+    @app.get("/v1/me")
+    async def me(user: User) -> Profile:
+        return Profile(**user.model_dump(), permissions=sorted(permissions(user)))
+
     @app.get("/health")
     async def health():
         async with db.connect() as c:
@@ -111,6 +129,65 @@ def create(db=None, transport=None, model=None, cfg=None, index=None):
             "documents": count,
         }
 
+    @app.get("/v1/memory")
+    async def list_memory(user: User):
+        async with db.connect() as c:
+            rows = await c.execute(
+                select(facts.c.name, facts.c.value, facts.c.version)
+                .filter_by(**owner(user), deleted=None)
+                .order_by(facts.c.name)
+            )
+            return [dict(row) for row in rows.mappings()]
+
+    @app.get("/v1/conversations")
+    async def list_conversations(user: User):
+        ordering = (requests.c.started, requests.c.id)
+        async with db.connect() as c:
+            rows = await c.execute(
+                select(
+                    requests.c.conversation,
+                    func.first_value(func.substr(requests.c.question, 1, 100))
+                    .over(partition_by=requests.c.conversation, order_by=ordering)
+                    .label("title"),
+                    func.max(requests.c.started)
+                    .over(partition_by=requests.c.conversation)
+                    .label("updated"),
+                )
+                .filter_by(**owner(user))
+                .distinct()
+                .order_by(text("updated DESC"), requests.c.conversation)
+            )
+            return [dict(row) for row in rows.mappings()]
+
+    @app.get("/v1/conversations/history")
+    async def conversation_history(
+        user: User, conversation: Annotated[str, Query(min_length=1, max_length=100)]
+    ):
+        scope = dict(**owner(user), conversation=conversation)
+        async with db.connect() as c:
+            rows = (
+                (
+                    await c.execute(
+                        select(
+                            requests.c.question, requests.c.answer, requests.c.status
+                        )
+                        .filter_by(**scope)
+                        .order_by(requests.c.started, requests.c.id)
+                    )
+                )
+                .mappings()
+                .all()
+            )
+            if not rows:
+                raise HTTPException(404)
+            draft = await one(c, proposals, **scope)
+            proposal = (
+                {key: draft[key] for key in ("id", "version", "digest", "payload")}
+                if draft
+                else None
+            )
+            return {"turns": [dict(row) for row in rows], "proposal": proposal}
+
     @app.put("/v1/memory/{name}")
     async def remember(name: FactName, body: Fact, user: User):
         return await save_fact(db, user, name, body.value)
@@ -122,7 +199,10 @@ def create(db=None, transport=None, model=None, cfg=None, index=None):
     @app.post("/v1/proposals/{pid}/confirm")
     async def approve(pid: str, body: Approval, user: User, request: Request):
         with tracer.start_as_current_span(
-            "confirm", record_exception=False, set_status_on_exception=False
+            "confirm",
+            attributes={"openinference.span.kind": "CHAIN"},
+            record_exception=False,
+            set_status_on_exception=False,
         ):
             async with asyncio.timeout(cfg.deadline):
                 return await confirm(
@@ -183,7 +263,15 @@ def create(db=None, transport=None, model=None, cfg=None, index=None):
             log["request_digest"] = digest(body.model_dump())
             session = Session(cfg, user, request.state.token, client, index, log)
             with tracer.start_as_current_span(
-                "chat", record_exception=False, set_status_on_exception=False
+                "chat",
+                attributes={
+                    "openinference.span.kind": "AGENT",
+                    "nimbusdesk.request_id": rid,
+                    "nimbusdesk.config": cfg.name,
+                    "input.value": safe(body.text),
+                },
+                record_exception=False,
+                set_status_on_exception=False,
             ) as span:
                 log["trace_id"] = format(span.get_span_context().trace_id, "032x")
                 try:
@@ -196,7 +284,11 @@ def create(db=None, transport=None, model=None, cfg=None, index=None):
                         ),
                         slots,
                     ):
-                        with stage(log, "history"):
+                        with stage(
+                            log,
+                            "history",
+                            input_data={"conversation": body.conversation},
+                        ) as history_span:
                             async with db.connect() as c:
                                 changed = (
                                     await c.scalar(
@@ -229,21 +321,39 @@ def create(db=None, transport=None, model=None, cfg=None, index=None):
                                         break
                                     history.insert(0, pair)
                                 prior = await one(c, proposals, **scope, approved=0)
-                        with stage(log, "memory"):
+                            history_span["result"] = [
+                                {"question": question, "answer": reply}
+                                for question, reply in history
+                            ]
+                        with stage(
+                            log, "memory", input_data={"query": body.text}
+                        ) as memory_span:
                             memory = await index.search(user, body.text, log, True)
+                            memory_span["result"] = memory
                         context = {
                             "question": body.text,
                             "history": history,
                             "memory": memory,
                             "draft": prior.payload if prior else None,
                         }
-                        with stage(log, "stream"):
-                            async for name, value in generate(session, model, context):
-                                if name == "text":
-                                    if value.strip() and log["ttft"] is None:
-                                        log["ttft"] = time.perf_counter() - start
-                                    answer += value
-                                yield event(name, value)
+                        with stage(
+                            log, "stream", input_data={"request_id": rid}
+                        ) as stream_span:
+                            try:
+                                async for name, value in generate(
+                                    session, model, context
+                                ):
+                                    if name == "text":
+                                        if value.strip() and log["ttft"] is None:
+                                            log["ttft"] = time.perf_counter() - start
+                                        answer += value
+                                    yield event(name, value)
+                            finally:
+                                stream_span["result"] = {
+                                    "text": answer,
+                                    "ttft_seconds": log["ttft"],
+                                    "tool_calls": log.get("tools", []),
+                                }
                         status = "completed" if answer.strip() else "failed"
                 except UsageLimitExceeded:
                     status = "limit_exceeded"
@@ -276,7 +386,11 @@ def create(db=None, transport=None, model=None, cfg=None, index=None):
                                 + log["output"] * float(price["OUTPUT_USD_PER_MILLION"])
                             ) / 1e6
                         log["status"] = status
-                        with stage(log, "persist"):
+                        with stage(
+                            log,
+                            "persist",
+                            input_data={"request_id": rid, "status": status},
+                        ) as persist_span:
                             async with db.begin() as c:
                                 if status == "completed" and session.draft:
                                     proposal = await propose(c, scope, session.draft)
@@ -293,6 +407,12 @@ def create(db=None, transport=None, model=None, cfg=None, index=None):
                                         trace=safe(log),
                                     )
                                 )
+                            persist_span["result"] = {
+                                "request_id": rid,
+                                "status": status,
+                                "answer_saved": status == "completed",
+                                "proposal_id": proposal["id"] if proposal else None,
+                            }
                         log["total"] = time.perf_counter() - start
                         async with db.begin() as c:
                             await c.execute(
@@ -300,6 +420,13 @@ def create(db=None, transport=None, model=None, cfg=None, index=None):
                                 .where(requests.c.id == rid)
                                 .values(trace=safe(log))
                             )
+                        span.set_attribute("nimbusdesk.status", status)
+                        if log["ttft"] is not None:
+                            span.set_attribute("nimbusdesk.ttft_seconds", log["ttft"])
+                        if status == "completed":
+                            span.set_attribute("output.value", safe(answer))
+                        elif status in ("failed", "limit_exceeded"):
+                            span.set_status(StatusCode.ERROR)
                         span.set_attribute(
                             "request", json.dumps(safe(log), ensure_ascii=False)
                         )

@@ -49,39 +49,37 @@ make up
 make seed
 make health
 make test
-docker compose exec agent python -m app.cli chat 'Какой лимит размера файла на Team?'
 ```
 
 Скрипт init_env создаёт локальный .env с разными случайными токенами и паролями, отказывается перезаписывать файл. Храните этот файл до удаления томов. Для ручной настройки используйте .env.example и пароли БД из 16 или более латинских букв и цифр. Мигратор получает права администратора однократно при запуске. Agent и NimbusDesk получают только свои подключения. Один процесс agent обслуживает все диалоги и воркер. При старте он переводит оборванные running в failed.
 
-Без OPENAI_API_KEY работает демонстрационный FunctionModel. Он выбирает инструменты по простым шаблонам и приводит выдержки, поэтому возможны нерелевантные ответы. Для генерации через KodikRouter задайте OPENAI_API_KEY в .env и повторите make up. Укажите OPENAI_BASE_URL=https://api.kodikrouter.ru/v1. Клиент сам добавляет /chat/completions. Обе конфигурации используют model из configs/config.yaml. Требуется OpenAI-совместимый Chat Completions с SSE, tools, max_tokens, temperature, parallel_tool_calls=false, stream_options.include_usage и контекстом от 32768 токенов. Модель по умолчанию qwen/qwen3.8-omni-flash. Для оценки расходов задайте INPUT_USD_PER_MILLION и OUTPUT_USD_PER_MILLION в USD за миллион токенов, PRICE_DATE и PRICE_SOURCE по тарифу выбранного провайдера. При неполных данных стоимость равна null. Health показывает готовность индекса и отдельно доступность /models. Это проверка подключения, генерацию проверяет запрос chat.
+Без OPENAI_API_KEY работает демонстрационный FunctionModel. Он выбирает инструменты по простым шаблонам и приводит выдержки, поэтому возможны нерелевантные ответы. Для генерации через KodikRouter задайте OPENAI_API_KEY в .env и повторите make up. Укажите OPENAI_BASE_URL=https://api.kodikrouter.ru/v1. Клиент сам добавляет /chat/completions. Модель задаётся полем model в общем YAML или выбранном профиле. Требуется OpenAI-совместимый Chat Completions с SSE, tools, max_tokens, temperature, parallel_tool_calls=false, stream_options.include_usage и контекстом от 32768 токенов. Модель по умолчанию qwen/qwen3.8-omni-flash. Для оценки расходов задайте INPUT_USD_PER_MILLION и OUTPUT_USD_PER_MILLION в USD за миллион токенов, PRICE_DATE и PRICE_SOURCE по тарифу выбранного провайдера. При неполных данных стоимость равна null. Health показывает готовность индекса и отдельно доступность /models. Это проверка подключения, генерацию проверяет запрос chat.
 
 [Swagger](http://127.0.0.1:8000/docs) и [Phoenix](http://127.0.0.1:6006) доступны локально. Остальные порты приватные. Повторный make seed сохраняет текущие аккаунты и обращения. make rebuild заново ставит в очередь чанки и актуальные факты, в том числе после утраты Qdrant. make down сохраняет тома. **make clean удаляет тома nimbusdesk-hw3** с БД, дисками Qdrant, кешем модели и трассами Phoenix. Папка runs на хосте сохраняется.
 
+### Трассировка в Phoenix
+
+После запуска отправьте сообщение в браузере. Откройте [Phoenix](http://127.0.0.1:6006/) и выберите проект **nimbusdesk**. Новая трасса появляется после завершения запроса и выгрузки пакета OpenTelemetry. В ней видны вызовы модели и токены, поиск и идентификаторы документов, HTTP-инструменты, статус запроса и время первого текста. В спане поиска раздел Documents показывает текст фрагментов, переданных модели. В Input и Output доступны выбранная история, найденные факты, обмен с моделью, аргументы и результаты инструментов, текст потока и итог записи в БД. Результаты инструментов также доступны в разделе Output в формате JSON. В GET /v1/requests/{id} поле trace.trace_id связывает ответ с трассой. Трассы предыдущих запусков доступны в проекте default.
+
+Оба приложения отправляют трассы во внутренний http://phoenix:6006/v1/traces. Имя проекта задаётся через PHOENIX_PROJECT_NAME в .env. Трассы могут содержать вопросы, ответы и контекст. Сервис доступен на localhost и сохраняет данные в томе traces. Известные секреты редактируются перед экспортом.
+
+### Чат в браузере
+
+Откройте [NimbusDesk Support](http://127.0.0.1:8000/) и войдите с токеном из локального .env, например TOKEN_ALICE. Токен хранится в памяти вкладки до выхода или обновления страницы. Чат показывает текст по мере поступления, имена инструментов, цитаты в ответе и черновики обращений. Для отправки обращения проверьте текст и нажмите **Confirm ticket**. В **Manage memory** можно просмотреть имена и значения фактов, сохранить или заменить факт и удалить его кнопкой **Delete**. **New conversation** начинает отдельный диалог с той же персональной памятью. **Conversations** открывает историю выбранного чата. После обновления страницы войдите с тем же токеном, чтобы снова увидеть свои чаты и факты.
+
+Сервер определяет роль и организацию по токену. GET /v1/me возвращает данные текущего пользователя и дополнительные полномочия роли. Обе роли имеют доступ к своим диалогам, памяти, черновикам и обращениям, а также к общим документам и документам своей организации. Оператор дополнительно читает обращения и служебные документы своей организации.
+
 ### API и демонстрация
 
-Укажите Bearer-токен из .env. CLI внутри контейнера подставляет его по --user (по умолчанию alice). POST /v1/chat принимает JSON с text, conversation и idempotency_key. SSE передаёт request, tool, text, proposal и terminal, данные каждого события закодированы JSON. Повтор с тем же ключом в том же диалоге возвращает результат или 202. При конфликте содержимого или другом активном запросе в диалоге сервер отвечает 409. GET /v1/requests/{id} возвращает владельцу сохранённое состояние, настройки и трассу. В историю попадают только completed. При обрыве потока приложение отменяет генерацию и закрывает локальный поток. Провайдер может продолжить вычисления и тарификацию. Частичный ответ не продолжается повторной генерацией.
+Укажите в .env имя профиля без расширения, например `CONFIG=candidate`. Агент загружает общие настройки из [configs/config.yaml](configs/config.yaml) и переопределяет их значениями из `configs/<имя>.yaml`. Профиль baseline включает плотный поиск, candidate — гибридный. Для своего профиля добавьте, например, `configs/fast.yaml` с полем `deadline: 30`, укажите `CONFIG=fast` и выполните `make up`. Pydantic проверяет итоговую конфигурацию при запуске. Для разовой проверки можно переопределить профиль командой `make up CONFIG=candidate`. Ключи и пароли задаются в .env.
 
-```bash
-docker compose exec agent python -m app.cli chat 'Какой лимит размера файла на Team?' --key demo-1
-docker compose exec agent python -m app.cli chat 'Есть ли сейчас сбой загрузки?'
-docker compose exec agent python -m app.cli remember os 'Инструкции для Linux'
-make health
-docker compose exec agent python -m app.cli chat 'Какой формат инструкций я просил?' --conversation second
-docker compose exec agent python -m app.cli remember os 'Инструкции для macOS'
-docker compose exec agent python -m app.cli forget os
-docker compose exec agent python -m app.cli chat 'Покажи T200' --user alice
-docker compose exec agent python -m app.cli chat 'Подготовь обращение о медленной загрузке'
-docker compose exec agent python -m app.cli confirm ID VERSION DIGEST
-uv run --frozen pytest -q -k 'confirmation or retry_after_unavailable_write or search'
-make up CONFIG=candidate
-make health
-docker compose exec agent python -m app.cli chat 'Какой лимит размера файла на Team?' --key demo-2
-make up CONFIG=baseline
-docker compose exec agent python -m app.cli chat 'Какой лимит размера файла на Team?' --key demo-1
-```
+Для запросов в Swagger используйте Bearer-токен из .env. POST /v1/chat принимает JSON с text, conversation и idempotency_key. SSE передаёт request, tool, text, proposal и terminal, данные каждого события закодированы JSON. Повтор с тем же ключом в том же диалоге возвращает результат или 202. При конфликте содержимого или другом активном запросе в диалоге сервер отвечает 409. GET /v1/requests/{id} возвращает владельцу сохранённое состояние, настройки и трассу. В историю попадают только completed. При обрыве потока приложение отменяет генерацию и закрывает локальный поток. Провайдер может продолжить вычисления и тарификацию. Частичный ответ не продолжается повторной генерацией.
 
-Ожидаются upload_limits v2, INC-17, предпочтение в новом диалоге и отказ в чтении T200. После записи памяти дождитесь ready=true. PUT /v1/memory/{name} с полем value сохраняет или заменяет факт, DELETE удаляет. Для confirm подставьте id, version и digest из proposal после проверки текста. POST /v1/proposals/{id}/confirm принимает version и digest. Повтор вернёт тот же ticket_id. Тесты показывают потерю ответа после записи и переход на новую версию документа в изолированной копии. При откате demo-1 вернёт первоначальный request ID.
+1. В [чате](http://127.0.0.1:8000/) задайте вопросы «Какой лимит размера файла на Team?» и «Есть ли сейчас сбой загрузки?». Ожидаются ссылка на upload_limits v2 и инцидент INC-17.
+2. В **Manage memory** сохраните факт os со значением «Инструкции для Linux». После ready=true в make health откройте новый диалог и спросите «Какой формат инструкций я просил?». Обновите значение на macOS, затем удалите факт. Через API PUT /v1/memory/{name} с полем value сохраняет или заменяет факт, DELETE удаляет.
+3. Под токеном Alice попросите показать T200, затем подготовить обращение о медленной загрузке. Сервис должен отказать в чтении T200. Проверьте текст предложения и подтвердите через **Confirm ticket**. Через API POST /v1/proposals/{id}/confirm принимает version и digest, а повтор возвращает тот же ticket_id.
+4. Выполните `uv run --frozen pytest -q -k 'confirmation or retry_after_unavailable_write or search'`, чтобы воспроизвести потерю ответа после записи и переход на новую версию документа.
+5. Переключитесь через `make up CONFIG=candidate`, затем вернитесь к baseline через `make up CONFIG=baseline`. Сверьте версию через make health и откройте исходный диалог через **Conversations**.
 
 ### Эксперименты
 
@@ -99,8 +97,6 @@ make up CONFIG=baseline
 make eval CONFIG=baseline
 make up CONFIG=candidate
 make eval CONFIG=candidate
-uv run --frozen python -m app.review runs/eval-baseline-RUN_ID
-uv run --frozen python -m app.review runs/eval-candidate-RUN_ID
 make up CONFIG=baseline
 make load CONFIG=baseline CONCURRENCY=1
 make load CONFIG=baseline CONCURRENCY=4
@@ -109,4 +105,4 @@ make load CONFIG=baseline CONCURRENCY=8
 
 eval выполняет по две попытки каждого сценария cases_eval с настоящим провайдером. На каждую попытку создаются отдельные SQLite, Qdrant local и экземпляры обоих приложений с HTTPX ASGITransport. Это позволяет имитировать потерю ответа после commit и отставание индекса без сброса постоянных данных. При restart_application пересоздаётся приложение и пул подключений. Транспорт ASGI буферизует SSE, поэтому для сравнения TTFT используйте серверные trace.ttft. Нагрузка идёт по HTTP на реальный стек Compose. После прогрева из CONCURRENCY запросов выполняются 30 запросов в новых диалогах, первые десять вопросов dev повторяются трижды.
 
-В runs сохраняются manifest.json, summary.json, для оценки также steps.json, effects.json и review.json по попыткам. Перед app.review заполните каждую review.json по шкале [отчёта](reports/REPORT.md), замените RUN_ID фактическим суффиксом. Итоговый reviewed.json содержит расхождения и затраты. Для нагрузки доступны warmup.json и requests.json. Экспорт примеров трасс выполняется командой `EXPORT_TRACES=1 uv run --frozen pytest tests/test_traces.py`. Сохранённые в отчёте идентификаторы относятся к исходному экспорту.
+В runs сохраняются manifest.json и summary.json. Для каждой попытки оценки steps.json содержит ответы, трассы и проверки, а effects.json фиксирует изменения состояния. Hit@5 и результаты автоматических проверок доступны сразу после прогона. Для нагрузки доступны warmup.json и requests.json. Экспорт примеров трасс выполняется командой `EXPORT_TRACES=1 uv run --frozen pytest tests/test_traces.py`. Сохранённые в отчёте идентификаторы относятся к исходному экспорту.

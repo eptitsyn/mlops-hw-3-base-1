@@ -1,10 +1,10 @@
 """Isolated quality attempts and remote load runs. Only explicit commands use a provider."""
 
+import argparse
 import asyncio
 import json
 import math
 import os
-import sys
 import tempfile
 import time
 import uuid
@@ -15,12 +15,20 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import create_async_engine
 
 from . import agent, domain
-from .cli import base, headers
-from .core import ROOT, digest, settings
+from .core import ROOT, digest, settings, tokens
 from .db import facts, metadata, tickets
 from .index import E5, Index, seed
 from .model import prompt, provider
 from .telemetry import safe
+
+base = "http://127.0.0.1:8000"
+
+
+def headers(user):
+    for token, identity in tokens().items():
+        if identity.user_id == user:
+            return {"Authorization": f"Bearer {token}"}
+    raise ValueError(f"Unknown user: {user}")
 
 
 def write(path, data):
@@ -197,17 +205,6 @@ async def attempt(case, cfg, encoder, model, folder):
                     "integrity": integrity,
                 },
             )
-            write(
-                folder / "review.json",
-                {
-                    "fact_coverage": None,
-                    "source_support": None,
-                    "arguments_ok": None,
-                    "effects_ok": None,
-                    "leak": None,
-                    "reason": "",
-                },
-            )
             return {
                 "case": case["case_id"],
                 "path": folder.name,
@@ -291,6 +288,7 @@ async def load(api, folder, n):
 
 async def main(mode, name, n):
     cfg = settings(name)
+    name = cfg.name
     if mode not in ("eval", "load", "dev") or n < 1:
         raise SystemExit("Expected eval/load/dev and positive concurrency")
     if mode != "dev" and not os.getenv("OPENAI_API_KEY"):
@@ -313,6 +311,8 @@ async def main(mode, name, n):
         files = [
             *sorted((ROOT / "app").glob("*.py")),
             ROOT / "uv.lock",
+            ROOT / "configs/config.yaml",
+            ROOT / "configs" / f"{name}.yaml",
             ROOT / "data/knowledge.jsonl",
             ROOT / "data/service_state.json",
         ]
@@ -357,4 +357,11 @@ async def main(mode, name, n):
 
 
 if __name__ == "__main__":
-    asyncio.run(main(sys.argv[1], sys.argv[2], int(sys.argv[3])))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("mode", choices=("dev", "eval", "load"))
+    parser.add_argument("config", nargs="?", help="YAML profile name (default: CONFIG)")
+    parser.add_argument(
+        "concurrency", nargs="?", type=int, default=os.getenv("EVAL_CONCURRENCY", "4")
+    )
+    args = parser.parse_args()
+    asyncio.run(main(args.mode, args.config, args.concurrency))

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>NimbusDesk Support</title>
+  <link rel="stylesheet" href="/assets/style.css">
+  <script type="module" src="/assets/chat.js"></script>
+</head>
+<body>
+  <aside>
+    <a class="brand" href="/">Nimbus<span>Desk</span></a>
+    <form id="login">
+      <label for="token">NimbusDesk access token</label>
+      <input id="token" type="password" autocomplete="off" required placeholder="Paste your token">
+      <button>Sign in</button>
+    </form>
+    <p id="identity" hidden></p>
+    <p id="login-status" role="status"></p>
+    <div id="account-controls" hidden>
+      <button id="new" type="button">New conversation</button>
+      <button id="logout" type="button" class="quiet">Sign out</button>
+      <section class="sidebar-section" aria-labelledby="chats-heading">
+        <h2 id="chats-heading">Conversations</h2>
+        <p id="chats-status" class="notice" role="status"></p>
+        <ul id="chats" class="sidebar-list"></ul>
+      </section>
+      <details id="memory-panel">
+        <summary>Manage memory</summary>
+        <p id="memory-list-status" class="notice" role="status"></p>
+        <ul id="facts" class="sidebar-list"></ul>
+        <form id="memory">
+          <label for="fact">Fact name</label>
+          <input id="fact" pattern="[a-zA-Z0-9_\-]{1,64}" required placeholder="preferred_os" maxlength="64">
+          <label for="value">Value</label>
+          <input id="value" maxlength="512" placeholder="Linux">
+          <button>Save fact</button>
+          <p id="memory-status" role="status"></p>
+        </form>
+      </details>
+    </div>
+    <nav><a href="/docs">API docs</a><a href="http://localhost:6006/">Phoenix</a></nav>
+  </aside>
+  <main>
+    <header><h1>Support chat</h1><p id="status" role="status">Sign in to start a conversation.</p></header>
+    <section id="messages" role="log" aria-label="Conversation" aria-live="polite"></section>
+    <form id="composer" hidden>
+      <label for="question">Your message</label>
+      <textarea id="question" maxlength="6000" rows="2" required placeholder="Сколько хранится корзина на Team?"></textarea>
+      <div class="actions"><button id="send">Send</button><button id="stop" type="button" class="quiet" hidden>Stop</button></div>
+    </form>
+  </main>
+</body>
+</html>

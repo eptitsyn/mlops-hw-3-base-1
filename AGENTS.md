@@ -21,7 +21,7 @@ Prefer existing libraries. Use one Python project, a shared image for both FastA
 | `qdrant` | Rebuildable `knowledge` and `memory` collections, persistent volume |
 | `phoenix` | Arize Phoenix with OpenTelemetry and persistent trace storage |
 
-Use Python 3.12, uv with committed lockfile, pinned image versions, HTTPX, pytest, pytest-asyncio and a small Typer/Rich CLI. Use Hydra/OmegaConf with working-directory changes disabled. Keep versioned configs in `configs/` and prompts in `prompts/`. Validate settings on startup. Keep secrets in environment variables and placeholders in `.env.example`. Never log credentials or save them in resolved configs.
+Use Python 3.12, uv with committed lockfile, pinned image versions, HTTPX, pytest, pytest-asyncio and argparse for evaluation commands and Rich for health output. Load shared agent settings from `configs/config.yaml` with PyYAML and validate the resolved settings with Pydantic on startup. Select the YAML profile through `CONFIG` in `.env` and apply overrides from `configs/<name>.yaml`. Keep versioned prompts in `prompts/`. Keep secrets in environment variables and placeholders in `.env.example`. Never log credentials or save them in resolved configs.
 
 Use an external OpenAI-compatible provider with streaming and tool calling. Document the required context size, provider settings and model capabilities. Inject a deterministic model for tests. Keep local CPU embedding work off the event loop. Pin model revisions and document the first download and cache.
 

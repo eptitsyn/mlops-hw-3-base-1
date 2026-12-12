@@ -1,13 +1,14 @@
 import hashlib
 import json
 import os
+import re
 import secrets
 from pathlib import Path
 from typing import Annotated, Literal
 
+import yaml
 from fastapi import Depends, HTTPException, Request
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
-from hydra import compose, initialize_config_dir
 from pydantic import BaseModel, ConfigDict, Field, PositiveInt
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import create_async_engine
@@ -39,15 +40,27 @@ class Settings(Strict):
     index: str
     prompt: str
     hybrid: bool
-    name: Literal["baseline", "candidate"]
+    name: str
+
+
+def read_config(path: Path):
+    config = yaml.safe_load(path.read_text(encoding="utf-8"))
+    if not isinstance(config, dict):
+        raise TypeError(f"{path} must contain a mapping")
+    return config
 
 
 def settings(name=None):
-    name = name or os.getenv("CONFIG", "baseline")
-    if name not in ("baseline", "candidate"):
-        raise ValueError("Invalid CONFIG")
-    with initialize_config_dir(config_dir=str(ROOT / "configs"), version_base=None):
-        cfg = Settings(**compose(config_name=name), name=name)
+    name = name or os.getenv("CONFIG") or "baseline"
+    if name == "config" or not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_-]*", name):
+        raise ValueError(f"Invalid CONFIG profile name: {name!r}")
+    directory = ROOT / "configs"
+    profile = directory / f"{name}.yaml"
+    if not profile.is_file():
+        raise ValueError(f"CONFIG={name} requires {profile}")
+    cfg = Settings.model_validate(
+        {**read_config(directory / "config.yaml"), **read_config(profile), "name": name}
+    )
     if (
         cfg.chunk <= cfg.overlap
         or cfg.context <= cfg.output_tokens

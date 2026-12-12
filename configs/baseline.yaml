@@ -1,2 +1,1 @@
-defaults: [config, _self_]
 hybrid: false

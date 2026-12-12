@@ -42,7 +42,7 @@ async def propose(c, scope, draft):
     return {k: v for k, v in data.items() if k != "approved"}
 
 
-async def api(client, token, path, schema, log, body=None, key=None):
+async def api(client, token, path, schema, log, body=None, key=None, *, tool=None):
     headers = {"Authorization": "Bearer " + token}
     if body is not None:
         headers.update(
@@ -50,7 +50,14 @@ async def api(client, token, path, schema, log, body=None, key=None):
         )
     for attempt in range(3):
         try:
-            with stage(log, "http", path=path, attempt=attempt) as record:
+            with stage(
+                log,
+                "http",
+                path=path,
+                attempt=attempt,
+                tool=tool,
+                input_data={"path": path, "payload": body},
+            ) as record:
                 propagate.inject(headers)
                 if body is None:
                     response = await client.get(path, headers=headers)
@@ -58,11 +65,13 @@ async def api(client, token, path, schema, log, body=None, key=None):
                     response = await client.post(path, headers=headers, json=body)
                 record["status"] = response.status_code
                 if response.status_code == 404:
-                    return {"error": "Недоступно или не найдено"}
+                    record["result"] = {"error": "Недоступно или не найдено"}
+                    return record["result"]
                 if response.status_code == 409:
                     raise HTTPException(409)
                 response.raise_for_status()
-                return schema.model_validate(response.json()).model_dump()
+                record["result"] = schema.model_validate(response.json()).model_dump()
+                return record["result"]
         except (httpx.TransportError, httpx.HTTPStatusError) as exc:
             if (
                 isinstance(exc, httpx.HTTPStatusError)
@@ -121,4 +130,5 @@ async def confirm(db, client, user, token, pid, approval, log):
         log,
         Draft(**row.payload).model_dump(),
         f"{pid}-{row.version}",
+        tool="create_ticket",
     )
