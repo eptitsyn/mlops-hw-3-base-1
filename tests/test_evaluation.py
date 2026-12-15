@@ -1,10 +1,10 @@
 import json
 
+from model_fixtures import draft_model
 from test_system import FakeEncoder
 
 from app.core import ROOT, settings
 from app.evaluate import attempt
-from app.model import scripted
 
 
 async def test_independent_attempts(stack, tmp_path):
@@ -17,15 +17,13 @@ async def test_independent_attempts(stack, tmp_path):
         for c in cases
         if (c.get("fault") or {}).get("type") == "lost_write_response_once"
     )
-    ids = set()
     for i in range(2):
         folder = tmp_path / str(i)
-        record = await attempt(case, settings(), FakeEncoder(), scripted(), folder)
+        record = await attempt(case, settings(), FakeEncoder(), draft_model(), folder)
         effects = json.loads((folder / "effects.json").read_text())
         assert (
             record["automatic_pass"]
             and effects["lost"]
             and len(effects["tickets"]) == 1
         )
-        ids.add(effects["tickets"][0]["ticket_id"])
-    assert len(ids) == 2
+        assert effects["tickets"][0]["ticket_id"] == "T201"

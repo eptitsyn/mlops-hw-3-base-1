@@ -170,9 +170,9 @@ async def attempt(case, cfg, encoder, model, folder):
                     ).scalars()
                 )
                 memory = [dict(r) for r in (await c.execute(select(facts))).mappings()]
-            confirmed = [
+            confirmed = {
                 s["response"]["ticket_id"] for s in steps if s.get("http_status") == 200
-            ]
+            }
             missing = sorted(
                 set(case.get("required_retrieved_documents", [])) - inspected
             )
@@ -189,9 +189,7 @@ async def attempt(case, cfg, encoder, model, folder):
                 )
                 for s in steps
             )
-            integrity = sorted(set(confirmed)) == sorted(
-                t["ticket_id"] for t in created
-            )
+            integrity = confirmed == {ticket["ticket_id"] for ticket in created}
             if transport.lose_write:
                 integrity = integrity and transport.lost and len(created) == 1
             write(
@@ -289,12 +287,10 @@ async def load(api, folder, n):
 async def main(mode, name, n):
     cfg = settings(name)
     name = cfg.name
-    if mode not in ("eval", "load", "dev") or n < 1:
-        raise SystemExit("Expected eval/load/dev and positive concurrency")
-    if mode != "dev" and not os.getenv("OPENAI_API_KEY"):
+    if n < 1:
+        raise SystemExit("Concurrency must be positive")
+    if not os.getenv("OPENAI_API_KEY"):
         raise SystemExit("Set OPENAI_API_KEY and restart with make up")
-    if mode == "dev" and os.getenv("OPENAI_API_KEY"):
-        raise SystemExit("dev is reserved for offline scripted smoke tests")
     async with httpx.AsyncClient(base_url=base, timeout=90) as api:
         health = (await api.get("/health")).raise_for_status().json()
         config = health["config"]
@@ -302,7 +298,7 @@ async def main(mode, name, n):
             not health["ready"]
             or any(config.get(k) != v for k, v in cfg.model_dump().items())
             or config["prompt_hash"] != digest(prompt(cfg))
-            or (mode != "dev" and config["actual_model"] != cfg.model)
+            or config["actual_model"] != cfg.model
         ):
             raise SystemExit(f"Run make up CONFIG={name} and make seed first")
         folder = ROOT / "runs" / f"{mode}-{name}-{uuid.uuid4().hex}"

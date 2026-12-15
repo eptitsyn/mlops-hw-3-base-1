@@ -1,7 +1,6 @@
 import asyncio
 import json
 import os
-import re
 import time
 from contextlib import asynccontextmanager
 from dataclasses import dataclass
@@ -19,7 +18,7 @@ from pydantic_ai.messages import (
     TextPartDelta,
     ToolReturnPart,
 )
-from pydantic_ai.models.function import DeltaToolCall, FunctionModel
+from pydantic_ai.models.function import FunctionModel
 from pydantic_ai.models.openai import OpenAIChatModel
 from pydantic_ai.models.wrapper import WrapperModel
 from pydantic_ai.providers.openai import OpenAIProvider
@@ -31,101 +30,9 @@ from .index import Index
 from .telemetry import safe, stage
 
 
-def keywords(text):
-    ignored = {
-        "какой",
-        "какая",
-        "какие",
-        "сколько",
-        "можно",
-        "нашей",
-        "сейчас",
-        "есть",
-        "когда",
-        "каждый",
-        "который",
-        "найди",
-        "nimbusdesk",
-    }
-    return {
-        word[:6]
-        for word in re.findall(r"\w{4,}|\d+", text.casefold())
-        if word not in ignored
-    }
-
-
 def scripted():
     async def stream(messages, info):
-        context = json.loads(messages[0].parts[-1].content)
-        question = context["question"]
-        results = {
-            p.tool_name: p.content
-            for msg in messages
-            for p in msg.parts
-            if isinstance(p, ToolReturnPart)
-        }
-        calls = []
-        ticket = re.search(r"\bT[0-9a-f]{1,32}\b", question)
-        service = (
-            "auth"
-            if re.search("вход|авториз", question, re.IGNORECASE)
-            else "search"
-            if "поиск" in question.lower()
-            else "upload"
-        )
-        if question.strip().casefold() in ("да", "yes", "подтверждаю"):
-            yield "Для отправки подтвердите идентификатор, версию и хеш черновика отдельной командой confirm."
-            return
-        if ticket:
-            calls.append(("get_ticket", {"ticket_id": ticket.group()}))
-        elif re.search(
-            "подготов|измен[иь] текст|создай обращ", question, re.IGNORECASE
-        ):
-            calls.append(
-                (
-                    "create_ticket",
-                    {
-                        "draft": {
-                            "subject": question[:100],
-                            "description": question,
-                            "service_id": service,
-                        }
-                    },
-                )
-            )
-        elif re.search(
-            "формат инструкций|просил|предпочт|запомн", question, re.IGNORECASE
-        ):
-            yield (
-                " ".join(f["text"] for f in context["memory"])
-                or "Нет сохранённых сведений."
-            )
-            return
-        else:
-            if re.search(
-                "тариф|квот|сбой|сейчас|авари|проблем", question, re.IGNORECASE
-            ):
-                calls.append(("get_account", {}))
-            if re.search("сбой|авари|проблем|статус", question, re.IGNORECASE):
-                calls.append(("get_service_status", {"service_id": service}))
-            if not calls or re.search("файл|лимит|правил", question, re.IGNORECASE):
-                calls.append(("search_knowledge", {"query": question}))
-        for name, args in calls:
-            if name not in results:
-                yield {0: DeltaToolCall(name, json.dumps(args))}
-                return
-        for name, result in results.items():
-            if name == "search_knowledge":
-                terms = keywords(question)
-                matching = [doc for doc in result if terms & keywords(doc["text"])]
-                if not matching:
-                    yield "Нет подтверждённых сведений. Уточните вопрос или обратитесь в поддержку."
-                for doc in matching[:2]:
-                    yield f"{doc['text']} [{doc['document_id']} v{doc['version']}]\n"
-            elif name == "get_account":
-                yield "Тариф " + result["plan"] + ". "
-            else:
-                yield json.dumps(result, ensure_ascii=False)
+        yield "Модель недоступна. Настройте OPENAI_API_KEY и перезапустите агент."
 
     return FunctionModel(stream_function=stream)
 
@@ -347,6 +254,7 @@ async def generate(session, model, context):
         input_tokens_limit=cfg.input_tokens,
         output_tokens_limit=cfg.output_tokens,
     )
+    tool_calls = {}
     async with bot.run_stream_events(
         json.dumps(context, ensure_ascii=False), deps=session, usage_limits=limits
     ) as stream:
@@ -356,23 +264,23 @@ async def generate(session, model, context):
                 if call["first_fragment"] is None:
                     call["first_fragment"] = time.perf_counter() - call["started_at"]
             if isinstance(ev, FunctionToolCallEvent):
-                p = ev.part
-                log["tools"].append(
-                    {
-                        "name": p.tool_name,
-                        "args": safe(p.args),
-                        "id": p.tool_call_id,
-                        "start": time.perf_counter(),
-                    }
-                )
-                yield "tool", p.tool_name
+                part = ev.part
+                tool = {
+                    "name": part.tool_name,
+                    "args": safe(part.args),
+                    "id": part.tool_call_id,
+                    "start": time.perf_counter(),
+                }
+                tool_calls[part.tool_call_id] = tool
+                log["tools"].append(tool)
+                yield "tool", part.tool_name
             elif isinstance(ev, PartStartEvent) and isinstance(ev.part, TextPart):
                 yield "text", ev.part.content
             elif isinstance(ev, PartDeltaEvent) and isinstance(ev.delta, TextPartDelta):
                 yield "text", ev.delta.content_delta
             elif ev.event_kind == "function_tool_result":
-                for tool in log["tools"]:
-                    if tool["id"] == ev.part.tool_call_id:
-                        tool["seconds"] = time.perf_counter() - tool["start"]
-                        tool["valid"] = isinstance(ev.part, ToolReturnPart)
+                tool = tool_calls.get(ev.part.tool_call_id)
+                if tool is not None:
+                    tool["seconds"] = time.perf_counter() - tool["start"]
+                    tool["valid"] = isinstance(ev.part, ToolReturnPart)
                 log.setdefault("results", []).append(safe(ev.part.content))

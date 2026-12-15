@@ -86,22 +86,14 @@ async def api(client, token, path, schema, log, body=None, key=None, *, tool=Non
 
 async def confirm(db, client, user, token, pid, approval, log):
     async with db.begin() as c:
-        row = (
-            (
-                await c.execute(
-                    proposals.select()
-                    .filter_by(id=pid, tenant=user.tenant_id, uid=user.user_id)
-                    .with_for_update()
-                )
-            )
+        scope = {"id": pid, "tenant": user.tenant_id, "uid": user.user_id}
+        live = (
+            (await c.execute(proposals.select().filter_by(**scope).with_for_update()))
             .mappings()
             .one_or_none()
         )
-        if not row:
-            row = await one(
-                c, approvals, id=pid, tenant=user.tenant_id, uid=user.user_id
-            )
-        if not row:
+        row = live or await one(c, approvals, **scope)
+        if row is None:
             raise HTTPException(404)
         if (
             row.version != approval.version
@@ -109,19 +101,16 @@ async def confirm(db, client, user, token, pid, approval, log):
             or digest(row.payload) != row.digest
         ):
             raise HTTPException(409)
-        await c.execute(
-            insert(approvals)
-            .values(
-                id=pid,
-                tenant=row.tenant,
-                uid=row.uid,
-                version=row.version,
-                payload=row.payload,
-                digest=row.digest,
+        if live is not None:
+            await c.execute(
+                insert(approvals)
+                .values(
+                    **scope, version=row.version, payload=row.payload, digest=row.digest
+                )
+                .on_conflict_do_nothing()
             )
-            .on_conflict_do_nothing()
-        )
-        await c.execute(update(proposals).filter_by(id=pid).values(approved=1))
+            if not live.approved:
+                await c.execute(update(proposals).filter_by(**scope).values(approved=1))
     return await api(
         client,
         token,

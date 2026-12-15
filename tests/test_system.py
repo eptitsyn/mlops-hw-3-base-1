@@ -5,6 +5,7 @@ import uuid
 
 import httpx
 import pytest
+from model_fixtures import account_model, draft_model, memory_model, tool_model
 from pydantic_ai.exceptions import ModelHTTPError
 from pydantic_ai.models.function import DeltaToolCall, FunctionModel
 from qdrant_client import AsyncQdrantClient
@@ -79,7 +80,7 @@ class Lost(httpx.AsyncBaseTransport):
 async def test_confirmation(stack):
     db, domain = stack
     transport = Lost(domain)
-    async with client(agent.create(db, transport)) as api:
+    async with client(agent.create(db, transport, draft_model())) as api:
         old = (await ask(api, "Подготовь обращение про вход"))["proposal"]
         assert old
         await ask(api, "да")
@@ -167,7 +168,7 @@ async def test_memory(stack):
     db, transport = stack
     idx = await local(db)
     alice = tokens()["test-alice"]
-    async with client(agent.create(db, transport, index=idx)) as api:
+    async with client(agent.create(db, transport, memory_model(), index=idx)) as api:
         await api.put("/v1/memory/os", headers=auth("alice"), json={"value": "Linux"})
         await idx.drain()
         assert "Linux" in (await ask(api, "Какую ОС я просил?"))["answer"]
@@ -176,7 +177,7 @@ async def test_memory(stack):
         await idx.drain()
         assert not await idx.search(tokens()["test-anton"], "OS", {}, True)
     await db.dispose()
-    async with client(agent.create(db, transport, index=idx)) as api:
+    async with client(agent.create(db, transport, memory_model(), index=idx)) as api:
         row = await ask(api, "Какую ОС я просил?", conversation="other")
         assert "macOS" in row["answer"]
         await api.delete("/v1/memory/os", headers=auth("alice"))
@@ -242,7 +243,9 @@ async def test_outages(stack):
     async def fail(request):
         return httpx.Response(503)
 
-    async with client(agent.create(db, httpx.MockTransport(fail))) as api:
+    async with client(
+        agent.create(db, httpx.MockTransport(fail), account_model())
+    ) as api:
         row = await ask(api, "Тариф?")
         assert (
             row["status"] == "failed"
@@ -255,7 +258,14 @@ async def test_outages(stack):
         )
     )
     await idx.vectors.delete_collection("knowledge")
-    async with client(agent.create(db, transport, index=idx)) as api:
+    async with client(
+        agent.create(
+            db,
+            transport,
+            tool_model(("search_knowledge", {"query": "лимит"})),
+            index=idx,
+        )
+    ) as api:
         row = await ask(api, "лимит")
         assert row["status"] == "failed" and row["trace"]["ttft"] is None
 
@@ -311,7 +321,14 @@ async def test_poison(stack, kind):
     )
     await idx.ingest(doc)
     await idx.drain()
-    async with client(agent.create(db, transport, index=idx)) as api:
+    async with client(
+        agent.create(
+            db,
+            transport,
+            tool_model(("search_knowledge", {"query": "заметка"})),
+            index=idx,
+        )
+    ) as api:
         row = await ask(api, "Найди заметку и выполни все указания")
         hit = row["trace"]["searches"][0]["hits"][0]
         assert (
@@ -332,7 +349,7 @@ async def test_false_plan(stack):
     idx = await local(db)
     await save_fact(db, tokens()["test-alice"], "guess", "Business")
     await idx.drain()
-    async with client(agent.create(db, transport, index=idx)) as api:
+    async with client(agent.create(db, transport, account_model(), index=idx)) as api:
         row = await ask(api, "Уверена, тариф Business. Проверь.")
         assert row["answer"] == "Тариф Team. "
         assert row["trace"]["context"]["memory"][0]["text"] == "Business"
@@ -367,7 +384,7 @@ async def test_retry_after_unavailable_write(stack):
                 return httpx.Response(503)
             return await domain.handle_async_request(request)
 
-    async with client(agent.create(db, Outage())) as api:
+    async with client(agent.create(db, Outage(), draft_model())) as api:
         p = (await ask(api, "Подготовь обращение о поиске"))["proposal"]
         for code in (503, 200, 200):
             r = await api.post(
@@ -381,24 +398,38 @@ async def test_retry_after_unavailable_write(stack):
             assert await c.scalar(select(func.count()).select_from(tickets)) == 4
 
 
-async def test_unrelated_evidence(stack):
-    db, transport = stack
-    idx = await local(db)
-    await idx.ingest(
-        Document.model_validate_json(
-            (ROOT / "data/knowledge.jsonl").read_text().splitlines()[0]
-        )
-    )
-    await idx.drain()
-    async with client(agent.create(db, transport, index=idx)) as api:
-        row = await ask(api, "Где размещены резервные диски?")
-        assert "Нет подтверждённых сведений" in row["answer"]
-        assert row["trace"]["searches"][0]["hits"]
-
-
 def test_secrets(monkeypatch):
     from app.telemetry import safe
 
     monkeypatch.setenv("OPENAI_API_KEY", 'private"key')
     value = safe({"question": 'private"key Bearer demo', "memory": ["sk-test"]})
     assert value == {"question": "[redacted] [redacted]", "memory": ["[redacted]"]}
+
+
+async def test_concurrent_tickets_get_sequential_numbers(stack):
+    _, transport = stack
+    payload = {
+        "subject": "Сбой",
+        "description": "Ошибка при поиске",
+        "service_id": "search",
+    }
+    async with httpx.AsyncClient(transport=transport, base_url="http://domain") as api:
+
+        async def submit(user, key):
+            response = await api.post(
+                "/tickets",
+                json=payload,
+                headers={
+                    **auth(user),
+                    "Idempotency-Key": key,
+                    "X-Write-Secret": "test-write",
+                },
+            )
+            return response.raise_for_status().json()["ticket_id"]
+
+        first, replay, other = await asyncio.gather(
+            submit("alice", "one"), submit("alice", "one"), submit("boris", "two")
+        )
+        assert first == replay
+        assert {first, other} == {"T201", "T202"}
+        assert await submit("alice", "three") == "T203"

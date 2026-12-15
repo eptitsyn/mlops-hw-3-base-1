@@ -4,6 +4,7 @@ import json
 import os
 from pathlib import Path
 
+from model_fixtures import account_model, tool_model
 from pydantic_ai.exceptions import ModelHTTPError
 from pydantic_ai.models.function import DeltaToolCall, FunctionModel
 from test_boundary import client
@@ -26,8 +27,16 @@ async def test_trace_examples(stack):
         yield {0: DeltaToolCall("get_account", "{}")}
 
     for label, model, question in [
-        ("account", None, "Какой у нас тариф?"),
-        ("multi", None, "Сейчас есть сбой загрузки?"),
+        ("account", account_model(), "Какой у нас тариф?"),
+        (
+            "multi",
+            tool_model(
+                ("get_account", {}),
+                ("get_service_status", {"service_id": "upload"}),
+                answer=lambda context, results: json.dumps(results, ensure_ascii=False),
+            ),
+            "Сейчас есть сбой загрузки?",
+        ),
         ("recovery", FunctionModel(stream_function=recover), "Проверка повтора"),
         ("limit", FunctionModel(stream_function=loop), "Тариф?"),
     ]:

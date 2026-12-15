@@ -8,7 +8,9 @@
 
 ## 2. Контракты и решения
 
-PostgreSQL хранит документы и их версии, факты, outbox, историю, статусы запросов, черновики и подтверждения. Роль domain_user обслуживает accounts, statuses и tickets. Проверка разграничения прав возвращает два false.
+PostgreSQL хранит документы и их версии, факты, outbox, историю, статусы запросов, черновики и подтверждения.
+Роль domain_user обслуживает accounts, statuses и tickets.
+Проверка разграничения прав возвращает два false.
 
 ```bash
 docker compose exec postgres psql -U postgres -d nimbus -c "select has_table_privilege('agent_user','tickets','SELECT'),has_table_privilege('domain_user','facts','SELECT')"
@@ -94,4 +96,3 @@ Baseline остаётся локальной конфигурацией. Вып�
 ## 9. Указатель артефактов
 
 [Запуск и сценарий демонстрации](../README.md), [разработка](dev.json), [трассы](traces/), [проверки](../tests/), [оценка и нагрузка](../app/evaluate.py). Полные локальные попытки хранятся в runs, их каталоги указаны в поле run файла dev.json.
-

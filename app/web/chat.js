@@ -27,6 +27,11 @@ async function request(path, { body, method = "GET", signal, credential = token 
   return response;
 }
 
+async function requestJson(path, options) {
+  const response = await request(path, options);
+  return response.json();
+}
+
 function append(parent, tag, content, className) {
   const element = document.createElement(tag);
   element.textContent = content;
@@ -73,10 +78,10 @@ async function openConversation(id) {
   updateChatControls();
   status.textContent = "Loading conversation…";
   try {
-    const response = await request("/v1/conversations/history?" + new URLSearchParams({ conversation: id }), {
+    const query = new URLSearchParams({ conversation: id });
+    const { turns, proposal } = await requestJson(`/v1/conversations/history?${query}`, {
       signal: currentSession.signal,
     });
-    const { turns, proposal } = await response.json();
     if (session !== currentSession) return;
     conversation = id;
     messages.replaceChildren();
@@ -104,8 +109,7 @@ async function refreshChats() {
   const currentSession = session;
   const feedback = byId("chats-status");
   try {
-    const response = await request("/v1/conversations", { signal: currentSession.signal });
-    const chats = await response.json();
+    const chats = await requestJson("/v1/conversations", { signal: currentSession.signal });
     if (session !== currentSession) return;
     const list = byId("chats");
     list.replaceChildren();
@@ -128,8 +132,7 @@ async function refreshFacts() {
   const currentSession = session;
   const feedback = byId("memory-list-status");
   try {
-    const response = await request("/v1/memory", { signal: currentSession.signal });
-    const facts = await response.json();
+    const facts = await requestJson("/v1/memory", { signal: currentSession.signal });
     if (session !== currentSession) return;
     const list = byId("facts");
     list.replaceChildren();
@@ -173,8 +176,7 @@ login.addEventListener("submit", async (event) => {
   feedback.textContent = "Signing in…";
   try {
     const credential = field.value.trim();
-    const response = await request("/v1/me", { credential });
-    const profile = await response.json();
+    const profile = await requestJson("/v1/me", { credential });
     token = credential;
     session = new AbortController();
     field.value = "";
@@ -294,11 +296,10 @@ function showProposal(parent, proposal) {
     button.disabled = true;
     result.textContent = "Submitting…";
     try {
-      const response = await request("/v1/proposals/" + encodeURIComponent(proposal.id) + "/confirm", {
+      const ticket = await requestJson("/v1/proposals/" + encodeURIComponent(proposal.id) + "/confirm", {
         method: "POST",
         body: { version: proposal.version, digest: proposal.digest },
       });
-      const ticket = await response.json();
       result.textContent = `Ticket ${ticket.ticket_id} created.`;
       button.hidden = true;
     } catch (error) {

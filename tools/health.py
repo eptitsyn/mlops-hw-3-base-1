@@ -19,7 +19,7 @@ def main():
         except httpx.HTTPError:
             print("LLM unavailable")
     else:
-        print("Scripted model")
+        print("LLM not configured")
     return 0 if status["ready"] else 1
 
 

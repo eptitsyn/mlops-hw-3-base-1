@@ -1,11 +1,11 @@
 import asyncio
 import os
 import secrets
-import uuid
 from typing import Annotated, Literal
 
 from fastapi import FastAPI, Header, HTTPException, Request
 from pydantic import Field
+from sqlalchemy import func, select, text
 from sqlalchemy.dialects.postgresql import insert
 
 from .core import Strict, User, digest, engine, one, state, tokens
@@ -95,21 +95,24 @@ def create(db=None):
             await c.execute(accounts.select().limit(1))
         return {"ok": True}
 
-    @app.get("/account")
-    async def account(user: User, request: Request) -> Account:
+    async def load_account(conn, user, request):
         if request.query_params:
             raise HTTPException(422)
-        async with db.connect() as c:
-            row = await one(c, accounts, tenant=user.tenant_id)
-            if not row:
-                raise HTTPException(503, "Run make seed")
-            return Account(**row.data)
+        row = await one(conn, accounts, tenant=user.tenant_id)
+        if not row:
+            raise HTTPException(503, "Run make seed")
+        return Account(**row.data)
+
+    @app.get("/account")
+    async def account(user: User, request: Request) -> Account:
+        async with db.connect() as conn:
+            return await load_account(conn, user, request)
 
     @app.get("/status/{service}")
     async def status(service: Service, user: User, request: Request) -> Status:
-        current = await account(user, request)
-        async with db.connect() as c:
-            row = await one(c, statuses, region=current.region, service=service)
+        async with db.connect() as conn:
+            current = await load_account(conn, user, request)
+            row = await one(conn, statuses, region=current.region, service=service)
             if not row:
                 raise HTTPException(404)
             return Status(**row.data)
@@ -132,29 +135,46 @@ def create(db=None):
         if not secrets.compare_digest(x_write_secret, secret):
             raise HTTPException(403)
         key = {"tenant": user.tenant_id, "uid": user.user_id, "idem": idempotency_key}
-        fingerprint = digest(body.model_dump())
-        ticket = Ticket(
-            **body.model_dump(),
-            user_id=user.user_id,
-            tenant_id=user.tenant_id,
-            ticket_id="T" + uuid.uuid4().hex,
-            status="open",
-        )
-        async with db.begin() as c:
-            await c.execute(
-                insert(tickets)
-                .values(
+        payload = body.model_dump()
+        fingerprint = digest(payload)
+        async with db.begin() as conn:
+            # Allocate the number and record the idempotent result under one lock.
+            if conn.dialect.name == "postgresql":
+                await conn.execute(
+                    text("LOCK TABLE tickets IN SHARE ROW EXCLUSIVE MODE")
+                )
+            else:
+                await conn.execute(text("BEGIN IMMEDIATE"))
+
+            previous = await one(conn, tickets, **key)
+            if previous:
+                if previous.digest != fingerprint:
+                    raise HTTPException(409)
+                return Ticket(**previous.data)
+
+            last_id = await conn.scalar(
+                select(tickets.c.id)
+                .where(tickets.c.id.regexp_match(r"^T[1-9][0-9]*$"))
+                .order_by(func.length(tickets.c.id).desc(), tickets.c.id.desc())
+                .limit(1)
+            )
+            number = int(last_id[1:]) + 1 if last_id else 1
+            ticket = Ticket(
+                **payload,
+                user_id=user.user_id,
+                tenant_id=user.tenant_id,
+                ticket_id=f"T{number}",
+                status="open",
+            )
+            await conn.execute(
+                tickets.insert().values(
                     **key,
                     id=ticket.ticket_id,
                     digest=fingerprint,
                     data=ticket.model_dump(),
                 )
-                .on_conflict_do_nothing()
             )
-            row = await one(c, tickets, **key)
-            if row.digest != fingerprint:
-                raise HTTPException(409)
-            return Ticket(**row.data)
+            return ticket
 
     return app
 

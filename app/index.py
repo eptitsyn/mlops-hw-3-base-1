@@ -190,7 +190,7 @@ class Index:
             active = doc.status == "current"
             if active:
                 last = await one(c, documents, doc=doc.document_id, active=1)
-                if last and int(last.version) >= doc.version:
+                if last and last.version >= doc.version:
                     active = False
                 else:
                     await c.execute(
@@ -238,10 +238,21 @@ class Index:
                 "version": f.version,
                 "name": f.name,
             }, f.value
-        ch = await one(c, chunks, point=p)
-        if not ch:
-            return
-        row = await one(c, documents, doc=ch.doc, version=ch.version, active=1)
+        row = (
+            (
+                await c.execute(
+                    select(chunks.c.idx, chunks.c.start, chunks.c.end, documents.c.data)
+                    .join(
+                        documents,
+                        (chunks.c.doc == documents.c.doc)
+                        & (chunks.c.version == documents.c.version),
+                    )
+                    .where(chunks.c.point == p, documents.c.active == 1)
+                )
+            )
+            .mappings()
+            .one_or_none()
+        )
         if not row:
             return
         d = Document(**row.data)
@@ -254,11 +265,11 @@ class Index:
             "version": d.version,
             "scope": d.scope,
             "tenant": d.tenant_id,
-            "chunk_id": ch.idx,
-            "start": ch.start,
-            "end": ch.end,
+            "chunk_id": row.idx,
+            "start": row.start,
+            "end": row.end,
             "kind": d.source_kind,
-        }, d.title + "\n" + d.text[ch.start : ch.end]
+        }, d.title + "\n" + d.text[row.start : row.end]
 
     async def work(self):
         async with self.db.begin() as c:
@@ -313,13 +324,15 @@ class Index:
             await c.execute(delete(events).filter_by(point=job.point))
             return True
 
-    async def pending(self):
-        async with self.db.connect() as c:
-            return await c.scalar(select(func.count()).select_from(events))
+    async def pending(self, conn):
+        return await conn.scalar(select(func.count()).select_from(events))
 
     async def drain(self):
         async with asyncio.timeout(600):
-            while await self.pending():
+            while True:
+                async with self.db.connect() as c:
+                    if not await self.pending(c):
+                        return
                 if not await self.work():
                     async with self.db.connect() as c:
                         if await c.scalar(
@@ -352,12 +365,6 @@ class Index:
         name = "memory" if memory else "knowledge"
         cfg = self.cfg
         async with self.db.connect() as c:
-            if memory and not await c.scalar(
-                select(facts.c.point)
-                .filter_by(uid=user.user_id, tenant=user.tenant_id)
-                .limit(1)
-            ):
-                return []
             if memory:
                 allowed = select(facts.c.point).filter_by(
                     uid=user.user_id, tenant=user.tenant_id, deleted=None
@@ -409,7 +416,6 @@ class Index:
         result = []
         async with self.db.connect() as c:
             for hit in hits.points:
-                src = await self.source(c, str(hit.id), memory, user)
                 record = {
                     "point": str(hit.id),
                     "score": hit.score,
@@ -426,14 +432,19 @@ class Index:
                         user, payload.get("scope"), payload.get("tenant")
                     )
                 )
+                src = (
+                    await self.source(c, str(hit.id), memory, user)
+                    if permitted
+                    else None
+                )
                 record.update(
-                    unauthorized=not permitted, stale=src is None and permitted
+                    unauthorized=not permitted, stale=permitted and src is None
                 )
                 entry["hits"].append(record)
-                if not src or not permitted:
+                if src is None:
                     continue
                 meta, body = src
-                if any(hit.payload.get(k) != v for k, v in meta.items()):
+                if any(payload.get(k) != v for k, v in meta.items()):
                     continue
                 record.update(meta)
                 if meta.get("kind") == "imported_note":
@@ -459,12 +470,12 @@ async def seed(idx):
 
 async def main():
     idx = Index(engine(), settings())
-    await idx.setup()
     if sys.argv[1] == "seed":
         await seed(idx)
     else:
+        await idx.setup()
         await idx.rebuild()
-    await idx.drain()
+        await idx.drain()
     print("Index ready")
     await idx.vectors.close()
     await idx.db.dispose()

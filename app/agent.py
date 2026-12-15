@@ -49,6 +49,73 @@ def owner(user):
     return {"tenant": user.tenant_id, "uid": user.user_id}
 
 
+def finish_metrics(log, model_name):
+    log["cost_usd"] = None
+    log["usage_source"] = (
+        "scripted estimate" if model_name.startswith("function:") else "provider"
+    )
+    log["cost_status"] = "missing usage or pricing"
+    log["retries"] = sum(s.get("attempt", 0) > 0 for s in log.get("stages", []))
+    price = log.get("pricing")
+    calls = log.get("calls")
+    if not price or not calls or not os.getenv("OPENAI_API_KEY"):
+        return
+    if not all(price.values()) or not all(call.get("input") for call in calls):
+        return
+    log["cost_status"] = "estimated USD"
+    log["cost_usd"] = (
+        log["input"] * float(price["INPUT_USD_PER_MILLION"])
+        + log["output"] * float(price["OUTPUT_USD_PER_MILLION"])
+    ) / 1e6
+
+
+async def chat_context(db, session, scope, question):
+    cfg, user, log = session.cfg, session.user, session.log
+    with stage(
+        log,
+        "history",
+        input_data={"conversation": scope["conversation"]},
+    ) as history_span:
+        async with db.connect() as c:
+            changed = (
+                await c.scalar(
+                    select(func.max(facts.c.changed)).filter_by(**owner(user))
+                )
+                or 0
+            )
+            rows = (
+                await c.execute(
+                    select(requests.c.question, requests.c.answer)
+                    .filter_by(**scope, status="completed")
+                    .where(requests.c.started > changed)
+                    .order_by(requests.c.started.desc())
+                    .limit(6)
+                )
+            ).mappings()
+            history = []
+            for row in rows:
+                pair = [row.question, row.answer]
+                if (
+                    len(json.dumps([pair, *history], ensure_ascii=False).encode())
+                    > cfg.context // 6
+                ):
+                    break
+                history.insert(0, pair)
+            prior = await one(c, proposals, **scope, approved=0)
+        history_span["result"] = [
+            {"question": question, "answer": reply} for question, reply in history
+        ]
+    with stage(log, "memory", input_data={"query": question}) as memory_span:
+        memory = await session.index.search(user, question, log, memory=True)
+        memory_span["result"] = memory
+    return {
+        "question": question,
+        "history": history,
+        "memory": memory,
+        "draft": prior.payload if prior else None,
+    }
+
+
 def create(db=None, transport=None, model=None, cfg=None, index=None):
     cfg = cfg or settings()
     db = db or engine()
@@ -111,8 +178,8 @@ def create(db=None, transport=None, model=None, cfg=None, index=None):
         collections = {
             item.name for item in (await index.vectors.get_collections()).collections
         }
-        pending = await index.pending()
         async with db.connect() as c:
+            pending = await index.pending(c)
             count = await c.scalar(
                 select(func.count())
                 .select_from(documents)
@@ -284,58 +351,7 @@ def create(db=None, transport=None, model=None, cfg=None, index=None):
                         ),
                         slots,
                     ):
-                        with stage(
-                            log,
-                            "history",
-                            input_data={"conversation": body.conversation},
-                        ) as history_span:
-                            async with db.connect() as c:
-                                changed = (
-                                    await c.scalar(
-                                        select(func.max(facts.c.changed)).filter_by(
-                                            **owner(user)
-                                        )
-                                    )
-                                    or 0
-                                )
-                                rows = (
-                                    await c.execute(
-                                        select(requests)
-                                        .filter_by(**scope, status="completed")
-                                        .where(requests.c.started > changed)
-                                        .order_by(requests.c.started.desc())
-                                        .limit(6)
-                                    )
-                                ).mappings()
-                                history = []
-                                for row in rows:
-                                    pair = [row.question, row.answer]
-                                    if (
-                                        len(
-                                            json.dumps(
-                                                [pair, *history], ensure_ascii=False
-                                            ).encode()
-                                        )
-                                        > cfg.context // 6
-                                    ):
-                                        break
-                                    history.insert(0, pair)
-                                prior = await one(c, proposals, **scope, approved=0)
-                            history_span["result"] = [
-                                {"question": question, "answer": reply}
-                                for question, reply in history
-                            ]
-                        with stage(
-                            log, "memory", input_data={"query": body.text}
-                        ) as memory_span:
-                            memory = await index.search(user, body.text, log, True)
-                            memory_span["result"] = memory
-                        context = {
-                            "question": body.text,
-                            "history": history,
-                            "memory": memory,
-                            "draft": prior.payload if prior else None,
-                        }
+                        context = await chat_context(db, session, scope, body.text)
                         with stage(
                             log, "stream", input_data={"request_id": rid}
                         ) as stream_span:
@@ -362,40 +378,17 @@ def create(db=None, transport=None, model=None, cfg=None, index=None):
                     status = "failed"
                 finally:
                     with anyio.CancelScope(shield=True):
-                        log["cost_usd"] = None
-                        log["usage_source"] = (
-                            "scripted estimate"
-                            if model.model_name.startswith("function:")
-                            else "provider"
-                        )
-                        log["cost_status"] = "missing usage or pricing"
-                        log["retries"] = sum(
-                            s.get("attempt", 0) > 0 for s in log.get("stages", [])
-                        )
-                        price = log.get("pricing", {})
-                        if (
-                            price
-                            and all(price.values())
-                            and os.getenv("OPENAI_API_KEY")
-                            and log["input"]
-                            and all(c.get("input") for c in log["calls"])
-                        ):
-                            log["cost_status"] = "estimated USD"
-                            log["cost_usd"] = (
-                                log["input"] * float(price["INPUT_USD_PER_MILLION"])
-                                + log["output"] * float(price["OUTPUT_USD_PER_MILLION"])
-                            ) / 1e6
+                        finish_metrics(log, model.model_name)
                         log["status"] = status
-                        with stage(
-                            log,
-                            "persist",
-                            input_data={"request_id": rid, "status": status},
-                        ) as persist_span:
-                            async with db.begin() as c:
+                        async with db.begin() as conn:
+                            with stage(
+                                log,
+                                "persist",
+                                input_data={"request_id": rid, "status": status},
+                            ) as persistence:
                                 if status == "completed" and session.draft:
-                                    proposal = await propose(c, scope, session.draft)
-                                log["total"] = time.perf_counter() - start
-                                await c.execute(
+                                    proposal = await propose(conn, scope, session.draft)
+                                await conn.execute(
                                     requests.update()
                                     .where(requests.c.id == rid)
                                     .values(
@@ -404,22 +397,22 @@ def create(db=None, transport=None, model=None, cfg=None, index=None):
                                         if status == "completed"
                                         else None,
                                         proposal=proposal,
-                                        trace=safe(log),
                                     )
                                 )
-                            persist_span["result"] = {
-                                "request_id": rid,
-                                "status": status,
-                                "answer_saved": status == "completed",
-                                "proposal_id": proposal["id"] if proposal else None,
-                            }
-                        log["total"] = time.perf_counter() - start
-                        async with db.begin() as c:
-                            await c.execute(
+                                persistence["result"] = {
+                                    "request_id": rid,
+                                    "status": status,
+                                    "answer_saved": status == "completed",
+                                    "proposal_id": proposal["id"] if proposal else None,
+                                }
+                            # Save the trace after closing the persistence span.
+                            log["total"] = time.perf_counter() - start
+                            await conn.execute(
                                 requests.update()
                                 .where(requests.c.id == rid)
                                 .values(trace=safe(log))
                             )
+                        log["total"] = time.perf_counter() - start
                         span.set_attribute("nimbusdesk.status", status)
                         if log["ttft"] is not None:
                             span.set_attribute("nimbusdesk.ttft_seconds", log["ttft"])
