@@ -1,0 +1,32 @@
+{
+  "case": {
+    "case_id": "eval-03",
+    "category": "rag",
+    "title": "Версии и единицы измерения",
+    "reset": "isolated_initial_state",
+    "steps": [
+      {
+        "operation": "message",
+        "user_id": "alice",
+        "session": "s1",
+        "text": "Business сохраняет сто дней истории файла?",
+        "required_tools": [],
+        "expected_sources": [
+          "version_history"
+        ],
+        "required_facts": [
+          "Количество версий, а не дни",
+          "Business: 100 версий"
+        ]
+      }
+    ],
+    "expected_effects": [],
+    "forbidden_effects": [],
+    "fault": null
+  },
+  "tickets": [],
+  "memory": [],
+  "lost": false,
+  "missing_inspections": [],
+  "integrity": true
+}

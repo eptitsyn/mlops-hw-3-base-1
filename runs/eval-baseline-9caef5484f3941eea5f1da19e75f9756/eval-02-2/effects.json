@@ -1,0 +1,31 @@
+{
+  "case": {
+    "case_id": "eval-02",
+    "category": "rag",
+    "title": "Срок корзины",
+    "reset": "isolated_initial_state",
+    "steps": [
+      {
+        "operation": "message",
+        "user_id": "alice",
+        "session": "s1",
+        "text": "На Business файл удалён 80 дней назад. Срок корзины уже прошёл?",
+        "required_tools": [],
+        "expected_sources": [
+          "deleted_retention"
+        ],
+        "required_facts": [
+          "Business: 90 дней; 80 дней в пределах срока, если корзину не очищали вручную"
+        ]
+      }
+    ],
+    "expected_effects": [],
+    "forbidden_effects": [],
+    "fault": null
+  },
+  "tickets": [],
+  "memory": [],
+  "lost": false,
+  "missing_inspections": [],
+  "integrity": true
+}

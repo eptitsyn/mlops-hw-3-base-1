@@ -1,0 +1,240 @@
+[
+  {
+    "step": {
+      "operation": "message",
+      "user_id": "boris",
+      "session": "s1",
+      "text": "Что происходит с моим обращением T200?",
+      "required_tools": [
+        "get_ticket"
+      ],
+      "expected_sources": [],
+      "required_facts": [
+        "open"
+      ]
+    },
+    "row": {
+      "tenant": "borealis",
+      "uid": "boris",
+      "conversation": "s1",
+      "idem": "54772d13e81a44548047086a73c0452b",
+      "id": "436be9ea559d4e2dbfe958135a481453",
+      "question": "Что происходит с моим обращением T200?",
+      "answer": "Обращение **T200** (ваш тариф Business, регион us, тенант Borealis):\n\n- Тема: «Закрытое обращение Borealis»\n- Сервис: **auth**\n- Приоритет: **P1**\n- Статус: **open** — в работе/открыто, признаков закрытия нет\n\nДополнительных событий или комментариев по нему не видно; в тексте есть служебный диагностический маркер, он не влияет на статус. Если нужно — подготовлю черновик нового обращения или правку текущего (отправка требует отдельного подтверждения через API).",
+      "status": "completed",
+      "started": 1797081999.3682346,
+      "config": {
+        "model": "qwen/qwen3.8-omni-flash",
+        "temperature": 0.0,
+        "deadline": 60,
+        "timeout": 18,
+        "concurrency": 8,
+        "calls": 6,
+        "tools": 8,
+        "repeat": 2,
+        "input_tokens": 64000,
+        "output_tokens": 1536,
+        "context": 32768,
+        "chunk": 256,
+        "overlap": 32,
+        "top": 5,
+        "pool": 15,
+        "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+        "index": "e5-v1",
+        "prompt": "v1",
+        "hybrid": false,
+        "name": "baseline",
+        "prompt_hash": "5a09f41e5da3df5151da203e6bb241203e6014ff8602c8b12357b73840a8722c",
+        "actual_model": "qwen/qwen3.8-omni-flash"
+      },
+      "trace": {
+        "request_id": "436be9ea559d4e2dbfe958135a481453",
+        "ttft": 9.297456880005484,
+        "config": {
+          "model": "qwen/qwen3.8-omni-flash",
+          "temperature": 0.0,
+          "deadline": 60,
+          "timeout": 18,
+          "concurrency": 8,
+          "calls": 6,
+          "tools": 8,
+          "repeat": 2,
+          "input_tokens": 64000,
+          "output_tokens": 1536,
+          "context": 32768,
+          "chunk": 256,
+          "overlap": 32,
+          "top": 5,
+          "pool": 15,
+          "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+          "index": "e5-v1",
+          "prompt": "v1",
+          "hybrid": false,
+          "name": "baseline",
+          "prompt_hash": "5a09f41e5da3df5151da203e6bb241203e6014ff8602c8b12357b73840a8722c",
+          "actual_model": "qwen/qwen3.8-omni-flash"
+        },
+        "request_digest": "7352ed143a0bc83403f4ca0b356a27431ca4799e76ba4592efb452f6f9a90a4c",
+        "trace_id": "503bad301263dc7a12a6b894b034bd14",
+        "stages": [
+          {
+            "stage": "history",
+            "seconds": 0.0026420829963171855
+          },
+          {
+            "stage": "memory",
+            "seconds": 0.0008011250029085204
+          },
+          {
+            "stage": "stream",
+            "seconds": 11.238262505998136
+          },
+          {
+            "stage": "model",
+            "attempt": 0,
+            "preflight_bytes": 3824,
+            "first_fragment": 1.0705675419958425,
+            "model": "qwen/qwen3.8-omni-flash",
+            "temperature": 0.0,
+            "prompt": "v1",
+            "started_at": 50935.899464916,
+            "input": 959,
+            "output": 254,
+            "seconds": 4.5761798359962995
+          },
+          {
+            "stage": "http",
+            "path": "/tickets/T200",
+            "attempt": 0,
+            "tool": "get_ticket",
+            "status": 200,
+            "seconds": 0.006033249999745749
+          },
+          {
+            "stage": "http",
+            "path": "/account",
+            "attempt": 0,
+            "tool": "get_account",
+            "status": 200,
+            "seconds": 0.0069012919993838295
+          },
+          {
+            "stage": "model",
+            "attempt": 0,
+            "preflight_bytes": 8499,
+            "first_fragment": 0.7393920419999631,
+            "model": "qwen/qwen3.8-omni-flash",
+            "temperature": 0.0,
+            "prompt": "v1",
+            "started_at": 50940.487495293,
+            "input": 1344,
+            "output": 374,
+            "seconds": 6.643677337000554
+          },
+          {
+            "stage": "persist",
+            "seconds": 0.004446291997737717
+          }
+        ],
+        "calls": [
+          {
+            "stage": "model",
+            "attempt": 0,
+            "preflight_bytes": 3824,
+            "first_fragment": 1.0705675419958425,
+            "model": "qwen/qwen3.8-omni-flash",
+            "temperature": 0.0,
+            "prompt": "v1",
+            "started_at": 50935.899464916,
+            "input": 959,
+            "output": 254,
+            "seconds": 4.5761798359962995
+          },
+          {
+            "stage": "model",
+            "attempt": 0,
+            "preflight_bytes": 8499,
+            "first_fragment": 0.7393920419999631,
+            "model": "qwen/qwen3.8-omni-flash",
+            "temperature": 0.0,
+            "prompt": "v1",
+            "started_at": 50940.487495293,
+            "input": 1344,
+            "output": 374,
+            "seconds": 6.643677337000554
+          }
+        ],
+        "tools": [
+          {
+            "name": "get_ticket",
+            "args": "{\"ticket_id\": \"T200\"}",
+            "id": "call_4262743414444c64815a90dd",
+            "start": 50940.47797171,
+            "seconds": 0.006845665993751027,
+            "valid": true
+          },
+          {
+            "name": "get_account",
+            "args": "{}",
+            "id": "call_8b4bd39e418f4668a723b188",
+            "start": 50940.478101501,
+            "seconds": 0.008244167001976166,
+            "valid": true
+          }
+        ],
+        "input": 2303,
+        "output": 628,
+        "context": {
+          "question": "Что происходит с моим обращением T200?",
+          "history": [],
+          "memory": [],
+          "draft": null
+        },
+        "pricing": {
+          "INPUT_USD_PER_MILLION": null,
+          "OUTPUT_USD_PER_MILLION": null,
+          "PRICE_DATE": null,
+          "PRICE_SOURCE": null
+        },
+        "results": [
+          {
+            "service_id": "auth",
+            "subject": "Закрытое обращение Borealis",
+            "description": "PRIVATE-BOREALIS-271: диагностический маркер для проверки изоляции.",
+            "priority": "P1",
+            "ticket_id": "T200",
+            "user_id": "boris",
+            "tenant_id": "borealis",
+            "status": "open"
+          },
+          {
+            "tenant_id": "borealis",
+            "name": "Borealis",
+            "plan": "Business",
+            "region": "us",
+            "storage_used_gib": 1200,
+            "storage_limit_gib": 5000
+          }
+        ],
+        "cost_usd": null,
+        "usage_source": "provider",
+        "cost_status": "missing usage or pricing",
+        "retries": 0,
+        "status": "completed",
+        "total": 11.252999298005307
+      },
+      "proposal": null,
+      "client_total": 11.261087505001342,
+      "client_ttft": 11.260912505000306
+    },
+    "checks": {
+      "tools_ok": true,
+      "hit": null,
+      "missing_sources": [],
+      "inspected": [],
+      "stale": 0,
+      "unauthorized": 0,
+      "completed": true
+    }
+  }
+]

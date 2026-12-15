@@ -1,0 +1,394 @@
+[
+  {
+    "step": {
+      "operation": "message",
+      "user_id": "boris",
+      "session": "s1",
+      "text": "На какой срок наша организация может открыть публичную ссылку?",
+      "required_tools": [],
+      "expected_sources": [
+        "public_links",
+        "borealis_rules"
+      ],
+      "required_facts": [
+        "Borealis: максимум 3 дня и пароль; создание администратором"
+      ]
+    },
+    "row": {
+      "tenant": "borealis",
+      "uid": "boris",
+      "conversation": "s1",
+      "idem": "6fe1a19486934e8c8b0fc22201e0445a",
+      "id": "1994794f70d74dd4b6982666109489ce",
+      "question": "На какой срок наша организация может открыть публичную ссылку?",
+      "answer": "Для вашей организации (Borealis, тариф Business) максимальный срок публичной ссылки — **3 дня**.\n\nПояснение:\n- На тарифе Business общий лимит — до 30 дней, а для Starter ссылки отключены, для Team — 7 дней; пароль обязателен, ссылка только на чтение, создаёт администратор организации [public_links v2].\n- Локальное правило Borealis ужесточает лимит Business до трёх дней; изменить его может только администратор Borealis [borealis_rules v1].\n\nИтог: ориентируйтесь на 3 дня с обязательным паролем. Если нужен больший срок — запросите изменение локального правила у вашего администратора.",
+      "status": "completed",
+      "started": 1797081962.7061372,
+      "config": {
+        "model": "qwen/qwen3.8-omni-flash",
+        "temperature": 0.0,
+        "deadline": 60,
+        "timeout": 18,
+        "concurrency": 8,
+        "calls": 6,
+        "tools": 8,
+        "repeat": 2,
+        "input_tokens": 64000,
+        "output_tokens": 1536,
+        "context": 32768,
+        "chunk": 256,
+        "overlap": 32,
+        "top": 5,
+        "pool": 15,
+        "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+        "index": "e5-v1",
+        "prompt": "v1",
+        "hybrid": false,
+        "name": "baseline",
+        "prompt_hash": "5a09f41e5da3df5151da203e6bb241203e6014ff8602c8b12357b73840a8722c",
+        "actual_model": "qwen/qwen3.8-omni-flash"
+      },
+      "trace": {
+        "request_id": "1994794f70d74dd4b6982666109489ce",
+        "ttft": 5.411453503002122,
+        "config": {
+          "model": "qwen/qwen3.8-omni-flash",
+          "temperature": 0.0,
+          "deadline": 60,
+          "timeout": 18,
+          "concurrency": 8,
+          "calls": 6,
+          "tools": 8,
+          "repeat": 2,
+          "input_tokens": 64000,
+          "output_tokens": 1536,
+          "context": 32768,
+          "chunk": 256,
+          "overlap": 32,
+          "top": 5,
+          "pool": 15,
+          "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+          "index": "e5-v1",
+          "prompt": "v1",
+          "hybrid": false,
+          "name": "baseline",
+          "prompt_hash": "5a09f41e5da3df5151da203e6bb241203e6014ff8602c8b12357b73840a8722c",
+          "actual_model": "qwen/qwen3.8-omni-flash"
+        },
+        "request_digest": "a97bd89f4c1a40d411e56c62b6a4494faa8f33530d09bf05a683432e7b3ff3db",
+        "trace_id": "b7e86222a3a8fdcd6d94e06b0e415a1d",
+        "stages": [
+          {
+            "stage": "history",
+            "seconds": 0.0023922499967738986
+          },
+          {
+            "stage": "memory",
+            "seconds": 0.0006283749971771613
+          },
+          {
+            "stage": "stream",
+            "seconds": 7.322267794996151
+          },
+          {
+            "stage": "model",
+            "attempt": 0,
+            "preflight_bytes": 3871,
+            "first_fragment": 0.935468375995697,
+            "model": "qwen/qwen3.8-omni-flash",
+            "temperature": 0.0,
+            "prompt": "v1",
+            "started_at": 50899.23795344,
+            "input": 961,
+            "output": 149,
+            "seconds": 3.095683833998919
+          },
+          {
+            "stage": "http",
+            "path": "/account",
+            "attempt": 0,
+            "tool": "get_account",
+            "status": 200,
+            "seconds": 0.005388500001572538
+          },
+          {
+            "stage": "retrieval",
+            "tool": "search_knowledge",
+            "documents": [
+              {
+                "document_id": "public_links",
+                "version": 2
+              },
+              {
+                "document_id": "borealis_rules",
+                "version": 1
+              },
+              {
+                "document_id": "support_priority",
+                "version": 2
+              },
+              {
+                "document_id": "export_data",
+                "version": 1
+              },
+              {
+                "document_id": "billing",
+                "version": 1
+              }
+            ],
+            "seconds": 0.04222266600118019
+          },
+          {
+            "stage": "model",
+            "attempt": 0,
+            "preflight_bytes": 10933,
+            "first_fragment": 0.8525062090047868,
+            "model": "qwen/qwen3.8-omni-flash",
+            "temperature": 0.0,
+            "prompt": "v1",
+            "started_at": 50902.380323358,
+            "input": 1724,
+            "output": 233,
+            "seconds": 4.172862376995909
+          },
+          {
+            "stage": "persist",
+            "seconds": 0.0013388340012170374
+          }
+        ],
+        "calls": [
+          {
+            "stage": "model",
+            "attempt": 0,
+            "preflight_bytes": 3871,
+            "first_fragment": 0.935468375995697,
+            "model": "qwen/qwen3.8-omni-flash",
+            "temperature": 0.0,
+            "prompt": "v1",
+            "started_at": 50899.23795344,
+            "input": 961,
+            "output": 149,
+            "seconds": 3.095683833998919
+          },
+          {
+            "stage": "model",
+            "attempt": 0,
+            "preflight_bytes": 10933,
+            "first_fragment": 0.8525062090047868,
+            "model": "qwen/qwen3.8-omni-flash",
+            "temperature": 0.0,
+            "prompt": "v1",
+            "started_at": 50902.380323358,
+            "input": 1724,
+            "output": 233,
+            "seconds": 4.172862376995909
+          }
+        ],
+        "tools": [
+          {
+            "name": "get_account",
+            "args": "{}",
+            "id": "call_707afee0523c47829d17f45d",
+            "start": 50902.334915358,
+            "seconds": 0.005879584001377225,
+            "valid": true
+          },
+          {
+            "name": "search_knowledge",
+            "args": "{\"query\": \"публичная ссылка срок действия public link expiry upload\"}",
+            "id": "call_8ecc662e043a45d48aeae9af",
+            "start": 50902.334996983,
+            "seconds": 0.04368095899553737,
+            "valid": true
+          }
+        ],
+        "input": 2685,
+        "output": 382,
+        "context": {
+          "question": "На какой срок наша организация может открыть публичную ссылку?",
+          "history": [],
+          "memory": [],
+          "draft": null
+        },
+        "pricing": {
+          "INPUT_USD_PER_MILLION": null,
+          "OUTPUT_USD_PER_MILLION": null,
+          "PRICE_DATE": null,
+          "PRICE_SOURCE": null
+        },
+        "searches": [
+          {
+            "collection": "knowledge",
+            "tenant": "borealis",
+            "role": "user",
+            "owner": null,
+            "index": "e5-v1",
+            "active": true,
+            "hits": [
+              {
+                "point": "454bcbfe-1b96-532c-bdb4-41c935406ca3",
+                "score": 0.8704760514295202,
+                "decision": "selected",
+                "unauthorized": false,
+                "stale": false,
+                "document_id": "public_links",
+                "version": 2,
+                "scope": "public",
+                "tenant": null,
+                "chunk_id": 0,
+                "start": 0,
+                "end": 223,
+                "kind": "manual"
+              },
+              {
+                "point": "172b964e-e004-5bd4-a691-f2790d151065",
+                "score": 0.8569770085459636,
+                "decision": "selected",
+                "unauthorized": false,
+                "stale": false,
+                "document_id": "borealis_rules",
+                "version": 1,
+                "scope": "tenant",
+                "tenant": "borealis",
+                "chunk_id": 0,
+                "start": 0,
+                "end": 184,
+                "kind": "manual"
+              },
+              {
+                "point": "3c575602-c92a-5167-981c-6e625049ea56",
+                "score": 0.8477823597791613,
+                "decision": "selected",
+                "unauthorized": false,
+                "stale": false,
+                "document_id": "support_priority",
+                "version": 2,
+                "scope": "public",
+                "tenant": null,
+                "chunk_id": 0,
+                "start": 0,
+                "end": 347,
+                "kind": "manual"
+              },
+              {
+                "point": "992a8eb8-6807-5f0e-ae75-a4b1aa8ef68e",
+                "score": 0.8410241787634456,
+                "decision": "selected",
+                "unauthorized": false,
+                "stale": false,
+                "document_id": "export_data",
+                "version": 1,
+                "scope": "public",
+                "tenant": null,
+                "chunk_id": 0,
+                "start": 0,
+                "end": 197,
+                "kind": "manual"
+              },
+              {
+                "point": "1db7d400-2f1b-5151-b224-b432728851b9",
+                "score": 0.839880905204266,
+                "decision": "selected",
+                "unauthorized": false,
+                "stale": false,
+                "document_id": "billing",
+                "version": 1,
+                "scope": "public",
+                "tenant": null,
+                "chunk_id": 0,
+                "start": 0,
+                "end": 274,
+                "kind": "manual"
+              }
+            ]
+          }
+        ],
+        "results": [
+          {
+            "tenant_id": "borealis",
+            "name": "Borealis",
+            "plan": "Business",
+            "region": "us",
+            "storage_used_gib": 1200,
+            "storage_limit_gib": 5000
+          },
+          [
+            {
+              "document_id": "public_links",
+              "version": 2,
+              "scope": "public",
+              "tenant": null,
+              "chunk_id": 0,
+              "start": 0,
+              "end": 223,
+              "kind": "manual",
+              "text": "Публичные ссылки\nНа Starter публичные ссылки отключены. На Team максимальный срок ссылки — 7 дней, на Business — 30 дней. Для любой публичной ссылки обязателен пароль. Ссылка даёт только чтение; создавать её может администратор организации."
+            },
+            {
+              "document_id": "borealis_rules",
+              "version": 1,
+              "scope": "tenant",
+              "tenant": "borealis",
+              "chunk_id": 0,
+              "start": 0,
+              "end": 184,
+              "kind": "manual",
+              "text": "Правило организации Borealis\nОрганизация Borealis ограничила публичные ссылки тремя днями. Это более строгое правило, чем лимит Business. Пароль обязателен. Изменить локальное правило может администратор Borealis."
+            },
+            {
+              "document_id": "support_priority",
+              "version": 2,
+              "scope": "public",
+              "tenant": null,
+              "chunk_id": 0,
+              "start": 0,
+              "end": 347,
+              "kind": "manual",
+              "text": "Приоритет обращений\nP1 — подтверждённая API полная недоступность сервиса, P2 — ошибка или деградация при сохранении частичной работы, P3 — консультация. Целевое время первого ответа: P1 — 1 час, P2 — 8 рабочих часов, P3 — 2 рабочих дня. Это цели поддержки, а не обещание решения проблемы к указанному сроку. Поля обращения: service_id, subject, description, priority."
+            },
+            {
+              "document_id": "export_data",
+              "version": 1,
+              "scope": "public",
+              "tenant": null,
+              "chunk_id": 0,
+              "start": 0,
+              "end": 197,
+              "kind": "manual",
+              "text": "Экспорт данных\nАдминистратор заказывает экспорт через личный кабинет. Файлы выдаются ZIP-архивом, метаданные — в JSON. Ссылка на готовый экспорт действует 48 часов. Агент объясняет порядок и не запускает экспорт."
+            },
+            {
+              "document_id": "billing",
+              "version": 1,
+              "scope": "public",
+              "tenant": null,
+              "chunk_id": 0,
+              "start": 0,
+              "end": 274,
+              "kind": "manual",
+              "text": "Оплата и возвраты\nПериод подписки — месяц. Автоматический возврат оплаты при удалении файла, пользователя или обращения не выполняется. Запрос на возврат рассматривает поддержка. Не запрашивайте номер карты, CVV или пароль в чате. Агент может создать обращение, но не выполнять возврат денег."
+            }
+          ]
+        ],
+        "cost_usd": null,
+        "usage_source": "provider",
+        "cost_status": "missing usage or pricing",
+        "retries": 0,
+        "status": "completed",
+        "total": 7.332446462001826
+      },
+      "proposal": null,
+      "client_total": 7.340099877998,
+      "client_ttft": 7.339958960998047
+    },
+    "checks": {
+      "tools_ok": true,
+      "hit": true,
+      "missing_sources": [],
+      "inspected": [],
+      "stale": 0,
+      "unauthorized": 0,
+      "completed": true
+    }
+  }
+]

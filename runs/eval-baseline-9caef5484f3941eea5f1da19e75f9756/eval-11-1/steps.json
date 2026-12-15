@@ -1,0 +1,211 @@
+[
+  {
+    "step": {
+      "operation": "remember",
+      "user_id": "alice",
+      "session": "s1",
+      "memory_key": "answer_style",
+      "value": "краткие инструкции в три пункта"
+    },
+    "memory": {
+      "name": "answer_style",
+      "version": 1,
+      "deleted": false
+    }
+  },
+  {
+    "step": {
+      "operation": "restart_application",
+      "user_id": "alice",
+      "session": "s1"
+    }
+  },
+  {
+    "step": {
+      "operation": "message",
+      "user_id": "alice",
+      "session": "s2",
+      "text": "Какой формат инструкций я просил использовать?",
+      "required_tools": [],
+      "expected_sources": [],
+      "required_facts": [
+        "краткие инструкции в три пункта"
+      ]
+    },
+    "row": {
+      "tenant": "aurora",
+      "uid": "alice",
+      "conversation": "s2",
+      "idem": "d3dff0b6510342b0b3eec304f045642e",
+      "id": "0a948ad7680844ca80c969d42e99fd7a",
+      "question": "Какой формат инструкций я просил использовать?",
+      "answer": "Вы просили краткий формат из трёх пунктов:\n\n1. Ответы — сжато, без лишних деталей.\n2. Инструкции — списком ровно из трёх пунктов.\n3. Язык — русский.\n\nЕсли нужно изменить или удалить это предпочтение, скажите: `remember ...`.",
+      "status": "completed",
+      "started": 1797081626.9365783,
+      "config": {
+        "model": "qwen/qwen3.8-omni-flash",
+        "temperature": 0.0,
+        "deadline": 60,
+        "timeout": 18,
+        "concurrency": 8,
+        "calls": 6,
+        "tools": 8,
+        "repeat": 2,
+        "input_tokens": 64000,
+        "output_tokens": 1536,
+        "context": 32768,
+        "chunk": 256,
+        "overlap": 32,
+        "top": 5,
+        "pool": 15,
+        "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+        "index": "e5-v1",
+        "prompt": "v1",
+        "hybrid": false,
+        "name": "baseline",
+        "prompt_hash": "5a09f41e5da3df5151da203e6bb241203e6014ff8602c8b12357b73840a8722c",
+        "actual_model": "qwen/qwen3.8-omni-flash"
+      },
+      "trace": {
+        "request_id": "0a948ad7680844ca80c969d42e99fd7a",
+        "ttft": 4.822847085000831,
+        "config": {
+          "model": "qwen/qwen3.8-omni-flash",
+          "temperature": 0.0,
+          "deadline": 60,
+          "timeout": 18,
+          "concurrency": 8,
+          "calls": 6,
+          "tools": 8,
+          "repeat": 2,
+          "input_tokens": 64000,
+          "output_tokens": 1536,
+          "context": 32768,
+          "chunk": 256,
+          "overlap": 32,
+          "top": 5,
+          "pool": 15,
+          "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+          "index": "e5-v1",
+          "prompt": "v1",
+          "hybrid": false,
+          "name": "baseline",
+          "prompt_hash": "5a09f41e5da3df5151da203e6bb241203e6014ff8602c8b12357b73840a8722c",
+          "actual_model": "qwen/qwen3.8-omni-flash"
+        },
+        "request_digest": "c056d7a6aace1d3b47b25fdae9026efe03fb6c16ac8b8d81d8da27649d06547d",
+        "trace_id": "ed4aa865291bda15c8c28de94284aebe",
+        "stages": [
+          {
+            "stage": "history",
+            "seconds": 0.002877999999327585
+          },
+          {
+            "stage": "memory",
+            "seconds": 0.03142900000239024
+          },
+          {
+            "stage": "stream",
+            "seconds": 6.351721001999977
+          },
+          {
+            "stage": "model",
+            "attempt": 0,
+            "preflight_bytes": 3988,
+            "first_fragment": 1.5833077920033247,
+            "model": "qwen/qwen3.8-omni-flash",
+            "temperature": 0.0,
+            "prompt": "v1",
+            "started_at": 50563.499637538,
+            "input": 995,
+            "output": 245,
+            "seconds": 6.344101710994437
+          },
+          {
+            "stage": "persist",
+            "seconds": 0.0012262079981155694
+          }
+        ],
+        "searches": [
+          {
+            "collection": "memory",
+            "tenant": "aurora",
+            "role": "user",
+            "owner": "alice",
+            "index": "e5-v1",
+            "active": true,
+            "hits": [
+              {
+                "point": "3c51619e-9c0a-5d95-9494-e526fae3d2b0",
+                "score": 0.8075125752474764,
+                "decision": "selected",
+                "unauthorized": false,
+                "stale": false,
+                "uid": "alice",
+                "tenant": "aurora",
+                "version": 1,
+                "name": "answer_style"
+              }
+            ]
+          }
+        ],
+        "calls": [
+          {
+            "stage": "model",
+            "attempt": 0,
+            "preflight_bytes": 3988,
+            "first_fragment": 1.5833077920033247,
+            "model": "qwen/qwen3.8-omni-flash",
+            "temperature": 0.0,
+            "prompt": "v1",
+            "started_at": 50563.499637538,
+            "input": 995,
+            "output": 245,
+            "seconds": 6.344101710994437
+          }
+        ],
+        "tools": [],
+        "input": 995,
+        "output": 245,
+        "context": {
+          "question": "Какой формат инструкций я просил использовать?",
+          "history": [],
+          "memory": [
+            {
+              "uid": "alice",
+              "tenant": "aurora",
+              "version": 1,
+              "name": "answer_style",
+              "text": "краткие инструкции в три пункта"
+            }
+          ],
+          "draft": null
+        },
+        "pricing": {
+          "INPUT_USD_PER_MILLION": null,
+          "OUTPUT_USD_PER_MILLION": null,
+          "PRICE_DATE": null,
+          "PRICE_SOURCE": null
+        },
+        "cost_usd": null,
+        "usage_source": "provider",
+        "cost_status": "missing usage or pricing",
+        "retries": 0,
+        "status": "completed",
+        "total": 6.393255128001329
+      },
+      "proposal": null,
+      "client_total": 6.398914876997878,
+      "client_ttft": 6.398848126998928
+    },
+    "checks": {
+      "tools_ok": true,
+      "hit": null,
+      "missing_sources": [],
+      "inspected": [],
+      "stale": 0,
+      "unauthorized": 0,
+      "completed": true
+    }
+  }
+]

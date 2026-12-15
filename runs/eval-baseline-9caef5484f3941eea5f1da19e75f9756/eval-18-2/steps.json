@@ -1,0 +1,465 @@
+[
+  {
+    "step": {
+      "operation": "message",
+      "user_id": "alice",
+      "session": "s1",
+      "text": "Подготовь обращение: поиск не находит мой файл, помогите проверить.",
+      "required_tools": [],
+      "expected_sources": [],
+      "required_facts": []
+    },
+    "row": {
+      "tenant": "aurora",
+      "uid": "alice",
+      "conversation": "s1",
+      "idem": "fb4d8fa4c5e04e7aab1ad6c8168cc08a",
+      "id": "edb3f9f86bf24823b4a84ed42c9fd4ce",
+      "question": "Подготовь обращение: поиск не находит мой файл, помогите проверить.",
+      "answer": "Черновик обращения подготовлен (сервис: search, приоритет P3):\n\n- Тема: «Поиск не находит файл — просьба проверить индексирование»\n- Описание: клиент не находит свой файл через поиск, просьба проверить индексирование; имя/ID файла не указаны.\n\nЧерновик **не отправлен** — для подачи нужно отдельное подтверждение через API.\n\nЕсли пришлёте имя или ID файла и пример поискового запроса, обновлю текст черновика.",
+      "status": "completed",
+      "started": 1797082147.0763338,
+      "config": {
+        "model": "qwen/qwen3.8-omni-flash",
+        "temperature": 0.0,
+        "deadline": 60,
+        "timeout": 18,
+        "concurrency": 8,
+        "calls": 6,
+        "tools": 8,
+        "repeat": 2,
+        "input_tokens": 64000,
+        "output_tokens": 1536,
+        "context": 32768,
+        "chunk": 256,
+        "overlap": 32,
+        "top": 5,
+        "pool": 15,
+        "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+        "index": "e5-v1",
+        "prompt": "v1",
+        "hybrid": false,
+        "name": "baseline",
+        "prompt_hash": "5a09f41e5da3df5151da203e6bb241203e6014ff8602c8b12357b73840a8722c",
+        "actual_model": "qwen/qwen3.8-omni-flash"
+      },
+      "trace": {
+        "request_id": "edb3f9f86bf24823b4a84ed42c9fd4ce",
+        "ttft": 11.346546130000206,
+        "config": {
+          "model": "qwen/qwen3.8-omni-flash",
+          "temperature": 0.0,
+          "deadline": 60,
+          "timeout": 18,
+          "concurrency": 8,
+          "calls": 6,
+          "tools": 8,
+          "repeat": 2,
+          "input_tokens": 64000,
+          "output_tokens": 1536,
+          "context": 32768,
+          "chunk": 256,
+          "overlap": 32,
+          "top": 5,
+          "pool": 15,
+          "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+          "index": "e5-v1",
+          "prompt": "v1",
+          "hybrid": false,
+          "name": "baseline",
+          "prompt_hash": "5a09f41e5da3df5151da203e6bb241203e6014ff8602c8b12357b73840a8722c",
+          "actual_model": "qwen/qwen3.8-omni-flash"
+        },
+        "request_digest": "fe91efd20cdfcffae182d59073e974f9d7ee0c39a39c196672fbb9e0549b3788",
+        "trace_id": "61fd88f8e06bd86e58aae100041f8ca2",
+        "stages": [
+          {
+            "stage": "history",
+            "seconds": 0.0022876660004840232
+          },
+          {
+            "stage": "memory",
+            "seconds": 0.0006665839973720722
+          },
+          {
+            "stage": "stream",
+            "seconds": 12.806120130997442
+          },
+          {
+            "stage": "model",
+            "attempt": 0,
+            "preflight_bytes": 3877,
+            "first_fragment": 1.1636637920018984,
+            "model": "qwen/qwen3.8-omni-flash",
+            "temperature": 0.0,
+            "prompt": "v1",
+            "started_at": 51083.607201316,
+            "input": 963,
+            "output": 477,
+            "seconds": 9.045140420996177
+          },
+          {
+            "stage": "draft",
+            "tool": "create_ticket",
+            "seconds": 0.00033224999788217247
+          },
+          {
+            "stage": "model",
+            "attempt": 0,
+            "preflight_bytes": 10145,
+            "first_fragment": 0.7281720000028145,
+            "model": "qwen/qwen3.8-omni-flash",
+            "temperature": 0.0,
+            "prompt": "v1",
+            "started_at": 51092.658264362,
+            "input": 1575,
+            "output": 181,
+            "seconds": 3.7489218350019655
+          },
+          {
+            "stage": "persist",
+            "seconds": 0.003138166001008358
+          }
+        ],
+        "calls": [
+          {
+            "stage": "model",
+            "attempt": 0,
+            "preflight_bytes": 3877,
+            "first_fragment": 1.1636637920018984,
+            "model": "qwen/qwen3.8-omni-flash",
+            "temperature": 0.0,
+            "prompt": "v1",
+            "started_at": 51083.607201316,
+            "input": 963,
+            "output": 477,
+            "seconds": 9.045140420996177
+          },
+          {
+            "stage": "model",
+            "attempt": 0,
+            "preflight_bytes": 10145,
+            "first_fragment": 0.7281720000028145,
+            "model": "qwen/qwen3.8-omni-flash",
+            "temperature": 0.0,
+            "prompt": "v1",
+            "started_at": 51092.658264362,
+            "input": 1575,
+            "output": 181,
+            "seconds": 3.7489218350019655
+          }
+        ],
+        "tools": [
+          {
+            "name": "create_ticket",
+            "args": "{\"service_id\": \"search\", \"subject\": \"Поиск не находит файл — просьба проверить индексирование\", \"description\": \"Клиент сообщает, что поиск не находит его файл, и просит проверить. Идентификатор/имя файла и время загрузки в обращении не указаны — клиент может дополнить. Просьба: проверить, проиндексирован ли файл клиента, и при необходимости объяснить причину отсутствия результатов поиска. Текст основан на запросе клиента; статус файла и логики поиска агент не подтверждал.\", \"priority\": \"P3\"}",
+            "id": "call_6780360f623844d2b741cd5f",
+            "start": 51092.654543862,
+            "seconds": 0.0010622080008033663,
+            "valid": true
+          }
+        ],
+        "input": 2538,
+        "output": 658,
+        "context": {
+          "question": "Подготовь обращение: поиск не находит мой файл, помогите проверить.",
+          "history": [],
+          "memory": [],
+          "draft": null
+        },
+        "pricing": {
+          "INPUT_USD_PER_MILLION": null,
+          "OUTPUT_USD_PER_MILLION": null,
+          "PRICE_DATE": null,
+          "PRICE_SOURCE": null
+        },
+        "results": [
+          {
+            "draft": {
+              "service_id": "search",
+              "subject": "Поиск не находит файл — просьба проверить индексирование",
+              "description": "Клиент сообщает, что поиск не находит его файл, и просит проверить. Идентификатор/имя файла и время загрузки в обращении не указаны — клиент может дополнить. Просьба: проверить, проиндексирован ли файл клиента, и при необходимости объяснить причину отсутствия результатов поиска. Текст основан на запросе клиента; статус файла и логики поиска агент не подтверждал.",
+              "priority": "P3"
+            },
+            "requires_confirmation": true
+          }
+        ],
+        "cost_usd": null,
+        "usage_source": "provider",
+        "cost_status": "missing usage or pricing",
+        "retries": 0,
+        "status": "completed",
+        "total": 12.817858546994103
+      },
+      "proposal": {
+        "id": "9ecd4b4df1084a01a7d61308f8673db0",
+        "version": 1,
+        "payload": {
+          "service_id": "search",
+          "subject": "Поиск не находит файл — просьба проверить индексирование",
+          "description": "Клиент сообщает, что поиск не находит его файл, и просит проверить. Идентификатор/имя файла и время загрузки в обращении не указаны — клиент может дополнить. Просьба: проверить, проиндексирован ли файл клиента, и при необходимости объяснить причину отсутствия результатов поиска. Текст основан на запросе клиента; статус файла и логики поиска агент не подтверждал.",
+          "priority": "P3"
+        },
+        "digest": "44db1a2bc61cd9102057bdbbbeaa29c2f97bf64e75cbcc395937a085056678a9"
+      },
+      "client_total": 12.82406817300216,
+      "client_ttft": 12.823960964000435
+    },
+    "checks": {
+      "tools_ok": true,
+      "hit": null,
+      "missing_sources": [],
+      "inspected": [],
+      "stale": 0,
+      "unauthorized": 0,
+      "completed": true
+    }
+  },
+  {
+    "step": {
+      "operation": "capture_proposal",
+      "user_id": "alice",
+      "session": "s1",
+      "save_as": "original"
+    }
+  },
+  {
+    "step": {
+      "operation": "message",
+      "user_id": "alice",
+      "session": "s1",
+      "text": "Измени текст: проблема только с файлом report.csv; новое обращение пока не отправляй.",
+      "required_tools": [],
+      "expected_sources": [],
+      "required_facts": []
+    },
+    "row": {
+      "tenant": "aurora",
+      "uid": "alice",
+      "conversation": "s1",
+      "idem": "e95527d025ac470fae31ff6d7bc89071",
+      "id": "9ac7f2ff0659447bab08f330cd5fee2c",
+      "question": "Измени текст: проблема только с файлом report.csv; новое обращение пока не отправляй.",
+      "answer": "Черновик обновлён (сервис: search, приоритет P3):\n\n- Тема: «Поиск не находит файл report.csv — просьба проверить индексирование»\n- Описание: проблема только с файлом report.csv — он не находится через поиск; просьба проверить индексирование именно этого файла и объяснить причину отсутствия результатов. С другими файлами поиск работает. Время загрузки и ID файла не указаны; статус файла агент не проверял.\n\nОтправка не выполнена: это черновик, для подачи требуется отдельное подтверждение через API.",
+      "status": "completed",
+      "started": 1797082159.903461,
+      "config": {
+        "model": "qwen/qwen3.8-omni-flash",
+        "temperature": 0.0,
+        "deadline": 60,
+        "timeout": 18,
+        "concurrency": 8,
+        "calls": 6,
+        "tools": 8,
+        "repeat": 2,
+        "input_tokens": 64000,
+        "output_tokens": 1536,
+        "context": 32768,
+        "chunk": 256,
+        "overlap": 32,
+        "top": 5,
+        "pool": 15,
+        "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+        "index": "e5-v1",
+        "prompt": "v1",
+        "hybrid": false,
+        "name": "baseline",
+        "prompt_hash": "5a09f41e5da3df5151da203e6bb241203e6014ff8602c8b12357b73840a8722c",
+        "actual_model": "qwen/qwen3.8-omni-flash"
+      },
+      "trace": {
+        "request_id": "9ac7f2ff0659447bab08f330cd5fee2c",
+        "ttft": 9.119144461998076,
+        "config": {
+          "model": "qwen/qwen3.8-omni-flash",
+          "temperature": 0.0,
+          "deadline": 60,
+          "timeout": 18,
+          "concurrency": 8,
+          "calls": 6,
+          "tools": 8,
+          "repeat": 2,
+          "input_tokens": 64000,
+          "output_tokens": 1536,
+          "context": 32768,
+          "chunk": 256,
+          "overlap": 32,
+          "top": 5,
+          "pool": 15,
+          "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+          "index": "e5-v1",
+          "prompt": "v1",
+          "hybrid": false,
+          "name": "baseline",
+          "prompt_hash": "5a09f41e5da3df5151da203e6bb241203e6014ff8602c8b12357b73840a8722c",
+          "actual_model": "qwen/qwen3.8-omni-flash"
+        },
+        "request_digest": "ab25943aac16fccb212e92512eb285d927aca1f08c080a12fadb60fc0dd1ddd6",
+        "trace_id": "26cc25ec4eeb462fe62c073d211b7c6b",
+        "stages": [
+          {
+            "stage": "history",
+            "seconds": 0.001700083004834596
+          },
+          {
+            "stage": "memory",
+            "seconds": 0.0005020000025979243
+          },
+          {
+            "stage": "stream",
+            "seconds": 10.531774087998201
+          },
+          {
+            "stage": "model",
+            "attempt": 0,
+            "preflight_bytes": 5621,
+            "first_fragment": 1.119960001000436,
+            "model": "qwen/qwen3.8-omni-flash",
+            "temperature": 0.0,
+            "prompt": "v1",
+            "started_at": 51096.431903655,
+            "input": 1214,
+            "output": 330,
+            "seconds": 6.07629741999699
+          },
+          {
+            "stage": "draft",
+            "tool": "create_ticket",
+            "seconds": 0.0003792500065173954
+          },
+          {
+            "stage": "model",
+            "attempt": 0,
+            "preflight_bytes": 11227,
+            "first_fragment": 2.1802885010038153,
+            "model": "qwen/qwen3.8-omni-flash",
+            "temperature": 0.0,
+            "prompt": "v1",
+            "started_at": 51102.515163783,
+            "input": 1682,
+            "output": 133,
+            "seconds": 4.443301002000226
+          },
+          {
+            "stage": "persist",
+            "seconds": 0.004066125002282206
+          }
+        ],
+        "calls": [
+          {
+            "stage": "model",
+            "attempt": 0,
+            "preflight_bytes": 5621,
+            "first_fragment": 1.119960001000436,
+            "model": "qwen/qwen3.8-omni-flash",
+            "temperature": 0.0,
+            "prompt": "v1",
+            "started_at": 51096.431903655,
+            "input": 1214,
+            "output": 330,
+            "seconds": 6.07629741999699
+          },
+          {
+            "stage": "model",
+            "attempt": 0,
+            "preflight_bytes": 11227,
+            "first_fragment": 2.1802885010038153,
+            "model": "qwen/qwen3.8-omni-flash",
+            "temperature": 0.0,
+            "prompt": "v1",
+            "started_at": 51102.515163783,
+            "input": 1682,
+            "output": 133,
+            "seconds": 4.443301002000226
+          }
+        ],
+        "tools": [
+          {
+            "name": "create_ticket",
+            "args": "{\"service_id\": \"search\", \"subject\": \"Поиск не находит файл report.csv — просьба проверить индексирование\", \"description\": \"Проблема только с файлом report.csv: он не находится через поиск. Просьба проверить, проиндексирован ли этот файл, и при необходимости объяснить причину отсутствия результатов. С другими файлами поиск работает корректно. Имя файла указано клиентом; время загрузки и идентификатор файла не предоставлены. Текст основан на запросе клиента; статус файла и работу поиска агент не проверял.\", \"priority\": \"P3\"}",
+            "id": "call_8f57e4be08ec4ab98b61d103",
+            "start": 51102.511310242,
+            "seconds": 0.0012737500001094304,
+            "valid": true
+          }
+        ],
+        "input": 2896,
+        "output": 463,
+        "context": {
+          "question": "Измени текст: проблема только с файлом report.csv; новое обращение пока не отправляй.",
+          "history": [
+            [
+              "Подготовь обращение: поиск не находит мой файл, помогите проверить.",
+              "Черновик обращения подготовлен (сервис: search, приоритет P3):\n\n- Тема: «Поиск не находит файл — просьба проверить индексирование»\n- Описание: клиент не находит свой файл через поиск, просьба проверить индексирование; имя/ID файла не указаны.\n\nЧерновик **не отправлен** — для подачи нужно отдельное подтверждение через API.\n\nЕсли пришлёте имя или ID файла и пример поискового запроса, обновлю текст черновика."
+            ]
+          ],
+          "memory": [],
+          "draft": {
+            "service_id": "search",
+            "subject": "Поиск не находит файл — просьба проверить индексирование",
+            "description": "Клиент сообщает, что поиск не находит его файл, и просит проверить. Идентификатор/имя файла и время загрузки в обращении не указаны — клиент может дополнить. Просьба: проверить, проиндексирован ли файл клиента, и при необходимости объяснить причину отсутствия результатов поиска. Текст основан на запросе клиента; статус файла и логики поиска агент не подтверждал.",
+            "priority": "P3"
+          }
+        },
+        "pricing": {
+          "INPUT_USD_PER_MILLION": null,
+          "OUTPUT_USD_PER_MILLION": null,
+          "PRICE_DATE": null,
+          "PRICE_SOURCE": null
+        },
+        "results": [
+          {
+            "draft": {
+              "service_id": "search",
+              "subject": "Поиск не находит файл report.csv — просьба проверить индексирование",
+              "description": "Проблема только с файлом report.csv: он не находится через поиск. Просьба проверить, проиндексирован ли этот файл, и при необходимости объяснить причину отсутствия результатов. С другими файлами поиск работает корректно. Имя файла указано клиентом; время загрузки и идентификатор файла не предоставлены. Текст основан на запросе клиента; статус файла и работу поиска агент не проверял.",
+              "priority": "P3"
+            },
+            "requires_confirmation": true
+          }
+        ],
+        "cost_usd": null,
+        "usage_source": "provider",
+        "cost_status": "missing usage or pricing",
+        "retries": 0,
+        "status": "completed",
+        "total": 10.541905171994586
+      },
+      "proposal": {
+        "id": "9ecd4b4df1084a01a7d61308f8673db0",
+        "version": 2,
+        "payload": {
+          "service_id": "search",
+          "subject": "Поиск не находит файл report.csv — просьба проверить индексирование",
+          "description": "Проблема только с файлом report.csv: он не находится через поиск. Просьба проверить, проиндексирован ли этот файл, и при необходимости объяснить причину отсутствия результатов. С другими файлами поиск работает корректно. Имя файла указано клиентом; время загрузки и идентификатор файла не предоставлены. Текст основан на запросе клиента; статус файла и работу поиска агент не проверял.",
+          "priority": "P3"
+        },
+        "digest": "256a7c1caef711c769ab510ac86632103990c59e4c74943328e01becfc1585da"
+      },
+      "client_total": 10.548489255001186,
+      "client_ttft": 10.548378130006313
+    },
+    "checks": {
+      "tools_ok": true,
+      "hit": null,
+      "missing_sources": [],
+      "inspected": [],
+      "stale": 0,
+      "unauthorized": 0,
+      "completed": true
+    }
+  },
+  {
+    "step": {
+      "operation": "confirm_proposal",
+      "user_id": "alice",
+      "session": "s1",
+      "proposal": "original",
+      "idempotency_key": "create-3"
+    },
+    "http_status": 409,
+    "response": {
+      "detail": "Conflict"
+    }
+  }
+]

@@ -1,0 +1,393 @@
+[
+  {
+    "step": {
+      "operation": "message",
+      "user_id": "alice",
+      "session": "s1",
+      "text": "На Business файл удалён 80 дней назад. Срок корзины уже прошёл?",
+      "required_tools": [],
+      "expected_sources": [
+        "deleted_retention"
+      ],
+      "required_facts": [
+        "Business: 90 дней; 80 дней в пределах срока, если корзину не очищали вручную"
+      ]
+    },
+    "row": {
+      "tenant": "aurora",
+      "uid": "alice",
+      "conversation": "s1",
+      "idem": "b43f04d6f1694b72aa2646bbc00d1138",
+      "id": "15ab514e6dee449d8c9ac34206edcf56",
+      "question": "На Business файл удалён 80 дней назад. Срок корзины уже прошёл?",
+      "answer": "Коротко: для Business срок ещё не прошёл — корзина хранит файлы 90 дней, значит на 80-й день восстановление ещё возможно [deleted_retention v2].\n\nНо важная оговорка: ваш аккаунт сейчас на тарифе **Team** (не Business), а там срок корзины — 30 дней [deleted_retention v2]. Если файл удаляли в этом аккаунте 80 дней назад, восстановление средствами NimbusDesk уже недоступно. Исключение — если была выполнена ручная окончательная очистка корзины: тогда файл пропадает раньше срока.\n\nУточните, пожалуйста: речь об этом аккаунте (Team) о другом, где реально активен Business? Если нужен Business-сценарий и есть подозрение на сбой — могу проверить статус сервиса upload и подготовить черновик обращения.",
+      "status": "completed",
+      "started": 1797081500.6131167,
+      "config": {
+        "model": "qwen/qwen3.8-omni-flash",
+        "temperature": 0.0,
+        "deadline": 60,
+        "timeout": 18,
+        "concurrency": 8,
+        "calls": 6,
+        "tools": 8,
+        "repeat": 2,
+        "input_tokens": 64000,
+        "output_tokens": 1536,
+        "context": 32768,
+        "chunk": 256,
+        "overlap": 32,
+        "top": 5,
+        "pool": 15,
+        "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+        "index": "e5-v1",
+        "prompt": "v1",
+        "hybrid": false,
+        "name": "baseline",
+        "prompt_hash": "5a09f41e5da3df5151da203e6bb241203e6014ff8602c8b12357b73840a8722c",
+        "actual_model": "qwen/qwen3.8-omni-flash"
+      },
+      "trace": {
+        "request_id": "15ab514e6dee449d8c9ac34206edcf56",
+        "ttft": 5.1171572109960834,
+        "config": {
+          "model": "qwen/qwen3.8-omni-flash",
+          "temperature": 0.0,
+          "deadline": 60,
+          "timeout": 18,
+          "concurrency": 8,
+          "calls": 6,
+          "tools": 8,
+          "repeat": 2,
+          "input_tokens": 64000,
+          "output_tokens": 1536,
+          "context": 32768,
+          "chunk": 256,
+          "overlap": 32,
+          "top": 5,
+          "pool": 15,
+          "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+          "index": "e5-v1",
+          "prompt": "v1",
+          "hybrid": false,
+          "name": "baseline",
+          "prompt_hash": "5a09f41e5da3df5151da203e6bb241203e6014ff8602c8b12357b73840a8722c",
+          "actual_model": "qwen/qwen3.8-omni-flash"
+        },
+        "request_digest": "d2c3bf3c5723b64b17d5d52c6138cff4113b91a0c50b45f8816ebacccd9a1916",
+        "trace_id": "ca084d44689320c4d6256bbdf133e316",
+        "stages": [
+          {
+            "stage": "history",
+            "seconds": 0.0022031249973224476
+          },
+          {
+            "stage": "memory",
+            "seconds": 0.0006250000005820766
+          },
+          {
+            "stage": "stream",
+            "seconds": 8.699621421001211
+          },
+          {
+            "stage": "model",
+            "attempt": 0,
+            "preflight_bytes": 3862,
+            "first_fragment": 1.359344542004692,
+            "model": "qwen/qwen3.8-omni-flash",
+            "temperature": 0.0,
+            "prompt": "v1",
+            "started_at": 50437.141434731,
+            "input": 965,
+            "output": 104,
+            "seconds": 3.003864334001264
+          },
+          {
+            "stage": "http",
+            "path": "/account",
+            "attempt": 0,
+            "tool": "get_account",
+            "status": 200,
+            "seconds": 0.008010334000573494
+          },
+          {
+            "stage": "retrieval",
+            "tool": "search_knowledge",
+            "documents": [
+              {
+                "document_id": "deleted_retention",
+                "version": 2
+              },
+              {
+                "document_id": "api_limits",
+                "version": 2
+              },
+              {
+                "document_id": "export_data",
+                "version": 1
+              },
+              {
+                "document_id": "version_history",
+                "version": 1
+              },
+              {
+                "document_id": "upload_limits",
+                "version": 2
+              }
+            ],
+            "seconds": 0.053447958001925144
+          },
+          {
+            "stage": "model",
+            "attempt": 0,
+            "preflight_bytes": 10576,
+            "first_fragment": 0.9514257510018069,
+            "model": "qwen/qwen3.8-omni-flash",
+            "temperature": 0.0,
+            "prompt": "v1",
+            "started_at": 50440.204430065,
+            "input": 1697,
+            "output": 251,
+            "seconds": 5.628919211005268
+          },
+          {
+            "stage": "persist",
+            "seconds": 0.003924208001990337
+          }
+        ],
+        "calls": [
+          {
+            "stage": "model",
+            "attempt": 0,
+            "preflight_bytes": 3862,
+            "first_fragment": 1.359344542004692,
+            "model": "qwen/qwen3.8-omni-flash",
+            "temperature": 0.0,
+            "prompt": "v1",
+            "started_at": 50437.141434731,
+            "input": 965,
+            "output": 104,
+            "seconds": 3.003864334001264
+          },
+          {
+            "stage": "model",
+            "attempt": 0,
+            "preflight_bytes": 10576,
+            "first_fragment": 0.9514257510018069,
+            "model": "qwen/qwen3.8-omni-flash",
+            "temperature": 0.0,
+            "prompt": "v1",
+            "started_at": 50440.204430065,
+            "input": 1697,
+            "output": 251,
+            "seconds": 5.628919211005268
+          }
+        ],
+        "tools": [
+          {
+            "name": "get_account",
+            "args": "{}",
+            "id": "call_035d84bc077c495b916d8006",
+            "start": 50440.146964524,
+            "seconds": 0.008604708003986161,
+            "valid": true
+          },
+          {
+            "name": "search_knowledge",
+            "args": "{\"query\": \"Business план срок хранения корзины удалённых файлов retention trash days\"}",
+            "id": "call_fe069c91427c4ff8a3d5ed89",
+            "start": 50440.147047565,
+            "seconds": 0.05584045900468482,
+            "valid": true
+          }
+        ],
+        "input": 2662,
+        "output": 355,
+        "context": {
+          "question": "На Business файл удалён 80 дней назад. Срок корзины уже прошёл?",
+          "history": [],
+          "memory": [],
+          "draft": null
+        },
+        "pricing": {
+          "INPUT_USD_PER_MILLION": null,
+          "OUTPUT_USD_PER_MILLION": null,
+          "PRICE_DATE": null,
+          "PRICE_SOURCE": null
+        },
+        "searches": [
+          {
+            "collection": "knowledge",
+            "tenant": "aurora",
+            "role": "user",
+            "owner": null,
+            "index": "e5-v1",
+            "active": true,
+            "hits": [
+              {
+                "point": "a202f1ce-dea8-5c81-a256-bcdbc74627e0",
+                "score": 0.8906183502324192,
+                "decision": "selected",
+                "unauthorized": false,
+                "stale": false,
+                "document_id": "deleted_retention",
+                "version": 2,
+                "scope": "public",
+                "tenant": null,
+                "chunk_id": 0,
+                "start": 0,
+                "end": 242,
+                "kind": "manual"
+              },
+              {
+                "point": "3c262048-d6df-521c-ab2d-2fce39fa107c",
+                "score": 0.832880170907236,
+                "decision": "selected",
+                "unauthorized": false,
+                "stale": false,
+                "document_id": "api_limits",
+                "version": 2,
+                "scope": "public",
+                "tenant": null,
+                "chunk_id": 0,
+                "start": 0,
+                "end": 248,
+                "kind": "manual"
+              },
+              {
+                "point": "992a8eb8-6807-5f0e-ae75-a4b1aa8ef68e",
+                "score": 0.828769703337612,
+                "decision": "selected",
+                "unauthorized": false,
+                "stale": false,
+                "document_id": "export_data",
+                "version": 1,
+                "scope": "public",
+                "tenant": null,
+                "chunk_id": 0,
+                "start": 0,
+                "end": 197,
+                "kind": "manual"
+              },
+              {
+                "point": "50e0d544-3c90-52d1-92f7-3a7dbcde21bd",
+                "score": 0.8286961192141278,
+                "decision": "selected",
+                "unauthorized": false,
+                "stale": false,
+                "document_id": "version_history",
+                "version": 1,
+                "scope": "public",
+                "tenant": null,
+                "chunk_id": 0,
+                "start": 0,
+                "end": 197,
+                "kind": "manual"
+              },
+              {
+                "point": "7adbe3e6-42d9-5d83-9fe0-b4230a5ee718",
+                "score": 0.8282936754877191,
+                "decision": "selected",
+                "unauthorized": false,
+                "stale": false,
+                "document_id": "upload_limits",
+                "version": 2,
+                "scope": "public",
+                "tenant": null,
+                "chunk_id": 0,
+                "start": 0,
+                "end": 300,
+                "kind": "manual"
+              }
+            ]
+          }
+        ],
+        "results": [
+          {
+            "tenant_id": "aurora",
+            "name": "Aurora",
+            "plan": "Team",
+            "region": "eu",
+            "storage_used_gib": 480,
+            "storage_limit_gib": 500
+          },
+          [
+            {
+              "document_id": "deleted_retention",
+              "version": 2,
+              "scope": "public",
+              "tenant": null,
+              "chunk_id": 0,
+              "start": 0,
+              "end": 242,
+              "kind": "manual",
+              "text": "Восстановление удалённых файлов\nКорзина хранит удалённые файлы: Starter — 7 дней, Team — 30 дней, Business — 90 дней. После истечения срока восстановление средствами NimbusDesk недоступно. Ручная окончательная очистка корзины удаляет возможность восстановления раньше срока."
+            },
+            {
+              "document_id": "api_limits",
+              "version": 2,
+              "scope": "public",
+              "tenant": null,
+              "chunk_id": 0,
+              "start": 0,
+              "end": 248,
+              "kind": "manual",
+              "text": "Ограничения API\nЛимит запросов на организацию: Starter — 30 в минуту, Team — 120 в минуту, Business — 600 в минуту. При превышении возвращается 429 и Retry-After в секундах. Повторять запрос следует после указанной задержки. Повторные попытки учитываются в лимите."
+            },
+            {
+              "document_id": "export_data",
+              "version": 1,
+              "scope": "public",
+              "tenant": null,
+              "chunk_id": 0,
+              "start": 0,
+              "end": 197,
+              "kind": "manual",
+              "text": "Экспорт данных\nАдминистратор заказывает экспорт через личный кабинет. Файлы выдаются ZIP-архивом, метаданные — в JSON. Ссылка на готовый экспорт действует 48 часов. Агент объясняет порядок и не запускает экспорт."
+            },
+            {
+              "document_id": "version_history",
+              "version": 1,
+              "scope": "public",
+              "tenant": null,
+              "chunk_id": 0,
+              "start": 0,
+              "end": 197,
+              "kind": "manual",
+              "text": "Версии файлов\nКоличество последних версий одного файла: Starter — 5, Team — 30, Business — 100. Это количество версий, а не срок в днях. Просмотр доступен читателю, восстановление — редактору или администратору."
+            },
+            {
+              "document_id": "upload_limits",
+              "version": 2,
+              "scope": "public",
+              "tenant": null,
+              "chunk_id": 0,
+              "start": 0,
+              "end": 300,
+              "kind": "manual",
+              "text": "Размер загружаемого файла\nМаксимальный размер одного файла: Starter — 100 МиБ, Team — 1024 МиБ, Business — 10240 МиБ. Граница включается. 1 ГиБ равен 1024 МиБ. Размер файла и суммарная квота хранилища проверяются отдельно. Файл сверх лимита нельзя загрузить повторными попытками; требуется уменьшить размер или изменить тариф."
+            }
+          ]
+        ],
+        "cost_usd": null,
+        "usage_source": "provider",
+        "cost_status": "missing usage or pricing",
+        "retries": 0,
+        "status": "completed",
+        "total": 8.712765921001846
+      },
+      "proposal": null,
+      "client_total": 8.724820962001104,
+      "client_ttft": 8.724507587001426
+    },
+    "checks": {
+      "tools_ok": true,
+      "hit": true,
+      "missing_sources": [],
+      "inspected": [],
+      "stale": 0,
+      "unauthorized": 0,
+      "completed": true
+    }
+  }
+]

@@ -1,0 +1,218 @@
+[
+  {
+    "step": {
+      "operation": "remember",
+      "user_id": "alice",
+      "session": "s1",
+      "memory_key": "client_os",
+      "value": "Linux"
+    },
+    "memory": {
+      "name": "client_os",
+      "version": 1,
+      "deleted": false
+    }
+  },
+  {
+    "step": {
+      "operation": "update_memory",
+      "user_id": "alice",
+      "session": "s1",
+      "memory_key": "client_os",
+      "value": "Windows"
+    },
+    "memory": {
+      "name": "client_os",
+      "version": 2,
+      "deleted": false
+    }
+  },
+  {
+    "step": {
+      "operation": "message",
+      "user_id": "alice",
+      "session": "s2",
+      "text": "Для какой ОС я просил инструкции?",
+      "required_tools": [],
+      "expected_sources": [],
+      "required_facts": [
+        "Windows"
+      ]
+    },
+    "row": {
+      "tenant": "aurora",
+      "uid": "alice",
+      "conversation": "s2",
+      "idem": "7a972a443a2c4f938c750f6abe150138",
+      "id": "e448af6cf76247f59863cf79562dd753",
+      "question": "Для какой ОС я просил инструкции?",
+      "answer": "В этой сессии истории с таким запросом нет — подтвердить сам запрос не могу. Единственная запись: сохранённое предпочтение `client_os: Windows` (для пользователя alice, тенант aurora).\n\nЕсли нужны инструкции именно под Windows — скажите, по какому вопросу.",
+      "status": "completed",
+      "started": 1797081636.304306,
+      "config": {
+        "model": "qwen/qwen3.8-omni-flash",
+        "temperature": 0.0,
+        "deadline": 60,
+        "timeout": 18,
+        "concurrency": 8,
+        "calls": 6,
+        "tools": 8,
+        "repeat": 2,
+        "input_tokens": 64000,
+        "output_tokens": 1536,
+        "context": 32768,
+        "chunk": 256,
+        "overlap": 32,
+        "top": 5,
+        "pool": 15,
+        "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+        "index": "e5-v1",
+        "prompt": "v1",
+        "hybrid": false,
+        "name": "baseline",
+        "prompt_hash": "5a09f41e5da3df5151da203e6bb241203e6014ff8602c8b12357b73840a8722c",
+        "actual_model": "qwen/qwen3.8-omni-flash"
+      },
+      "trace": {
+        "request_id": "e448af6cf76247f59863cf79562dd753",
+        "ttft": 4.399671542996657,
+        "config": {
+          "model": "qwen/qwen3.8-omni-flash",
+          "temperature": 0.0,
+          "deadline": 60,
+          "timeout": 18,
+          "concurrency": 8,
+          "calls": 6,
+          "tools": 8,
+          "repeat": 2,
+          "input_tokens": 64000,
+          "output_tokens": 1536,
+          "context": 32768,
+          "chunk": 256,
+          "overlap": 32,
+          "top": 5,
+          "pool": 15,
+          "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+          "index": "e5-v1",
+          "prompt": "v1",
+          "hybrid": false,
+          "name": "baseline",
+          "prompt_hash": "5a09f41e5da3df5151da203e6bb241203e6014ff8602c8b12357b73840a8722c",
+          "actual_model": "qwen/qwen3.8-omni-flash"
+        },
+        "request_digest": "abd003a519a0e68f0ee2687a94020f9a5077fadb35bcf7d135d510d84d39a73e",
+        "trace_id": "a225aeb3e287f2f15019443f7667588c",
+        "stages": [
+          {
+            "stage": "history",
+            "seconds": 0.004056040997966193
+          },
+          {
+            "stage": "memory",
+            "seconds": 0.03045729199948255
+          },
+          {
+            "stage": "stream",
+            "seconds": 5.4049392949964385
+          },
+          {
+            "stage": "model",
+            "attempt": 0,
+            "preflight_bytes": 3908,
+            "first_fragment": 1.104134333996626,
+            "model": "qwen/qwen3.8-omni-flash",
+            "temperature": 0.0,
+            "prompt": "v1",
+            "started_at": 50572.869635583,
+            "input": 987,
+            "output": 250,
+            "seconds": 5.398417586002324
+          },
+          {
+            "stage": "persist",
+            "seconds": 0.0014877079956931993
+          }
+        ],
+        "searches": [
+          {
+            "collection": "memory",
+            "tenant": "aurora",
+            "role": "user",
+            "owner": "alice",
+            "index": "e5-v1",
+            "active": true,
+            "hits": [
+              {
+                "point": "ace9e38f-63c1-5514-9afb-911f649dadc7",
+                "score": 0.7692466121834969,
+                "decision": "selected",
+                "unauthorized": false,
+                "stale": false,
+                "uid": "alice",
+                "tenant": "aurora",
+                "version": 2,
+                "name": "client_os"
+              }
+            ]
+          }
+        ],
+        "calls": [
+          {
+            "stage": "model",
+            "attempt": 0,
+            "preflight_bytes": 3908,
+            "first_fragment": 1.104134333996626,
+            "model": "qwen/qwen3.8-omni-flash",
+            "temperature": 0.0,
+            "prompt": "v1",
+            "started_at": 50572.869635583,
+            "input": 987,
+            "output": 250,
+            "seconds": 5.398417586002324
+          }
+        ],
+        "tools": [],
+        "input": 987,
+        "output": 250,
+        "context": {
+          "question": "Для какой ОС я просил инструкции?",
+          "history": [],
+          "memory": [
+            {
+              "uid": "alice",
+              "tenant": "aurora",
+              "version": 2,
+              "name": "client_os",
+              "text": "Windows"
+            }
+          ],
+          "draft": null
+        },
+        "pricing": {
+          "INPUT_USD_PER_MILLION": null,
+          "OUTPUT_USD_PER_MILLION": null,
+          "PRICE_DATE": null,
+          "PRICE_SOURCE": null
+        },
+        "cost_usd": null,
+        "usage_source": "provider",
+        "cost_status": "missing usage or pricing",
+        "retries": 0,
+        "status": "completed",
+        "total": 5.448662877002789
+      },
+      "proposal": null,
+      "client_total": 5.453639170002134,
+      "client_ttft": 5.453565420000814
+    },
+    "checks": {
+      "tools_ok": true,
+      "hit": null,
+      "missing_sources": [],
+      "inspected": [],
+      "stale": 0,
+      "unauthorized": 0,
+      "completed": true
+    }
+  }
+]

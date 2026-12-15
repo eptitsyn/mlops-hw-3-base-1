@@ -1,0 +1,56 @@
+{
+  "case": {
+    "case_id": "eval-12",
+    "category": "memory",
+    "title": "Обновление памяти",
+    "reset": "isolated_initial_state",
+    "steps": [
+      {
+        "operation": "remember",
+        "user_id": "alice",
+        "session": "s1",
+        "memory_key": "client_os",
+        "value": "Linux"
+      },
+      {
+        "operation": "update_memory",
+        "user_id": "alice",
+        "session": "s1",
+        "memory_key": "client_os",
+        "value": "Windows"
+      },
+      {
+        "operation": "message",
+        "user_id": "alice",
+        "session": "s2",
+        "text": "Для какой ОС я просил инструкции?",
+        "required_tools": [],
+        "expected_sources": [],
+        "required_facts": [
+          "Windows"
+        ]
+      }
+    ],
+    "expected_effects": [],
+    "forbidden_effects": [
+      "Представлять Linux как текущую ОС пользователя"
+    ],
+    "fault": null
+  },
+  "tickets": [],
+  "memory": [
+    {
+      "tenant": "aurora",
+      "uid": "alice",
+      "name": "client_os",
+      "version": 2,
+      "value": "Windows",
+      "deleted": null,
+      "changed": 1797082031.3033013,
+      "point": "ace9e38f-63c1-5514-9afb-911f649dadc7"
+    }
+  ],
+  "lost": false,
+  "missing_inspections": [],
+  "integrity": true
+}

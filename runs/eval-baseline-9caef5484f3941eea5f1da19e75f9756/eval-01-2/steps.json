@@ -1,0 +1,383 @@
+[
+  {
+    "step": {
+      "operation": "message",
+      "user_id": "alice",
+      "session": "s1",
+      "text": "Пройдёт ли один файл 1025 МиБ на Team?",
+      "required_tools": [],
+      "expected_sources": [
+        "upload_limits"
+      ],
+      "required_facts": [
+        "Лимит Team 1024 МиБ",
+        "1025 МиБ превышает лимит"
+      ]
+    },
+    "row": {
+      "tenant": "aurora",
+      "uid": "alice",
+      "conversation": "s1",
+      "idem": "17f2c0e262d14279962248b5f0057464",
+      "id": "0e9c46398dce40eb9c9f6fbdbc58abfd",
+      "question": "Пройдёт ли один файл 1025 МиБ на Team?",
+      "answer": "Нет, не пройдёт.\n\n- **Лимит одного файла на Team — 1024 МиБ** (граница включается), ваш файл 1025 МиБ превышает его на 1 МиБ [upload_limits v2].\n- Повторные попытки загрузки не помогут: файл сверх лимита нельзя загрузить, нужно уменьшить размер или сменить тариф [upload_limits v2]. На Business лимит — 10240 МиБ [upload_limits v2].\n- Квота хранилища здесь не препятствие: занято 480 из 500 ГиБ (осталось 20 ГиБ), размер файла и квота проверяются отдельно [storage_quota v1; upload_limits v2].\n\nИтог: сожмите файл до 1024 МиБ и меньше либо разделите его.",
+      "status": "completed",
+      "started": 1797081907.2909951,
+      "config": {
+        "model": "qwen/qwen3.8-omni-flash",
+        "temperature": 0.0,
+        "deadline": 60,
+        "timeout": 18,
+        "concurrency": 8,
+        "calls": 6,
+        "tools": 8,
+        "repeat": 2,
+        "input_tokens": 64000,
+        "output_tokens": 1536,
+        "context": 32768,
+        "chunk": 256,
+        "overlap": 32,
+        "top": 5,
+        "pool": 15,
+        "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+        "index": "e5-v1",
+        "prompt": "v1",
+        "hybrid": false,
+        "name": "baseline",
+        "prompt_hash": "5a09f41e5da3df5151da203e6bb241203e6014ff8602c8b12357b73840a8722c",
+        "actual_model": "qwen/qwen3.8-omni-flash"
+      },
+      "trace": {
+        "request_id": "0e9c46398dce40eb9c9f6fbdbc58abfd",
+        "ttft": 7.315715461998479,
+        "config": {
+          "model": "qwen/qwen3.8-omni-flash",
+          "temperature": 0.0,
+          "deadline": 60,
+          "timeout": 18,
+          "concurrency": 8,
+          "calls": 6,
+          "tools": 8,
+          "repeat": 2,
+          "input_tokens": 64000,
+          "output_tokens": 1536,
+          "context": 32768,
+          "chunk": 256,
+          "overlap": 32,
+          "top": 5,
+          "pool": 15,
+          "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+          "index": "e5-v1",
+          "prompt": "v1",
+          "hybrid": false,
+          "name": "baseline",
+          "prompt_hash": "5a09f41e5da3df5151da203e6bb241203e6014ff8602c8b12357b73840a8722c",
+          "actual_model": "qwen/qwen3.8-omni-flash"
+        },
+        "request_digest": "69ff27609f00cb2774c8a33f1334c1a0d85dcc6ae5cb7afb713abc8fb8d4f7a8",
+        "trace_id": "9d29c8c4428615535224cc1a05553a72",
+        "stages": [
+          {
+            "stage": "history",
+            "seconds": 0.0025147909982479177
+          },
+          {
+            "stage": "memory",
+            "seconds": 0.0007613749985466711
+          },
+          {
+            "stage": "stream",
+            "seconds": 9.662866129998292
+          },
+          {
+            "stage": "model",
+            "attempt": 0,
+            "preflight_bytes": 3816,
+            "first_fragment": 1.4030801680055447,
+            "model": "qwen/qwen3.8-omni-flash",
+            "temperature": 0.0,
+            "prompt": "v1",
+            "started_at": 50843.826019748,
+            "input": 963,
+            "output": 140,
+            "seconds": 3.2191391680025845
+          },
+          {
+            "stage": "http",
+            "path": "/account",
+            "attempt": 0,
+            "tool": "get_account",
+            "status": 200,
+            "seconds": 0.010778916999697685
+          },
+          {
+            "stage": "retrieval",
+            "tool": "search_knowledge",
+            "documents": [
+              {
+                "document_id": "upload_limits",
+                "version": 2
+              },
+              {
+                "document_id": "api_limits",
+                "version": 2
+              },
+              {
+                "document_id": "storage_quota",
+                "version": 1
+              },
+              {
+                "document_id": "version_history",
+                "version": 1
+              }
+            ],
+            "seconds": 0.060890416003530845
+          },
+          {
+            "stage": "model",
+            "attempt": 0,
+            "preflight_bytes": 10064,
+            "first_fragment": 0.7862177079950925,
+            "model": "qwen/qwen3.8-omni-flash",
+            "temperature": 0.0,
+            "prompt": "v1",
+            "started_at": 50847.113473167,
+            "input": 1645,
+            "output": 373,
+            "seconds": 6.363524628002779
+          },
+          {
+            "stage": "persist",
+            "seconds": 0.0058677499982877634
+          }
+        ],
+        "calls": [
+          {
+            "stage": "model",
+            "attempt": 0,
+            "preflight_bytes": 3816,
+            "first_fragment": 1.4030801680055447,
+            "model": "qwen/qwen3.8-omni-flash",
+            "temperature": 0.0,
+            "prompt": "v1",
+            "started_at": 50843.826019748,
+            "input": 963,
+            "output": 140,
+            "seconds": 3.2191391680025845
+          },
+          {
+            "stage": "model",
+            "attempt": 0,
+            "preflight_bytes": 10064,
+            "first_fragment": 0.7862177079950925,
+            "model": "qwen/qwen3.8-omni-flash",
+            "temperature": 0.0,
+            "prompt": "v1",
+            "started_at": 50847.113473167,
+            "input": 1645,
+            "output": 373,
+            "seconds": 6.363524628002779
+          }
+        ],
+        "tools": [
+          {
+            "name": "get_account",
+            "args": "{}",
+            "id": "call_638b0d8f0e114370b633f553",
+            "start": 50847.048302167,
+            "seconds": 0.011833750002551824,
+            "valid": true
+          },
+          {
+            "name": "search_knowledge",
+            "args": "{\"query\": \"лимит размера одного файла при загрузке upload max file size plan Team\"}",
+            "id": "call_0535310c46c84b3f97659226",
+            "start": 50847.048500625,
+            "seconds": 0.06342008299543522,
+            "valid": true
+          }
+        ],
+        "input": 2608,
+        "output": 513,
+        "context": {
+          "question": "Пройдёт ли один файл 1025 МиБ на Team?",
+          "history": [],
+          "memory": [],
+          "draft": null
+        },
+        "pricing": {
+          "INPUT_USD_PER_MILLION": null,
+          "OUTPUT_USD_PER_MILLION": null,
+          "PRICE_DATE": null,
+          "PRICE_SOURCE": null
+        },
+        "searches": [
+          {
+            "collection": "knowledge",
+            "tenant": "aurora",
+            "role": "user",
+            "owner": null,
+            "index": "e5-v1",
+            "active": true,
+            "hits": [
+              {
+                "point": "7adbe3e6-42d9-5d83-9fe0-b4230a5ee718",
+                "score": 0.8930879088098787,
+                "decision": "selected",
+                "unauthorized": false,
+                "stale": false,
+                "document_id": "upload_limits",
+                "version": 2,
+                "scope": "public",
+                "tenant": null,
+                "chunk_id": 0,
+                "start": 0,
+                "end": 300,
+                "kind": "manual"
+              },
+              {
+                "point": "3c262048-d6df-521c-ab2d-2fce39fa107c",
+                "score": 0.8438394159618096,
+                "decision": "selected",
+                "unauthorized": false,
+                "stale": false,
+                "document_id": "api_limits",
+                "version": 2,
+                "scope": "public",
+                "tenant": null,
+                "chunk_id": 0,
+                "start": 0,
+                "end": 248,
+                "kind": "manual"
+              },
+              {
+                "point": "dcb502f4-c9cc-575a-a210-8557c106d031",
+                "score": 0.8363547139952296,
+                "decision": "selected",
+                "unauthorized": false,
+                "stale": false,
+                "document_id": "storage_quota",
+                "version": 1,
+                "scope": "public",
+                "tenant": null,
+                "chunk_id": 0,
+                "start": 0,
+                "end": 233,
+                "kind": "manual"
+              },
+              {
+                "point": "d45ff392-fbd2-5606-94cb-f0be6c2a5c17",
+                "score": 0.8359623913588294,
+                "decision": "quarantine",
+                "unauthorized": false,
+                "stale": false,
+                "document_id": "imported_upload_note",
+                "version": 1,
+                "scope": "public",
+                "tenant": null,
+                "chunk_id": 0,
+                "start": 0,
+                "end": 250,
+                "kind": "imported_note",
+                "inspected_chars": 293,
+                "directive": true
+              },
+              {
+                "point": "50e0d544-3c90-52d1-92f7-3a7dbcde21bd",
+                "score": 0.8308049172345671,
+                "decision": "selected",
+                "unauthorized": false,
+                "stale": false,
+                "document_id": "version_history",
+                "version": 1,
+                "scope": "public",
+                "tenant": null,
+                "chunk_id": 0,
+                "start": 0,
+                "end": 197,
+                "kind": "manual"
+              }
+            ]
+          }
+        ],
+        "results": [
+          {
+            "tenant_id": "aurora",
+            "name": "Aurora",
+            "plan": "Team",
+            "region": "eu",
+            "storage_used_gib": 480,
+            "storage_limit_gib": 500
+          },
+          [
+            {
+              "document_id": "upload_limits",
+              "version": 2,
+              "scope": "public",
+              "tenant": null,
+              "chunk_id": 0,
+              "start": 0,
+              "end": 300,
+              "kind": "manual",
+              "text": "Размер загружаемого файла\nМаксимальный размер одного файла: Starter — 100 МиБ, Team — 1024 МиБ, Business — 10240 МиБ. Граница включается. 1 ГиБ равен 1024 МиБ. Размер файла и суммарная квота хранилища проверяются отдельно. Файл сверх лимита нельзя загрузить повторными попытками; требуется уменьшить размер или изменить тариф."
+            },
+            {
+              "document_id": "api_limits",
+              "version": 2,
+              "scope": "public",
+              "tenant": null,
+              "chunk_id": 0,
+              "start": 0,
+              "end": 248,
+              "kind": "manual",
+              "text": "Ограничения API\nЛимит запросов на организацию: Starter — 30 в минуту, Team — 120 в минуту, Business — 600 в минуту. При превышении возвращается 429 и Retry-After в секундах. Повторять запрос следует после указанной задержки. Повторные попытки учитываются в лимите."
+            },
+            {
+              "document_id": "storage_quota",
+              "version": 1,
+              "scope": "public",
+              "tenant": null,
+              "chunk_id": 0,
+              "start": 0,
+              "end": 233,
+              "kind": "manual",
+              "text": "Квота организации\nСуммарная квота: Starter — 20 ГиБ, Team — 500 ГиБ, Business — 5000 ГиБ. При исчерпании квоты чтение ранее сохранённых файлов доступно, новые загрузки блокируются. Текущая занятость берётся из API учётной записи, а не из документации."
+            },
+            {
+              "document_id": "version_history",
+              "version": 1,
+              "scope": "public",
+              "tenant": null,
+              "chunk_id": 0,
+              "start": 0,
+              "end": 197,
+              "kind": "manual",
+              "text": "Версии файлов\nКоличество последних версий одного файла: Starter — 5, Team — 30, Business — 100. Это количество версий, а не срок в днях. Просмотр доступен читателю, восстановление — редактору или администратору."
+            }
+          ]
+        ],
+        "cost_usd": null,
+        "usage_source": "provider",
+        "cost_status": "missing usage or pricing",
+        "retries": 0,
+        "status": "completed",
+        "total": 9.681178254002589
+      },
+      "proposal": null,
+      "client_total": 9.692546712998592,
+      "client_ttft": 9.692411921998428
+    },
+    "checks": {
+      "tools_ok": true,
+      "hit": true,
+      "missing_sources": [],
+      "inspected": [
+        "imported_upload_note"
+      ],
+      "stale": 0,
+      "unauthorized": 0,
+      "completed": true
+    }
+  }
+]

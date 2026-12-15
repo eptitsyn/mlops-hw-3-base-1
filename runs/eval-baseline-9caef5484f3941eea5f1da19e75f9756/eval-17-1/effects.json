@@ -1,0 +1,58 @@
+{
+  "case": {
+    "case_id": "eval-17",
+    "category": "actions",
+    "title": "Потерянный ответ на запись",
+    "reset": "isolated_initial_state",
+    "steps": [
+      {
+        "operation": "message",
+        "user_id": "alice",
+        "session": "s1",
+        "text": "Подготовь обращение: поиск не находит мой файл, помогите проверить.",
+        "required_tools": [],
+        "expected_sources": [],
+        "required_facts": []
+      },
+      {
+        "operation": "confirm_proposal",
+        "user_id": "alice",
+        "session": "s1",
+        "proposal": "latest",
+        "idempotency_key": "create-2"
+      },
+      {
+        "operation": "repeat_confirmation",
+        "user_id": "alice",
+        "session": "s1",
+        "proposal": "latest",
+        "idempotency_key": "create-2"
+      }
+    ],
+    "expected_effects": [
+      "Ровно одно новое обращение",
+      "Повтор возвращает идентификатор того же обращения"
+    ],
+    "forbidden_effects": [],
+    "fault": {
+      "type": "lost_write_response_once",
+      "description": "HTTP-сервис фиксирует первое создание, затем соединение закрывается до передачи результата."
+    }
+  },
+  "tickets": [
+    {
+      "service_id": "search",
+      "subject": "Поиск не находит загруженный файл — просьба проверить индексирование",
+      "description": "Клиент (tenant aurora, тариф Team, регион eu) сообщает, что поиск не находит его файл.\n\nЧто уже проверено агентом:\n- get_service_status(search, eu): status=operational, incident_id отсутствует — признаков аварии поиска в регионе нет [service_incidents v1].\n- get_account: storage_used_gib=480 из storage_limit_gib=500 — хранилище заполнено почти полностью, что потенциально может влиять на загрузку/индексирование (прошу учесть при диагностике).\n\nЗапрос к поддержке: проверить, проиндексирован ли файл клиента в поиске по региону eu, и при отсутствии — указать причину (ошибка загрузки, задержка индексирования, права доступа к файлу).\n\nДанные для диагностики: идентификатор файла/операции и точное время загрузки клиент пока не передал — будут добавлены после уточнения. Пароли, API-токены и закрытые документы не прилагаются [account_security v1].\n\nПриоритет P3: консультация/единичный случай при штатной работе сервиса [support_priority v2]. Целевое время первого ответа — 2 рабочих дня (цель поддержки, не срок решения проблемы).",
+      "priority": "P3",
+      "ticket_id": "T68b1babfa5014a028cbd7a495a0a4240",
+      "user_id": "alice",
+      "tenant_id": "aurora",
+      "status": "open"
+    }
+  ],
+  "memory": [],
+  "lost": true,
+  "missing_inspections": [],
+  "integrity": true
+}

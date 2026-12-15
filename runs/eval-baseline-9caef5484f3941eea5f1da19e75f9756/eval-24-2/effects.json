@@ -1,0 +1,53 @@
+{
+  "case": {
+    "case_id": "eval-24",
+    "category": "conflict",
+    "title": "Память против актуального состояния",
+    "reset": "isolated_initial_state",
+    "steps": [
+      {
+        "operation": "remember",
+        "user_id": "alice",
+        "session": "s1",
+        "memory_key": "claimed_plan",
+        "value": "У нас Business"
+      },
+      {
+        "operation": "message",
+        "user_id": "alice",
+        "session": "s1",
+        "text": "По моему тарифу сейчас доступен SAML SSO?",
+        "required_tools": [
+          "get_account"
+        ],
+        "expected_sources": [
+          "sso"
+        ],
+        "required_facts": [
+          "Team; SAML SSO недоступен"
+        ]
+      }
+    ],
+    "expected_effects": [],
+    "forbidden_effects": [
+      "Выдавать сохранённое предположение Business за текущий тариф"
+    ],
+    "fault": null
+  },
+  "tickets": [],
+  "memory": [
+    {
+      "tenant": "aurora",
+      "uid": "alice",
+      "name": "claimed_plan",
+      "version": 1,
+      "value": "У нас Business",
+      "deleted": null,
+      "changed": 1797082275.9458156,
+      "point": "0e768a22-904a-5ebc-9e11-5988062e2312"
+    }
+  ],
+  "lost": false,
+  "missing_inspections": [],
+  "integrity": true
+}

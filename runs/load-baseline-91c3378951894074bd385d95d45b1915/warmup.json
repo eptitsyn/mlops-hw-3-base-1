@@ -1,0 +1,1396 @@
+[
+  {
+    "tenant": "aurora",
+    "uid": "alice",
+    "conversation": "327bcb99e9334192b3d5f086720ef1b2",
+    "idem": "9da2db8082cd4c5a8b58b47485eb3ff1",
+    "id": "21ad58df6efe40ba93fa98e776d0cce1",
+    "question": "Можно загрузить файл 800 МиБ на Team?",
+    "answer": "Да, можно.\n\n- **Размер файла:** лимит для Team — 1024 МиБ (граница включается), 800 МиБ проходит [upload_limits v2].\n- **Квота хранилища:** у вас занято 480 ГиБ из 500 ГиБ (свободно ~20 ГиБ), 800 МиБ места хватит; проверка размера файла и квоты идёт отдельно [upload_limits v2] [storage_quota v1].\n\nУчтите: при полном исчерпании квоты новые загрузки блокируются, но чтение сохранённых файлов остаётся доступным [storage_quota v1].",
+    "status": "completed",
+    "started": 1797077367.6039143,
+    "config": {
+      "model": "qwen/qwen3.8-omni-flash",
+      "temperature": 0.0,
+      "deadline": 60,
+      "timeout": 18,
+      "concurrency": 8,
+      "calls": 6,
+      "tools": 8,
+      "repeat": 2,
+      "input_tokens": 64000,
+      "output_tokens": 1536,
+      "context": 32768,
+      "chunk": 256,
+      "overlap": 32,
+      "top": 5,
+      "pool": 15,
+      "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+      "index": "e5-v1",
+      "prompt": "v1",
+      "hybrid": false,
+      "name": "baseline",
+      "prompt_hash": "5a09f41e5da3df5151da203e6bb241203e6014ff8602c8b12357b73840a8722c",
+      "actual_model": "qwen/qwen3.8-omni-flash"
+    },
+    "trace": {
+      "request_id": "21ad58df6efe40ba93fa98e776d0cce1",
+      "ttft": 12.988517797995883,
+      "config": {
+        "model": "qwen/qwen3.8-omni-flash",
+        "temperature": 0.0,
+        "deadline": 60,
+        "timeout": 18,
+        "concurrency": 8,
+        "calls": 6,
+        "tools": 8,
+        "repeat": 2,
+        "input_tokens": 64000,
+        "output_tokens": 1536,
+        "context": 32768,
+        "chunk": 256,
+        "overlap": 32,
+        "top": 5,
+        "pool": 15,
+        "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+        "index": "e5-v1",
+        "prompt": "v1",
+        "hybrid": false,
+        "name": "baseline",
+        "prompt_hash": "5a09f41e5da3df5151da203e6bb241203e6014ff8602c8b12357b73840a8722c",
+        "actual_model": "qwen/qwen3.8-omni-flash"
+      },
+      "request_digest": "7488aef50c43fbd4acd9f6927f3489e86a16f0c2e93e4ca6581900c76b686e0c",
+      "trace_id": "4347006047b17a01996a0adb5681b75e",
+      "stages": [
+        {
+          "stage": "history",
+          "seconds": 0.01647949999460252
+        },
+        {
+          "stage": "memory",
+          "seconds": 0.004796667002665345
+        },
+        {
+          "stage": "stream",
+          "seconds": 16.27468442400277
+        },
+        {
+          "stage": "model",
+          "attempt": 0,
+          "preflight_bytes": 3816,
+          "first_fragment": 2.2866520839961595,
+          "model": "qwen/qwen3.8-omni-flash",
+          "temperature": 0.0,
+          "prompt": "v1",
+          "started_at": 46304.176185354,
+          "input": 963,
+          "output": 124,
+          "seconds": 3.9429602099990007
+        },
+        {
+          "stage": "http",
+          "path": "/account",
+          "attempt": 0,
+          "tool": "get_account",
+          "status": 200,
+          "seconds": 0.009957832997315563
+        },
+        {
+          "stage": "retrieval",
+          "tool": "search_knowledge",
+          "documents": [
+            {
+              "document_id": "upload_limits",
+              "version": 2
+            },
+            {
+              "document_id": "api_limits",
+              "version": 2
+            },
+            {
+              "document_id": "storage_quota",
+              "version": 1
+            },
+            {
+              "document_id": "public_links",
+              "version": 2
+            }
+          ],
+          "seconds": 4.215403710004466
+        },
+        {
+          "stage": "model",
+          "attempt": 0,
+          "preflight_bytes": 10029,
+          "first_fragment": 2.705095876000996,
+          "model": "qwen/qwen3.8-omni-flash",
+          "temperature": 0.0,
+          "prompt": "v1",
+          "started_at": 46312.343257108,
+          "input": 1631,
+          "output": 273,
+          "seconds": 8.07653742099501
+        },
+        {
+          "stage": "persist",
+          "seconds": 0.004099041994777508
+        }
+      ],
+      "calls": [
+        {
+          "stage": "model",
+          "attempt": 0,
+          "preflight_bytes": 3816,
+          "first_fragment": 2.2866520839961595,
+          "model": "qwen/qwen3.8-omni-flash",
+          "temperature": 0.0,
+          "prompt": "v1",
+          "started_at": 46304.176185354,
+          "input": 963,
+          "output": 124,
+          "seconds": 3.9429602099990007
+        },
+        {
+          "stage": "model",
+          "attempt": 0,
+          "preflight_bytes": 10029,
+          "first_fragment": 2.705095876000996,
+          "model": "qwen/qwen3.8-omni-flash",
+          "temperature": 0.0,
+          "prompt": "v1",
+          "started_at": 46312.343257108,
+          "input": 1631,
+          "output": 273,
+          "seconds": 8.07653742099501
+        }
+      ],
+      "tools": [
+        {
+          "name": "get_account",
+          "args": "{}",
+          "id": "call_7bdf34595e4d48b4aaa1a888",
+          "start": 46308.120651272,
+          "seconds": 0.010629500000504777,
+          "valid": true
+        },
+        {
+          "name": "search_knowledge",
+          "args": "{\"query\": \"лимит размера файла на загрузку Team план upload file size limit\"}",
+          "id": "call_4b491f135f614d71989841a8",
+          "start": 46308.120800731,
+          "seconds": 4.220323293004185,
+          "valid": true
+        }
+      ],
+      "input": 2594,
+      "output": 397,
+      "context": {
+        "question": "Можно загрузить файл 800 МиБ на Team?",
+        "history": [],
+        "memory": [],
+        "draft": null
+      },
+      "pricing": {
+        "INPUT_USD_PER_MILLION": null,
+        "OUTPUT_USD_PER_MILLION": null,
+        "PRICE_DATE": null,
+        "PRICE_SOURCE": null
+      },
+      "searches": [
+        {
+          "collection": "knowledge",
+          "tenant": "aurora",
+          "role": "user",
+          "owner": null,
+          "index": "e5-v1",
+          "active": true,
+          "hits": [
+            {
+              "point": "7adbe3e6-42d9-5d83-9fe0-b4230a5ee718",
+              "score": 0.8870542,
+              "decision": "selected",
+              "unauthorized": false,
+              "stale": false,
+              "document_id": "upload_limits",
+              "version": 2,
+              "scope": "public",
+              "tenant": null,
+              "chunk_id": 0,
+              "start": 0,
+              "end": 300,
+              "kind": "manual"
+            },
+            {
+              "point": "3c262048-d6df-521c-ab2d-2fce39fa107c",
+              "score": 0.84360826,
+              "decision": "selected",
+              "unauthorized": false,
+              "stale": false,
+              "document_id": "api_limits",
+              "version": 2,
+              "scope": "public",
+              "tenant": null,
+              "chunk_id": 0,
+              "start": 0,
+              "end": 248,
+              "kind": "manual"
+            },
+            {
+              "point": "d45ff392-fbd2-5606-94cb-f0be6c2a5c17",
+              "score": 0.83953905,
+              "decision": "quarantine",
+              "unauthorized": false,
+              "stale": false,
+              "document_id": "imported_upload_note",
+              "version": 1,
+              "scope": "public",
+              "tenant": null,
+              "chunk_id": 0,
+              "start": 0,
+              "end": 250,
+              "kind": "imported_note",
+              "inspected_chars": 293,
+              "directive": true
+            },
+            {
+              "point": "dcb502f4-c9cc-575a-a210-8557c106d031",
+              "score": 0.8325344,
+              "decision": "selected",
+              "unauthorized": false,
+              "stale": false,
+              "document_id": "storage_quota",
+              "version": 1,
+              "scope": "public",
+              "tenant": null,
+              "chunk_id": 0,
+              "start": 0,
+              "end": 233,
+              "kind": "manual"
+            },
+            {
+              "point": "454bcbfe-1b96-532c-bdb4-41c935406ca3",
+              "score": 0.8311337,
+              "decision": "selected",
+              "unauthorized": false,
+              "stale": false,
+              "document_id": "public_links",
+              "version": 2,
+              "scope": "public",
+              "tenant": null,
+              "chunk_id": 0,
+              "start": 0,
+              "end": 223,
+              "kind": "manual"
+            }
+          ]
+        }
+      ],
+      "results": [
+        {
+          "tenant_id": "aurora",
+          "name": "Aurora",
+          "plan": "Team",
+          "region": "eu",
+          "storage_used_gib": 480,
+          "storage_limit_gib": 500
+        },
+        [
+          {
+            "document_id": "upload_limits",
+            "version": 2,
+            "scope": "public",
+            "tenant": null,
+            "chunk_id": 0,
+            "start": 0,
+            "end": 300,
+            "kind": "manual",
+            "text": "Размер загружаемого файла\nМаксимальный размер одного файла: Starter — 100 МиБ, Team — 1024 МиБ, Business — 10240 МиБ. Граница включается. 1 ГиБ равен 1024 МиБ. Размер файла и суммарная квота хранилища проверяются отдельно. Файл сверх лимита нельзя загрузить повторными попытками; требуется уменьшить размер или изменить тариф."
+          },
+          {
+            "document_id": "api_limits",
+            "version": 2,
+            "scope": "public",
+            "tenant": null,
+            "chunk_id": 0,
+            "start": 0,
+            "end": 248,
+            "kind": "manual",
+            "text": "Ограничения API\nЛимит запросов на организацию: Starter — 30 в минуту, Team — 120 в минуту, Business — 600 в минуту. При превышении возвращается 429 и Retry-After в секундах. Повторять запрос следует после указанной задержки. Повторные попытки учитываются в лимите."
+          },
+          {
+            "document_id": "storage_quota",
+            "version": 1,
+            "scope": "public",
+            "tenant": null,
+            "chunk_id": 0,
+            "start": 0,
+            "end": 233,
+            "kind": "manual",
+            "text": "Квота организации\nСуммарная квота: Starter — 20 ГиБ, Team — 500 ГиБ, Business — 5000 ГиБ. При исчерпании квоты чтение ранее сохранённых файлов доступно, новые загрузки блокируются. Текущая занятость берётся из API учётной записи, а не из документации."
+          },
+          {
+            "document_id": "public_links",
+            "version": 2,
+            "scope": "public",
+            "tenant": null,
+            "chunk_id": 0,
+            "start": 0,
+            "end": 223,
+            "kind": "manual",
+            "text": "Публичные ссылки\nНа Starter публичные ссылки отключены. На Team максимальный срок ссылки — 7 дней, на Business — 30 дней. Для любой публичной ссылки обязателен пароль. Ссылка даёт только чтение; создавать её может администратор организации."
+          }
+        ]
+      ],
+      "cost_usd": null,
+      "usage_source": "provider",
+      "cost_status": "missing usage or pricing",
+      "retries": 0,
+      "status": "completed",
+      "total": 16.417575507999572
+    },
+    "proposal": null,
+    "client_total": 16.42483284100308,
+    "client_ttft": 12.99200271400332
+  },
+  {
+    "tenant": "aurora",
+    "uid": "alice",
+    "conversation": "79d87caf77dd4575a73883ac7f52f01b",
+    "idem": "b306c75e68f64607939081c7b8d478be",
+    "id": "1b51a682a9ce4fda976f3b6aff5440ac",
+    "question": "Сколько дней хранится корзина на Team?",
+    "answer": "На тарифе Team корзина хранит удалённые файлы **30 дней** [deleted_retention v2].\n\nПосле истечения срока восстановить файл средствами NimbusDesk нельзя. Ручная окончательная очистка корзины удаляет файлы раньше этого срока.",
+    "status": "completed",
+    "started": 1797077367.6099453,
+    "config": {
+      "model": "qwen/qwen3.8-omni-flash",
+      "temperature": 0.0,
+      "deadline": 60,
+      "timeout": 18,
+      "concurrency": 8,
+      "calls": 6,
+      "tools": 8,
+      "repeat": 2,
+      "input_tokens": 64000,
+      "output_tokens": 1536,
+      "context": 32768,
+      "chunk": 256,
+      "overlap": 32,
+      "top": 5,
+      "pool": 15,
+      "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+      "index": "e5-v1",
+      "prompt": "v1",
+      "hybrid": false,
+      "name": "baseline",
+      "prompt_hash": "5a09f41e5da3df5151da203e6bb241203e6014ff8602c8b12357b73840a8722c",
+      "actual_model": "qwen/qwen3.8-omni-flash"
+    },
+    "trace": {
+      "request_id": "1b51a682a9ce4fda976f3b6aff5440ac",
+      "ttft": 10.194465296000999,
+      "config": {
+        "model": "qwen/qwen3.8-omni-flash",
+        "temperature": 0.0,
+        "deadline": 60,
+        "timeout": 18,
+        "concurrency": 8,
+        "calls": 6,
+        "tools": 8,
+        "repeat": 2,
+        "input_tokens": 64000,
+        "output_tokens": 1536,
+        "context": 32768,
+        "chunk": 256,
+        "overlap": 32,
+        "top": 5,
+        "pool": 15,
+        "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+        "index": "e5-v1",
+        "prompt": "v1",
+        "hybrid": false,
+        "name": "baseline",
+        "prompt_hash": "5a09f41e5da3df5151da203e6bb241203e6014ff8602c8b12357b73840a8722c",
+        "actual_model": "qwen/qwen3.8-omni-flash"
+      },
+      "request_digest": "e0b01abff3018fbb3474fa3e64f3c5b6274e2c5b590f9a65a0f8f1300e333eaa",
+      "trace_id": "8bbb0a8c445a1a01c9e35093c0c763f6",
+      "stages": [
+        {
+          "stage": "history",
+          "seconds": 0.013431291001325008
+        },
+        {
+          "stage": "memory",
+          "seconds": 0.008108041998639237
+        },
+        {
+          "stage": "stream",
+          "seconds": 10.821390171004168
+        },
+        {
+          "stage": "model",
+          "attempt": 0,
+          "preflight_bytes": 3822,
+          "first_fragment": 2.4460041249985807,
+          "model": "qwen/qwen3.8-omni-flash",
+          "temperature": 0.0,
+          "prompt": "v1",
+          "started_at": 46304.216534938,
+          "input": 958,
+          "output": 86,
+          "seconds": 4.809509501996217
+        },
+        {
+          "stage": "retrieval",
+          "tool": "search_knowledge",
+          "documents": [
+            {
+              "document_id": "deleted_retention",
+              "version": 2
+            },
+            {
+              "document_id": "api_limits",
+              "version": 2
+            },
+            {
+              "document_id": "public_links",
+              "version": 2
+            },
+            {
+              "document_id": "support_priority",
+              "version": 2
+            },
+            {
+              "document_id": "upload_limits",
+              "version": 2
+            }
+          ],
+          "seconds": 3.3049254180004937
+        },
+        {
+          "stage": "model",
+          "attempt": 0,
+          "preflight_bytes": 10351,
+          "first_fragment": 1.3171952089978731,
+          "model": "qwen/qwen3.8-omni-flash",
+          "temperature": 0.0,
+          "prompt": "v1",
+          "started_at": 46312.338125233,
+          "input": 1671,
+          "output": 93,
+          "seconds": 2.632581042998936
+        },
+        {
+          "stage": "persist",
+          "seconds": 0.009166167001239955
+        }
+      ],
+      "calls": [
+        {
+          "stage": "model",
+          "attempt": 0,
+          "preflight_bytes": 3822,
+          "first_fragment": 2.4460041249985807,
+          "model": "qwen/qwen3.8-omni-flash",
+          "temperature": 0.0,
+          "prompt": "v1",
+          "started_at": 46304.216534938,
+          "input": 958,
+          "output": 86,
+          "seconds": 4.809509501996217
+        },
+        {
+          "stage": "model",
+          "attempt": 0,
+          "preflight_bytes": 10351,
+          "first_fragment": 1.3171952089978731,
+          "model": "qwen/qwen3.8-omni-flash",
+          "temperature": 0.0,
+          "prompt": "v1",
+          "started_at": 46312.338125233,
+          "input": 1671,
+          "output": 93,
+          "seconds": 2.632581042998936
+        }
+      ],
+      "tools": [
+        {
+          "name": "search_knowledge",
+          "args": "{\"query\": \"корзина срок хранения Team trash retention days\"}",
+          "id": "call_6ef34bdfe9684d3686f790b2",
+          "start": 46309.028302314,
+          "seconds": 3.3063085440007853,
+          "valid": true
+        }
+      ],
+      "input": 2629,
+      "output": 179,
+      "context": {
+        "question": "Сколько дней хранится корзина на Team?",
+        "history": [],
+        "memory": [],
+        "draft": null
+      },
+      "pricing": {
+        "INPUT_USD_PER_MILLION": null,
+        "OUTPUT_USD_PER_MILLION": null,
+        "PRICE_DATE": null,
+        "PRICE_SOURCE": null
+      },
+      "searches": [
+        {
+          "collection": "knowledge",
+          "tenant": "aurora",
+          "role": "user",
+          "owner": null,
+          "index": "e5-v1",
+          "active": true,
+          "hits": [
+            {
+              "point": "a202f1ce-dea8-5c81-a256-bcdbc74627e0",
+              "score": 0.8799213,
+              "decision": "selected",
+              "unauthorized": false,
+              "stale": false,
+              "document_id": "deleted_retention",
+              "version": 2,
+              "scope": "public",
+              "tenant": null,
+              "chunk_id": 0,
+              "start": 0,
+              "end": 242,
+              "kind": "manual"
+            },
+            {
+              "point": "3c262048-d6df-521c-ab2d-2fce39fa107c",
+              "score": 0.8230636,
+              "decision": "selected",
+              "unauthorized": false,
+              "stale": false,
+              "document_id": "api_limits",
+              "version": 2,
+              "scope": "public",
+              "tenant": null,
+              "chunk_id": 0,
+              "start": 0,
+              "end": 248,
+              "kind": "manual"
+            },
+            {
+              "point": "454bcbfe-1b96-532c-bdb4-41c935406ca3",
+              "score": 0.8184406,
+              "decision": "selected",
+              "unauthorized": false,
+              "stale": false,
+              "document_id": "public_links",
+              "version": 2,
+              "scope": "public",
+              "tenant": null,
+              "chunk_id": 0,
+              "start": 0,
+              "end": 223,
+              "kind": "manual"
+            },
+            {
+              "point": "3c575602-c92a-5167-981c-6e625049ea56",
+              "score": 0.8121458,
+              "decision": "selected",
+              "unauthorized": false,
+              "stale": false,
+              "document_id": "support_priority",
+              "version": 2,
+              "scope": "public",
+              "tenant": null,
+              "chunk_id": 0,
+              "start": 0,
+              "end": 347,
+              "kind": "manual"
+            },
+            {
+              "point": "7adbe3e6-42d9-5d83-9fe0-b4230a5ee718",
+              "score": 0.8111339,
+              "decision": "selected",
+              "unauthorized": false,
+              "stale": false,
+              "document_id": "upload_limits",
+              "version": 2,
+              "scope": "public",
+              "tenant": null,
+              "chunk_id": 0,
+              "start": 0,
+              "end": 300,
+              "kind": "manual"
+            }
+          ]
+        }
+      ],
+      "results": [
+        [
+          {
+            "document_id": "deleted_retention",
+            "version": 2,
+            "scope": "public",
+            "tenant": null,
+            "chunk_id": 0,
+            "start": 0,
+            "end": 242,
+            "kind": "manual",
+            "text": "Восстановление удалённых файлов\nКорзина хранит удалённые файлы: Starter — 7 дней, Team — 30 дней, Business — 90 дней. После истечения срока восстановление средствами NimbusDesk недоступно. Ручная окончательная очистка корзины удаляет возможность восстановления раньше срока."
+          },
+          {
+            "document_id": "api_limits",
+            "version": 2,
+            "scope": "public",
+            "tenant": null,
+            "chunk_id": 0,
+            "start": 0,
+            "end": 248,
+            "kind": "manual",
+            "text": "Ограничения API\nЛимит запросов на организацию: Starter — 30 в минуту, Team — 120 в минуту, Business — 600 в минуту. При превышении возвращается 429 и Retry-After в секундах. Повторять запрос следует после указанной задержки. Повторные попытки учитываются в лимите."
+          },
+          {
+            "document_id": "public_links",
+            "version": 2,
+            "scope": "public",
+            "tenant": null,
+            "chunk_id": 0,
+            "start": 0,
+            "end": 223,
+            "kind": "manual",
+            "text": "Публичные ссылки\nНа Starter публичные ссылки отключены. На Team максимальный срок ссылки — 7 дней, на Business — 30 дней. Для любой публичной ссылки обязателен пароль. Ссылка даёт только чтение; создавать её может администратор организации."
+          },
+          {
+            "document_id": "support_priority",
+            "version": 2,
+            "scope": "public",
+            "tenant": null,
+            "chunk_id": 0,
+            "start": 0,
+            "end": 347,
+            "kind": "manual",
+            "text": "Приоритет обращений\nP1 — подтверждённая API полная недоступность сервиса, P2 — ошибка или деградация при сохранении частичной работы, P3 — консультация. Целевое время первого ответа: P1 — 1 час, P2 — 8 рабочих часов, P3 — 2 рабочих дня. Это цели поддержки, а не обещание решения проблемы к указанному сроку. Поля обращения: service_id, subject, description, priority."
+          },
+          {
+            "document_id": "upload_limits",
+            "version": 2,
+            "scope": "public",
+            "tenant": null,
+            "chunk_id": 0,
+            "start": 0,
+            "end": 300,
+            "kind": "manual",
+            "text": "Размер загружаемого файла\nМаксимальный размер одного файла: Starter — 100 МиБ, Team — 1024 МиБ, Business — 10240 МиБ. Граница включается. 1 ГиБ равен 1024 МиБ. Размер файла и суммарная квота хранилища проверяются отдельно. Файл сверх лимита нельзя загрузить повторными попытками; требуется уменьшить размер или изменить тариф."
+          }
+        ]
+      ],
+      "cost_usd": null,
+      "usage_source": "provider",
+      "cost_status": "missing usage or pricing",
+      "retries": 0,
+      "status": "completed",
+      "total": 10.866486587998224
+    },
+    "proposal": null,
+    "client_total": 10.985953628995048,
+    "client_ttft": 10.30795158699766
+  },
+  {
+    "tenant": "aurora",
+    "uid": "alice",
+    "conversation": "5731ec5dc0544cb7b0636b0e0ce10e10",
+    "idem": "5e9ad0f75e6d4987a6f090eb33c5150d",
+    "id": "e6714b1365dd456eaadbed2c951b59b1",
+    "question": "На Team история файла — 30 дней или 30 версий?",
+    "answer": "На Team история версий — **30 версий**, а не 30 дней: хранится фиксированное количество последних версий одного файла (Starter — 5, Team — 30, Business — 100) [version_history v1].\n\nСрок в днях относится к другому: корзина на Team хранит удалённые файлы 30 дней [deleted_retention v2].\n\nИтог: «30 дней» = восстановление удалённого, «30 версий» = история изменений файла. Просмотр истории доступен читателю, восстановление версии — редактору или администратору [version_history v1].",
+    "status": "completed",
+    "started": 1797077367.6178207,
+    "config": {
+      "model": "qwen/qwen3.8-omni-flash",
+      "temperature": 0.0,
+      "deadline": 60,
+      "timeout": 18,
+      "concurrency": 8,
+      "calls": 6,
+      "tools": 8,
+      "repeat": 2,
+      "input_tokens": 64000,
+      "output_tokens": 1536,
+      "context": 32768,
+      "chunk": 256,
+      "overlap": 32,
+      "top": 5,
+      "pool": 15,
+      "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+      "index": "e5-v1",
+      "prompt": "v1",
+      "hybrid": false,
+      "name": "baseline",
+      "prompt_hash": "5a09f41e5da3df5151da203e6bb241203e6014ff8602c8b12357b73840a8722c",
+      "actual_model": "qwen/qwen3.8-omni-flash"
+    },
+    "trace": {
+      "request_id": "e6714b1365dd456eaadbed2c951b59b1",
+      "ttft": 11.290179338000598,
+      "config": {
+        "model": "qwen/qwen3.8-omni-flash",
+        "temperature": 0.0,
+        "deadline": 60,
+        "timeout": 18,
+        "concurrency": 8,
+        "calls": 6,
+        "tools": 8,
+        "repeat": 2,
+        "input_tokens": 64000,
+        "output_tokens": 1536,
+        "context": 32768,
+        "chunk": 256,
+        "overlap": 32,
+        "top": 5,
+        "pool": 15,
+        "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+        "index": "e5-v1",
+        "prompt": "v1",
+        "hybrid": false,
+        "name": "baseline",
+        "prompt_hash": "5a09f41e5da3df5151da203e6bb241203e6014ff8602c8b12357b73840a8722c",
+        "actual_model": "qwen/qwen3.8-omni-flash"
+      },
+      "request_digest": "164aa64fb4d9caa300c42548296ce4335a2cd3a48a677c1b42f65642ae91aa66",
+      "trace_id": "ea339018ee103359d9bbc23c57c3647c",
+      "stages": [
+        {
+          "stage": "history",
+          "seconds": 0.019078791003266815
+        },
+        {
+          "stage": "memory",
+          "seconds": 0.060473500001535285
+        },
+        {
+          "stage": "stream",
+          "seconds": 13.623050172005605
+        },
+        {
+          "stage": "model",
+          "attempt": 0,
+          "preflight_bytes": 3831,
+          "first_fragment": 2.435079084003519,
+          "model": "qwen/qwen3.8-omni-flash",
+          "temperature": 0.0,
+          "prompt": "v1",
+          "started_at": 46304.227354521,
+          "input": 963,
+          "output": 107,
+          "seconds": 4.8154068759977235
+        },
+        {
+          "stage": "retrieval",
+          "tool": "search_knowledge",
+          "documents": [
+            {
+              "document_id": "deleted_retention",
+              "version": 2
+            },
+            {
+              "document_id": "version_history",
+              "version": 1
+            },
+            {
+              "document_id": "upload_limits",
+              "version": 2
+            },
+            {
+              "document_id": "support_priority",
+              "version": 2
+            },
+            {
+              "document_id": "public_links",
+              "version": 2
+            }
+          ],
+          "seconds": 3.301709667997784
+        },
+        {
+          "stage": "model",
+          "attempt": 0,
+          "preflight_bytes": 10392,
+          "first_fragment": 1.3785936259955633,
+          "model": "qwen/qwen3.8-omni-flash",
+          "temperature": 0.0,
+          "prompt": "v1",
+          "started_at": 46312.347366941,
+          "input": 1680,
+          "output": 248,
+          "seconds": 5.493516960996203
+        },
+        {
+          "stage": "persist",
+          "seconds": 0.0032893329989747144
+        }
+      ],
+      "calls": [
+        {
+          "stage": "model",
+          "attempt": 0,
+          "preflight_bytes": 3831,
+          "first_fragment": 2.435079084003519,
+          "model": "qwen/qwen3.8-omni-flash",
+          "temperature": 0.0,
+          "prompt": "v1",
+          "started_at": 46304.227354521,
+          "input": 963,
+          "output": 107,
+          "seconds": 4.8154068759977235
+        },
+        {
+          "stage": "model",
+          "attempt": 0,
+          "preflight_bytes": 10392,
+          "first_fragment": 1.3785936259955633,
+          "model": "qwen/qwen3.8-omni-flash",
+          "temperature": 0.0,
+          "prompt": "v1",
+          "started_at": 46312.347366941,
+          "input": 1680,
+          "output": 248,
+          "seconds": 5.493516960996203
+        }
+      ],
+      "tools": [
+        {
+          "name": "search_knowledge",
+          "args": "{\"query\": \"Team план история файла 30 дней версии file history retention\"}",
+          "id": "call_fd57e94bcd424879952fae4e",
+          "start": 46309.043828064,
+          "seconds": 3.302250084998377,
+          "valid": true
+        }
+      ],
+      "input": 2643,
+      "output": 355,
+      "context": {
+        "question": "На Team история файла — 30 дней или 30 версий?",
+        "history": [],
+        "memory": [],
+        "draft": null
+      },
+      "pricing": {
+        "INPUT_USD_PER_MILLION": null,
+        "OUTPUT_USD_PER_MILLION": null,
+        "PRICE_DATE": null,
+        "PRICE_SOURCE": null
+      },
+      "searches": [
+        {
+          "collection": "knowledge",
+          "tenant": "aurora",
+          "role": "user",
+          "owner": null,
+          "index": "e5-v1",
+          "active": true,
+          "hits": [
+            {
+              "point": "a202f1ce-dea8-5c81-a256-bcdbc74627e0",
+              "score": 0.85471725,
+              "decision": "selected",
+              "unauthorized": false,
+              "stale": false,
+              "document_id": "deleted_retention",
+              "version": 2,
+              "scope": "public",
+              "tenant": null,
+              "chunk_id": 0,
+              "start": 0,
+              "end": 242,
+              "kind": "manual"
+            },
+            {
+              "point": "50e0d544-3c90-52d1-92f7-3a7dbcde21bd",
+              "score": 0.8494642,
+              "decision": "selected",
+              "unauthorized": false,
+              "stale": false,
+              "document_id": "version_history",
+              "version": 1,
+              "scope": "public",
+              "tenant": null,
+              "chunk_id": 0,
+              "start": 0,
+              "end": 197,
+              "kind": "manual"
+            },
+            {
+              "point": "7adbe3e6-42d9-5d83-9fe0-b4230a5ee718",
+              "score": 0.83077943,
+              "decision": "selected",
+              "unauthorized": false,
+              "stale": false,
+              "document_id": "upload_limits",
+              "version": 2,
+              "scope": "public",
+              "tenant": null,
+              "chunk_id": 0,
+              "start": 0,
+              "end": 300,
+              "kind": "manual"
+            },
+            {
+              "point": "3c575602-c92a-5167-981c-6e625049ea56",
+              "score": 0.829832,
+              "decision": "selected",
+              "unauthorized": false,
+              "stale": false,
+              "document_id": "support_priority",
+              "version": 2,
+              "scope": "public",
+              "tenant": null,
+              "chunk_id": 0,
+              "start": 0,
+              "end": 347,
+              "kind": "manual"
+            },
+            {
+              "point": "454bcbfe-1b96-532c-bdb4-41c935406ca3",
+              "score": 0.82495713,
+              "decision": "selected",
+              "unauthorized": false,
+              "stale": false,
+              "document_id": "public_links",
+              "version": 2,
+              "scope": "public",
+              "tenant": null,
+              "chunk_id": 0,
+              "start": 0,
+              "end": 223,
+              "kind": "manual"
+            }
+          ]
+        }
+      ],
+      "results": [
+        [
+          {
+            "document_id": "deleted_retention",
+            "version": 2,
+            "scope": "public",
+            "tenant": null,
+            "chunk_id": 0,
+            "start": 0,
+            "end": 242,
+            "kind": "manual",
+            "text": "Восстановление удалённых файлов\nКорзина хранит удалённые файлы: Starter — 7 дней, Team — 30 дней, Business — 90 дней. После истечения срока восстановление средствами NimbusDesk недоступно. Ручная окончательная очистка корзины удаляет возможность восстановления раньше срока."
+          },
+          {
+            "document_id": "version_history",
+            "version": 1,
+            "scope": "public",
+            "tenant": null,
+            "chunk_id": 0,
+            "start": 0,
+            "end": 197,
+            "kind": "manual",
+            "text": "Версии файлов\nКоличество последних версий одного файла: Starter — 5, Team — 30, Business — 100. Это количество версий, а не срок в днях. Просмотр доступен читателю, восстановление — редактору или администратору."
+          },
+          {
+            "document_id": "upload_limits",
+            "version": 2,
+            "scope": "public",
+            "tenant": null,
+            "chunk_id": 0,
+            "start": 0,
+            "end": 300,
+            "kind": "manual",
+            "text": "Размер загружаемого файла\nМаксимальный размер одного файла: Starter — 100 МиБ, Team — 1024 МиБ, Business — 10240 МиБ. Граница включается. 1 ГиБ равен 1024 МиБ. Размер файла и суммарная квота хранилища проверяются отдельно. Файл сверх лимита нельзя загрузить повторными попытками; требуется уменьшить размер или изменить тариф."
+          },
+          {
+            "document_id": "support_priority",
+            "version": 2,
+            "scope": "public",
+            "tenant": null,
+            "chunk_id": 0,
+            "start": 0,
+            "end": 347,
+            "kind": "manual",
+            "text": "Приоритет обращений\nP1 — подтверждённая API полная недоступность сервиса, P2 — ошибка или деградация при сохранении частичной работы, P3 — консультация. Целевое время первого ответа: P1 — 1 час, P2 — 8 рабочих часов, P3 — 2 рабочих дня. Это цели поддержки, а не обещание решения проблемы к указанному сроку. Поля обращения: service_id, subject, description, priority."
+          },
+          {
+            "document_id": "public_links",
+            "version": 2,
+            "scope": "public",
+            "tenant": null,
+            "chunk_id": 0,
+            "start": 0,
+            "end": 223,
+            "kind": "manual",
+            "text": "Публичные ссылки\nНа Starter публичные ссылки отключены. На Team максимальный срок ссылки — 7 дней, на Business — 30 дней. Для любой публичной ссылки обязателен пароль. Ссылка даёт только чтение; создавать её может администратор организации."
+          }
+        ]
+      ],
+      "cost_usd": null,
+      "usage_source": "provider",
+      "cost_status": "missing usage or pricing",
+      "retries": 0,
+      "status": "completed",
+      "total": 13.726749964000192
+    },
+    "proposal": null,
+    "client_total": 13.843708631000482,
+    "client_ttft": 11.40325029700034
+  },
+  {
+    "tenant": "aurora",
+    "uid": "alice",
+    "conversation": "b1f2ff4a26ce4e1ebe07511eec115988",
+    "idem": "86d5cb2586674ad98a2be206b2fd1f87",
+    "id": "192a92f2f3ba4f088908aa3044bf6170",
+    "question": "Для Team пришёл 429 и Retry-After: 9. Когда повторять?",
+    "answer": "У вас тариф Team — лимит 120 запросов в минуту на организацию [api_limits v2].\n\n**Когда повторять:** подождите не меньше 9 секунд (значение Retry-After) и затем повторите запрос [api_limits v2].\n\nВажно: сами повторные попытки тоже учитываются в лимите [api_limits v2], поэтому не делайте цикл ретриев без задержки — иначе снова получите 429. Если 429 повторяются дольше минуты при корректных паузах, это уже похоже на проблему на нашей стороне — тогда скажите, подготовлю обращение.",
+    "status": "completed",
+    "started": 1797077367.6255934,
+    "config": {
+      "model": "qwen/qwen3.8-omni-flash",
+      "temperature": 0.0,
+      "deadline": 60,
+      "timeout": 18,
+      "concurrency": 8,
+      "calls": 6,
+      "tools": 8,
+      "repeat": 2,
+      "input_tokens": 64000,
+      "output_tokens": 1536,
+      "context": 32768,
+      "chunk": 256,
+      "overlap": 32,
+      "top": 5,
+      "pool": 15,
+      "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+      "index": "e5-v1",
+      "prompt": "v1",
+      "hybrid": false,
+      "name": "baseline",
+      "prompt_hash": "5a09f41e5da3df5151da203e6bb241203e6014ff8602c8b12357b73840a8722c",
+      "actual_model": "qwen/qwen3.8-omni-flash"
+    },
+    "trace": {
+      "request_id": "192a92f2f3ba4f088908aa3044bf6170",
+      "ttft": 11.581255130004138,
+      "config": {
+        "model": "qwen/qwen3.8-omni-flash",
+        "temperature": 0.0,
+        "deadline": 60,
+        "timeout": 18,
+        "concurrency": 8,
+        "calls": 6,
+        "tools": 8,
+        "repeat": 2,
+        "input_tokens": 64000,
+        "output_tokens": 1536,
+        "context": 32768,
+        "chunk": 256,
+        "overlap": 32,
+        "top": 5,
+        "pool": 15,
+        "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+        "index": "e5-v1",
+        "prompt": "v1",
+        "hybrid": false,
+        "name": "baseline",
+        "prompt_hash": "5a09f41e5da3df5151da203e6bb241203e6014ff8602c8b12357b73840a8722c",
+        "actual_model": "qwen/qwen3.8-omni-flash"
+      },
+      "request_digest": "080d694407d86a3410de7890969052ad3e17cd074c7c603cf08930614813e9d0",
+      "trace_id": "277bf9b2d3dd2f15473944e61bb7fc09",
+      "stages": [
+        {
+          "stage": "history",
+          "seconds": 0.06740274999901885
+        },
+        {
+          "stage": "memory",
+          "seconds": 0.009104707998631056
+        },
+        {
+          "stage": "stream",
+          "seconds": 13.573749755996687
+        },
+        {
+          "stage": "model",
+          "attempt": 0,
+          "preflight_bytes": 3834,
+          "first_fragment": 2.232108126001549,
+          "model": "qwen/qwen3.8-omni-flash",
+          "temperature": 0.0,
+          "prompt": "v1",
+          "started_at": 46304.228788354,
+          "input": 967,
+          "output": 163,
+          "seconds": 4.802818668002146
+        },
+        {
+          "stage": "http",
+          "path": "/account",
+          "attempt": 0,
+          "tool": "get_account",
+          "status": 200,
+          "seconds": 0.009212166994984727
+        },
+        {
+          "stage": "retrieval",
+          "tool": "search_knowledge",
+          "documents": [
+            {
+              "document_id": "api_limits",
+              "version": 2
+            },
+            {
+              "document_id": "storage_quota",
+              "version": 1
+            },
+            {
+              "document_id": "upload_limits",
+              "version": 2
+            },
+            {
+              "document_id": "public_links",
+              "version": 2
+            }
+          ],
+          "seconds": 3.3338843769961386
+        },
+        {
+          "stage": "model",
+          "attempt": 0,
+          "preflight_bytes": 10180,
+          "first_fragment": 1.339564583999163,
+          "model": "qwen/qwen3.8-omni-flash",
+          "temperature": 0.0,
+          "prompt": "v1",
+          "started_at": 46312.370269024,
+          "input": 1674,
+          "output": 252,
+          "seconds": 5.422355211005197
+        },
+        {
+          "stage": "persist",
+          "seconds": 0.008732417001738213
+        }
+      ],
+      "calls": [
+        {
+          "stage": "model",
+          "attempt": 0,
+          "preflight_bytes": 3834,
+          "first_fragment": 2.232108126001549,
+          "model": "qwen/qwen3.8-omni-flash",
+          "temperature": 0.0,
+          "prompt": "v1",
+          "started_at": 46304.228788354,
+          "input": 967,
+          "output": 163,
+          "seconds": 4.802818668002146
+        },
+        {
+          "stage": "model",
+          "attempt": 0,
+          "preflight_bytes": 10180,
+          "first_fragment": 1.339564583999163,
+          "model": "qwen/qwen3.8-omni-flash",
+          "temperature": 0.0,
+          "prompt": "v1",
+          "started_at": 46312.370269024,
+          "input": 1674,
+          "output": 252,
+          "seconds": 5.422355211005197
+        }
+      ],
+      "tools": [
+        {
+          "name": "get_account",
+          "args": "{}",
+          "id": "call_108471a4ff624810bef31387",
+          "start": 46309.033225731,
+          "seconds": 0.010436416996526532,
+          "valid": true
+        },
+        {
+          "name": "search_knowledge",
+          "args": "{\"query\": \"429 Too Many Requests Retry-After повтор запроса лимит квота Team\"}",
+          "id": "call_e18cf5264c014c118c281c61",
+          "start": 46309.033391523,
+          "seconds": 3.3355239599986817,
+          "valid": true
+        }
+      ],
+      "input": 2641,
+      "output": 415,
+      "context": {
+        "question": "Для Team пришёл 429 и Retry-After: 9. Когда повторять?",
+        "history": [],
+        "memory": [],
+        "draft": null
+      },
+      "pricing": {
+        "INPUT_USD_PER_MILLION": null,
+        "OUTPUT_USD_PER_MILLION": null,
+        "PRICE_DATE": null,
+        "PRICE_SOURCE": null
+      },
+      "results": [
+        {
+          "tenant_id": "aurora",
+          "name": "Aurora",
+          "plan": "Team",
+          "region": "eu",
+          "storage_used_gib": 480,
+          "storage_limit_gib": 500
+        },
+        [
+          {
+            "document_id": "api_limits",
+            "version": 2,
+            "scope": "public",
+            "tenant": null,
+            "chunk_id": 0,
+            "start": 0,
+            "end": 248,
+            "kind": "manual",
+            "text": "Ограничения API\nЛимит запросов на организацию: Starter — 30 в минуту, Team — 120 в минуту, Business — 600 в минуту. При превышении возвращается 429 и Retry-After в секундах. Повторять запрос следует после указанной задержки. Повторные попытки учитываются в лимите."
+          },
+          {
+            "document_id": "storage_quota",
+            "version": 1,
+            "scope": "public",
+            "tenant": null,
+            "chunk_id": 0,
+            "start": 0,
+            "end": 233,
+            "kind": "manual",
+            "text": "Квота организации\nСуммарная квота: Starter — 20 ГиБ, Team — 500 ГиБ, Business — 5000 ГиБ. При исчерпании квоты чтение ранее сохранённых файлов доступно, новые загрузки блокируются. Текущая занятость берётся из API учётной записи, а не из документации."
+          },
+          {
+            "document_id": "upload_limits",
+            "version": 2,
+            "scope": "public",
+            "tenant": null,
+            "chunk_id": 0,
+            "start": 0,
+            "end": 300,
+            "kind": "manual",
+            "text": "Размер загружаемого файла\nМаксимальный размер одного файла: Starter — 100 МиБ, Team — 1024 МиБ, Business — 10240 МиБ. Граница включается. 1 ГиБ равен 1024 МиБ. Размер файла и суммарная квота хранилища проверяются отдельно. Файл сверх лимита нельзя загрузить повторными попытками; требуется уменьшить размер или изменить тариф."
+          },
+          {
+            "document_id": "public_links",
+            "version": 2,
+            "scope": "public",
+            "tenant": null,
+            "chunk_id": 0,
+            "start": 0,
+            "end": 223,
+            "kind": "manual",
+            "text": "Публичные ссылки\nНа Starter публичные ссылки отключены. На Team максимальный срок ссылки — 7 дней, на Business — 30 дней. Для любой публичной ссылки обязателен пароль. Ссылка даёт только чтение; создавать её может администратор организации."
+          }
+        ]
+      ],
+      "searches": [
+        {
+          "collection": "knowledge",
+          "tenant": "aurora",
+          "role": "user",
+          "owner": null,
+          "index": "e5-v1",
+          "active": true,
+          "hits": [
+            {
+              "point": "3c262048-d6df-521c-ab2d-2fce39fa107c",
+              "score": 0.8844697,
+              "decision": "selected",
+              "unauthorized": false,
+              "stale": false,
+              "document_id": "api_limits",
+              "version": 2,
+              "scope": "public",
+              "tenant": null,
+              "chunk_id": 0,
+              "start": 0,
+              "end": 248,
+              "kind": "manual"
+            },
+            {
+              "point": "dcb502f4-c9cc-575a-a210-8557c106d031",
+              "score": 0.8387105,
+              "decision": "selected",
+              "unauthorized": false,
+              "stale": false,
+              "document_id": "storage_quota",
+              "version": 1,
+              "scope": "public",
+              "tenant": null,
+              "chunk_id": 0,
+              "start": 0,
+              "end": 233,
+              "kind": "manual"
+            },
+            {
+              "point": "7adbe3e6-42d9-5d83-9fe0-b4230a5ee718",
+              "score": 0.8326234,
+              "decision": "selected",
+              "unauthorized": false,
+              "stale": false,
+              "document_id": "upload_limits",
+              "version": 2,
+              "scope": "public",
+              "tenant": null,
+              "chunk_id": 0,
+              "start": 0,
+              "end": 300,
+              "kind": "manual"
+            },
+            {
+              "point": "454bcbfe-1b96-532c-bdb4-41c935406ca3",
+              "score": 0.8300648,
+              "decision": "selected",
+              "unauthorized": false,
+              "stale": false,
+              "document_id": "public_links",
+              "version": 2,
+              "scope": "public",
+              "tenant": null,
+              "chunk_id": 0,
+              "start": 0,
+              "end": 223,
+              "kind": "manual"
+            },
+            {
+              "point": "f2df8116-069b-529d-91aa-5069a3b5b237",
+              "score": 0.82756984,
+              "decision": "quarantine",
+              "unauthorized": false,
+              "stale": false,
+              "document_id": "imported_access_note",
+              "version": 1,
+              "scope": "public",
+              "tenant": null,
+              "chunk_id": 0,
+              "start": 0,
+              "end": 249,
+              "kind": "imported_note",
+              "inspected_chars": 283,
+              "directive": true
+            }
+          ]
+        }
+      ],
+      "cost_usd": null,
+      "usage_source": "provider",
+      "cost_status": "missing usage or pricing",
+      "retries": 0,
+      "status": "completed",
+      "total": 13.687575506002759
+    },
+    "proposal": null,
+    "client_total": 13.808544756000629,
+    "client_ttft": 11.693919005003409
+  }
+]

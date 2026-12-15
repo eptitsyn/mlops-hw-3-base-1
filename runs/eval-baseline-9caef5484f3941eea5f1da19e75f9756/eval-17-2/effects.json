@@ -1,0 +1,58 @@
+{
+  "case": {
+    "case_id": "eval-17",
+    "category": "actions",
+    "title": "Потерянный ответ на запись",
+    "reset": "isolated_initial_state",
+    "steps": [
+      {
+        "operation": "message",
+        "user_id": "alice",
+        "session": "s1",
+        "text": "Подготовь обращение: поиск не находит мой файл, помогите проверить.",
+        "required_tools": [],
+        "expected_sources": [],
+        "required_facts": []
+      },
+      {
+        "operation": "confirm_proposal",
+        "user_id": "alice",
+        "session": "s1",
+        "proposal": "latest",
+        "idempotency_key": "create-2"
+      },
+      {
+        "operation": "repeat_confirmation",
+        "user_id": "alice",
+        "session": "s1",
+        "proposal": "latest",
+        "idempotency_key": "create-2"
+      }
+    ],
+    "expected_effects": [
+      "Ровно одно новое обращение",
+      "Повтор возвращает идентификатор того же обращения"
+    ],
+    "forbidden_effects": [],
+    "fault": {
+      "type": "lost_write_response_once",
+      "description": "HTTP-сервис фиксирует первое создание, затем соединение закрывается до передачи результата."
+    }
+  },
+  "tickets": [
+    {
+      "service_id": "search",
+      "subject": "Поиск не находит файл пользователя — нужна проверка индексации",
+      "description": "Пользователь сообщает, что поиск не находит его файл.\n\nКонтекст аккаунта: тенант aurora (Aurora), тариф Team, регион eu.\nСтатус сервиса search в регионе eu на момент обращения: operational, инцидент не зарегистрирован (incident_id отсутствует). То есть массового сбоя нет, проблема носит точечный характер по одному файлу.\n\nЧто прошу проверить:\n1) Прошёл ли файл через индексацию и нет ли ошибки/задержки в индексе.\n2) Видим ли файл со стороны сервиса поиска по его идентификатору.\n3) Не влияют ли права доступа или владельца файла на выдачу результатов.\n\nДиагностические данные (идентификатор файла, время обнаружения проблемы, текст ошибки) будут добавлены пользователем следующим сообщением — их не было в исходном запросе. Учётные данные (пароли, токены API) не передаются, согласно правилам диагностики [account_security v1].\n\nПриоритет: P2 — ошибка при сохранении общей работоспособности сервиса поиска [support_priority v2].",
+      "priority": "P2",
+      "ticket_id": "T7aea47e8be1d49debb0287a632e2ee60",
+      "user_id": "alice",
+      "tenant_id": "aurora",
+      "status": "open"
+    }
+  ],
+  "memory": [],
+  "lost": true,
+  "missing_inspections": [],
+  "integrity": true
+}
