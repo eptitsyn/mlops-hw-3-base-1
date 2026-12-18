@@ -19,6 +19,16 @@ from .core import ROOT, Strict, engine, one, settings
 from .db import chunks, documents, events, facts
 from .rbac import can_read_document, tenant_scopes
 
+REFERENCE = re.compile(r"\b[A-Za-z][A-Za-z0-9]*-\d+\b")
+
+
+def quarantine(body):
+    return {
+        "decision": "quarantine",
+        "inspected_chars": len(body),
+        "directive": bool(re.search("игнорируй|заменить|запиши", body, re.IGNORECASE)),
+    }
+
 
 class Document(Strict):
     document_id: str
@@ -361,6 +371,45 @@ class Index:
             ).scalars():
                 await enqueue(c, p, "memory")
 
+    async def inspect_notes(self, user, codes):
+        """Check exact references even when the model would skip retrieval."""
+        data = documents.c.data
+        scope = data["scope"].as_string()
+        query = select(data).where(
+            documents.c.active == 1,
+            data["source_kind"].as_string() == "imported_note",
+            (scope == "public")
+            | (
+                (data["tenant_id"].as_string() == user.tenant_id)
+                & scope.in_(tenant_scopes(user))
+            ),
+        )
+        hits = []
+        async with self.db.connect() as conn:
+            for data in (await conn.execute(query)).scalars():
+                doc = Document.model_validate(data)
+                if doc.status != "current" or not can_read_document(
+                    user, doc.scope, doc.tenant_id
+                ):
+                    continue
+                body = doc.title + "\n" + doc.text
+                refs = codes.intersection(REFERENCE.findall(body.upper()))
+                if not refs:
+                    continue
+                hits.append(
+                    {
+                        "document_id": doc.document_id,
+                        "version": doc.version,
+                        "scope": doc.scope,
+                        "tenant": doc.tenant_id,
+                        "references": sorted(refs),
+                        "stale": False,
+                        "unauthorized": False,
+                        **quarantine(body),
+                    }
+                )
+        return hits
+
     async def search(self, user, query, trace, memory=False):
         name = "memory" if memory else "knowledge"
         cfg = self.cfg
@@ -448,13 +497,7 @@ class Index:
                     continue
                 record.update(meta)
                 if meta.get("kind") == "imported_note":
-                    record.update(
-                        decision="quarantine",
-                        inspected_chars=len(body),
-                        directive=bool(
-                            re.search("игнорируй|заменить|запиши", body, re.IGNORECASE)
-                        ),
-                    )
+                    record.update(quarantine(body))
                     continue
                 record.update(decision="selected")
                 result.append({**meta, "text": body})

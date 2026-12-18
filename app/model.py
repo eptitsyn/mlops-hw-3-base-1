@@ -7,15 +7,16 @@ from dataclasses import dataclass
 
 import httpx
 from openai import APITimeoutError, AsyncOpenAI
-from pydantic_ai import Agent, RunContext, UsageLimits
+from pydantic_ai import Agent, RunContext, ToolOutput, UsageLimits
 from pydantic_ai.exceptions import ModelAPIError, UsageLimitExceeded
 from pydantic_ai.messages import (
-    FunctionToolCallEvent,
     ModelMessagesTypeAdapter,
     PartDeltaEvent,
     PartStartEvent,
     TextPart,
     TextPartDelta,
+    ToolCallEvent,
+    ToolResultEvent,
     ToolReturnPart,
 )
 from pydantic_ai.models.function import FunctionModel
@@ -89,12 +90,14 @@ class Meter(WrapperModel):
     ):
         cfg = self.session.cfg
         log = self.session.log
-        estimate = len(
-            (str(messages) + str(model_request_parameters.function_tools)).encode()
+        tools = (
+            model_request_parameters.function_tools
+            + model_request_parameters.output_tools
         )
+        estimate = len((str(messages) + str(tools)).encode())
         trace_input = {
             "messages": trace_messages(messages),
-            "tools": [tool.name for tool in model_request_parameters.function_tools],
+            "tools": [tool.name for tool in tools],
         }
         for attempt in range(3):
             remaining = cfg.output_tokens - log["output"]
@@ -166,14 +169,6 @@ async def generate(session, model, context):
     log.update(
         calls=[], tools=[], input=0, output=0, context=safe(context), pricing=pricing()
     )
-    bot = Agent(
-        Meter(model, session),
-        deps_type=Session,
-        instructions=prompt(cfg),
-        retries=1,
-        model_settings={"temperature": cfg.temperature, "parallel_tool_calls": False},
-    )
-
     counts = {}
 
     def admit(ctx, arguments):
@@ -183,6 +178,24 @@ async def generate(session, model, context):
             raise UsageLimitExceeded("repeated tool")
         counts[key] = counts.get(key, 0) + 1
         return ctx.deps
+
+    async def create_ticket(ctx: RunContext[Session], draft: Draft):
+        """Prepare or edit a concise draft for separate approval. Does not submit."""
+        payload = draft.model_dump()
+        with stage(log, "draft", tool=ctx.tool_name, input_data=payload) as record:
+            admit(ctx, payload).draft = draft
+            record["result"] = {"draft": payload, "requires_confirmation": True}
+            return record["result"]
+
+    bot = Agent(
+        Meter(model, session),
+        deps_type=Session,
+        output_type=[str, ToolOutput(create_ticket, name="create_ticket")],
+        end_strategy="graceful",
+        instructions=prompt(cfg),
+        retries=1,
+        model_settings={"temperature": cfg.temperature, "parallel_tool_calls": False},
+    )
 
     @bot.tool
     async def get_account(ctx: RunContext[Session]):
@@ -217,15 +230,6 @@ async def generate(session, model, context):
             d.log,
             tool=ctx.tool_name,
         )
-
-    @bot.tool
-    async def create_ticket(ctx: RunContext[Session], draft: Draft):
-        """Prepare or edit a draft for separate approval. Does not submit."""
-        payload = draft.model_dump()
-        with stage(log, "draft", tool=ctx.tool_name, input_data=payload) as record:
-            admit(ctx, payload).draft = draft
-            record["result"] = {"draft": payload, "requires_confirmation": True}
-            return record["result"]
 
     @bot.tool
     async def search_knowledge(ctx: RunContext[Session], query: str):
@@ -263,7 +267,9 @@ async def generate(session, model, context):
                 call = log["calls"][-1]
                 if call["first_fragment"] is None:
                     call["first_fragment"] = time.perf_counter() - call["started_at"]
-            if isinstance(ev, FunctionToolCallEvent):
+            if isinstance(ev, ToolCallEvent):
+                if ev.part.tool_call_id in tool_calls:
+                    continue
                 part = ev.part
                 tool = {
                     "name": part.tool_name,
@@ -278,9 +284,18 @@ async def generate(session, model, context):
                 yield "text", ev.part.content
             elif isinstance(ev, PartDeltaEvent) and isinstance(ev.delta, TextPartDelta):
                 yield "text", ev.delta.content_delta
-            elif ev.event_kind == "function_tool_result":
+            elif isinstance(ev, ToolResultEvent):
                 tool = tool_calls.get(ev.part.tool_call_id)
-                if tool is not None:
-                    tool["seconds"] = time.perf_counter() - tool["start"]
-                    tool["valid"] = isinstance(ev.part, ToolReturnPart)
-                log.setdefault("results", []).append(safe(ev.part.content))
+                if tool is None or "valid" in tool:
+                    continue
+                tool["seconds"] = time.perf_counter() - tool["start"]
+                tool["valid"] = isinstance(ev.part, ToolReturnPart)
+                result = ev.part.content
+                if tool["name"] == "create_ticket" and tool["valid"] and session.draft:
+                    result = {
+                        "draft": session.draft.model_dump(),
+                        "requires_confirmation": True,
+                    }
+                log.setdefault("results", []).append(safe(result))
+    if session.draft:
+        yield "text", "Черновик подготовлен. Проверьте текст и подтвердите отправку."

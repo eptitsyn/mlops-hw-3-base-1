@@ -20,6 +20,7 @@ STAGE_KINDS = {
     "http": "TOOL",
     "draft": "TOOL",
     "retrieval": "RETRIEVER",
+    "note_inspection": "RETRIEVER",
     "memory": "RETRIEVER",
 }
 if os.getenv("OTEL_ENDPOINT"):

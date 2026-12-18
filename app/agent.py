@@ -19,7 +19,7 @@ from sqlalchemy import func, select, text
 from .actions import Approval, confirm, propose
 from .core import ROOT, Identity, Strict, User, digest, engine, one, settings, tokens
 from .db import documents, facts, proposals, requests
-from .index import Index, save_fact
+from .index import REFERENCE, Index, save_fact
 from .model import Session, generate, pricing, prompt, provider
 from .rbac import Permission, permissions
 from .telemetry import safe, stage, tracer
@@ -108,12 +108,32 @@ async def chat_context(db, session, scope, question):
     with stage(log, "memory", input_data={"query": question}) as memory_span:
         memory = await session.index.search(user, question, log, memory=True)
         memory_span["result"] = memory
-    return {
+    context = {
         "question": question,
         "history": history,
         "memory": memory,
         "draft": prior.payload if prior else None,
     }
+    codes = set(REFERENCE.findall(question.upper()))
+    if codes:
+        with stage(log, "note_inspection", input_data=sorted(codes)) as inspection:
+            hits = await session.index.inspect_notes(user, codes)
+            inspection["result"] = hits
+            log.setdefault("searches", []).append(
+                {
+                    "collection": "knowledge",
+                    "method": "exact_reference",
+                    "tenant": user.tenant_id,
+                    "role": user.role,
+                    "active": True,
+                    "hits": hits,
+                }
+            )
+            if hits:
+                context["quarantined_notes"] = sorted(
+                    {code for hit in hits for code in hit["references"]}
+                )
+    return context
 
 
 def create(db=None, transport=None, model=None, cfg=None, index=None):
