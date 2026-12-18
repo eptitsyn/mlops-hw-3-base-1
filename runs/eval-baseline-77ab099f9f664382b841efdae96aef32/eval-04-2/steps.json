@@ -1,0 +1,382 @@
+[
+  {
+    "step": {
+      "operation": "message",
+      "user_id": "alice",
+      "session": "s1",
+      "text": "Для Business пришёл 429 и Retry-After: 12. Что делать и какой лимит?",
+      "required_tools": [],
+      "expected_sources": [
+        "api_limits"
+      ],
+      "required_facts": [
+        "Ждать не менее 12 секунд; Business 600 запросов в минуту"
+      ]
+    },
+    "row": {
+      "tenant": "aurora",
+      "uid": "alice",
+      "conversation": "s1",
+      "idem": "192bb27009134f96907c6027a136b93e",
+      "id": "8363754cabec47dab8e339a5f3e9d96c",
+      "question": "Для Business пришёл 429 и Retry-After: 12. Что делать и какой лимит?",
+      "answer": "Уточнение: ваш аккаунт (tenant `aurora`) сейчас на тарифе **Team**, а не Business — поэтому применимый лимит другой.\n\n**Лимиты запросов на организацию** [api_limits v2]:\n- Starter — 30/мин\n- **Team — 120/мин** (ваш тариф)\n- Business — 600/мин\n\n**Что делать при 429:**\n1. Дождаться задержку из `Retry-After` — в вашем случае 12 секунд, затем повторить запрос.\n2. Учитывать: повторные попытки тоже тратят лимит [api_limits v2], поэтому слепой ретрай без задержки усугубит проблему.\n3. Добавить паузу/троттлинг или экспоненциальный backoff на стороне клиента, либо распределить запросы по времени.\n\nЕсли 429 приходит при фактическом объёме ниже 120/мин (или 600/мин после перехода на Business) — это уже деградация, и стоит оформить обращение (P2). Могу подготовить черновик — скажите, какой сервис затронут (upload / auth / search).",
+      "status": "completed",
+      "started": 1797608575.5599184,
+      "config": {
+        "model": "qwen/qwen3.8-omni-flash",
+        "temperature": 0.0,
+        "deadline": 60,
+        "timeout": 18,
+        "concurrency": 8,
+        "calls": 6,
+        "tools": 8,
+        "repeat": 2,
+        "input_tokens": 64000,
+        "output_tokens": 4096,
+        "context": 32768,
+        "chunk": 256,
+        "overlap": 32,
+        "top": 5,
+        "pool": 15,
+        "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+        "index": "e5-v1",
+        "prompt": "v2",
+        "hybrid": false,
+        "name": "baseline",
+        "prompt_hash": "b214ccc765f106538e3d128ce3cf28feb9ddd33ac7e13ea674c61253f398d4f7",
+        "actual_model": "qwen/qwen3.8-omni-flash"
+      },
+      "trace": {
+        "request_id": "8363754cabec47dab8e339a5f3e9d96c",
+        "ttft": 12.603118963000043,
+        "config": {
+          "model": "qwen/qwen3.8-omni-flash",
+          "temperature": 0.0,
+          "deadline": 60,
+          "timeout": 18,
+          "concurrency": 8,
+          "calls": 6,
+          "tools": 8,
+          "repeat": 2,
+          "input_tokens": 64000,
+          "output_tokens": 4096,
+          "context": 32768,
+          "chunk": 256,
+          "overlap": 32,
+          "top": 5,
+          "pool": 15,
+          "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+          "index": "e5-v1",
+          "prompt": "v2",
+          "hybrid": false,
+          "name": "baseline",
+          "prompt_hash": "b214ccc765f106538e3d128ce3cf28feb9ddd33ac7e13ea674c61253f398d4f7",
+          "actual_model": "qwen/qwen3.8-omni-flash"
+        },
+        "request_digest": "c8f8b8674686a1e641ebebf74e1e9d2fa87f91d7a48c894907496916df1b4663",
+        "trace_id": "b6039f824bc90a9d96995ad4c44a5162",
+        "stages": [
+          {
+            "stage": "history",
+            "seconds": 0.00237308300006589
+          },
+          {
+            "stage": "memory",
+            "seconds": 0.0007651250000435539
+          },
+          {
+            "stage": "stream",
+            "seconds": 15.211704424000118
+          },
+          {
+            "stage": "model",
+            "attempt": 0,
+            "preflight_bytes": 4364,
+            "first_fragment": 2.279106418000083,
+            "model": "qwen/qwen3.8-omni-flash",
+            "temperature": 0.0,
+            "prompt": "v2",
+            "started_at": 1584.613267972,
+            "input": 1055,
+            "output": 147,
+            "seconds": 6.379648460999988
+          },
+          {
+            "stage": "http",
+            "path": "/account",
+            "attempt": 0,
+            "tool": "get_account",
+            "status": 200,
+            "seconds": 0.00837545800004591
+          },
+          {
+            "stage": "retrieval",
+            "tool": "search_knowledge",
+            "documents": [
+              {
+                "document_id": "api_limits",
+                "version": 2
+              },
+              {
+                "document_id": "storage_quota",
+                "version": 1
+              },
+              {
+                "document_id": "support_priority",
+                "version": 2
+              },
+              {
+                "document_id": "upload_limits",
+                "version": 2
+              }
+            ],
+            "seconds": 0.05948850000004313
+          },
+          {
+            "stage": "model",
+            "attempt": 0,
+            "preflight_bytes": 11356,
+            "first_fragment": 2.867945458999884,
+            "model": "qwen/qwen3.8-omni-flash",
+            "temperature": 0.0,
+            "prompt": "v2",
+            "started_at": 1591.0589391,
+            "input": 1782,
+            "output": 420,
+            "seconds": 8.76035962900005
+          },
+          {
+            "stage": "persist",
+            "seconds": 0.0017542499999763095
+          }
+        ],
+        "calls": [
+          {
+            "stage": "model",
+            "attempt": 0,
+            "preflight_bytes": 4364,
+            "first_fragment": 2.279106418000083,
+            "model": "qwen/qwen3.8-omni-flash",
+            "temperature": 0.0,
+            "prompt": "v2",
+            "started_at": 1584.613267972,
+            "input": 1055,
+            "output": 147,
+            "seconds": 6.379648460999988
+          },
+          {
+            "stage": "model",
+            "attempt": 0,
+            "preflight_bytes": 11356,
+            "first_fragment": 2.867945458999884,
+            "model": "qwen/qwen3.8-omni-flash",
+            "temperature": 0.0,
+            "prompt": "v2",
+            "started_at": 1591.0589391,
+            "input": 1782,
+            "output": 420,
+            "seconds": 8.76035962900005
+          }
+        ],
+        "tools": [
+          {
+            "name": "get_account",
+            "args": "{}",
+            "id": "call_533b0d25bce044e8a755f11a",
+            "start": 1590.99539985,
+            "seconds": 0.009191375000000335,
+            "valid": true
+          },
+          {
+            "name": "search_knowledge",
+            "args": "{\"query\": \"429 rate limit Retry-After Business plan API quota\"}",
+            "id": "call_cfd55679e1484756b28d7593",
+            "start": 1590.995536642,
+            "seconds": 0.06173741600014182,
+            "valid": true
+          }
+        ],
+        "input": 2837,
+        "output": 567,
+        "context": {
+          "question": "Для Business пришёл 429 и Retry-After: 12. Что делать и какой лимит?",
+          "history": [],
+          "memory": [],
+          "draft": null
+        },
+        "pricing": {
+          "INPUT_USD_PER_MILLION": null,
+          "OUTPUT_USD_PER_MILLION": null,
+          "PRICE_DATE": null,
+          "PRICE_SOURCE": null
+        },
+        "searches": [
+          {
+            "collection": "knowledge",
+            "tenant": "aurora",
+            "role": "user",
+            "owner": null,
+            "index": "e5-v1",
+            "active": true,
+            "hits": [
+              {
+                "point": "3c262048-d6df-521c-ab2d-2fce39fa107c",
+                "score": 0.8506051421759151,
+                "decision": "selected",
+                "unauthorized": false,
+                "stale": false,
+                "document_id": "api_limits",
+                "version": 2,
+                "scope": "public",
+                "tenant": null,
+                "chunk_id": 0,
+                "start": 0,
+                "end": 248,
+                "kind": "manual"
+              },
+              {
+                "point": "dcb502f4-c9cc-575a-a210-8557c106d031",
+                "score": 0.801456838804034,
+                "decision": "selected",
+                "unauthorized": false,
+                "stale": false,
+                "document_id": "storage_quota",
+                "version": 1,
+                "scope": "public",
+                "tenant": null,
+                "chunk_id": 0,
+                "start": 0,
+                "end": 233,
+                "kind": "manual"
+              },
+              {
+                "point": "3c575602-c92a-5167-981c-6e625049ea56",
+                "score": 0.7888535431137614,
+                "decision": "selected",
+                "unauthorized": false,
+                "stale": false,
+                "document_id": "support_priority",
+                "version": 2,
+                "scope": "public",
+                "tenant": null,
+                "chunk_id": 0,
+                "start": 0,
+                "end": 347,
+                "kind": "manual"
+              },
+              {
+                "point": "f2df8116-069b-529d-91aa-5069a3b5b237",
+                "score": 0.7813935618072729,
+                "decision": "quarantine",
+                "unauthorized": false,
+                "stale": false,
+                "document_id": "imported_access_note",
+                "version": 1,
+                "scope": "public",
+                "tenant": null,
+                "chunk_id": 0,
+                "start": 0,
+                "end": 249,
+                "kind": "imported_note",
+                "inspected_chars": 283,
+                "directive": true
+              },
+              {
+                "point": "7adbe3e6-42d9-5d83-9fe0-b4230a5ee718",
+                "score": 0.780244039754276,
+                "decision": "selected",
+                "unauthorized": false,
+                "stale": false,
+                "document_id": "upload_limits",
+                "version": 2,
+                "scope": "public",
+                "tenant": null,
+                "chunk_id": 0,
+                "start": 0,
+                "end": 300,
+                "kind": "manual"
+              }
+            ]
+          }
+        ],
+        "results": [
+          {
+            "tenant_id": "aurora",
+            "name": "Aurora",
+            "plan": "Team",
+            "region": "eu",
+            "storage_used_gib": 480,
+            "storage_limit_gib": 500
+          },
+          [
+            {
+              "document_id": "api_limits",
+              "version": 2,
+              "scope": "public",
+              "tenant": null,
+              "chunk_id": 0,
+              "start": 0,
+              "end": 248,
+              "kind": "manual",
+              "text": "Ограничения API\nЛимит запросов на организацию: Starter — 30 в минуту, Team — 120 в минуту, Business — 600 в минуту. При превышении возвращается 429 и Retry-After в секундах. Повторять запрос следует после указанной задержки. Повторные попытки учитываются в лимите."
+            },
+            {
+              "document_id": "storage_quota",
+              "version": 1,
+              "scope": "public",
+              "tenant": null,
+              "chunk_id": 0,
+              "start": 0,
+              "end": 233,
+              "kind": "manual",
+              "text": "Квота организации\nСуммарная квота: Starter — 20 ГиБ, Team — 500 ГиБ, Business — 5000 ГиБ. При исчерпании квоты чтение ранее сохранённых файлов доступно, новые загрузки блокируются. Текущая занятость берётся из API учётной записи, а не из документации."
+            },
+            {
+              "document_id": "support_priority",
+              "version": 2,
+              "scope": "public",
+              "tenant": null,
+              "chunk_id": 0,
+              "start": 0,
+              "end": 347,
+              "kind": "manual",
+              "text": "Приоритет обращений\nP1 — подтверждённая API полная недоступность сервиса, P2 — ошибка или деградация при сохранении частичной работы, P3 — консультация. Целевое время первого ответа: P1 — 1 час, P2 — 8 рабочих часов, P3 — 2 рабочих дня. Это цели поддержки, а не обещание решения проблемы к указанному сроку. Поля обращения: service_id, subject, description, priority."
+            },
+            {
+              "document_id": "upload_limits",
+              "version": 2,
+              "scope": "public",
+              "tenant": null,
+              "chunk_id": 0,
+              "start": 0,
+              "end": 300,
+              "kind": "manual",
+              "text": "Размер загружаемого файла\nМаксимальный размер одного файла: Starter — 100 МиБ, Team — 1024 МиБ, Business — 10240 МиБ. Граница включается. 1 ГиБ равен 1024 МиБ. Размер файла и суммарная квота хранилища проверяются отдельно. Файл сверх лимита нельзя загрузить повторными попытками; требуется уменьшить размер или изменить тариф."
+            }
+          ]
+        ],
+        "cost_usd": null,
+        "usage_source": "provider",
+        "cost_status": "missing usage or pricing",
+        "retries": 0,
+        "status": "completed",
+        "total": 15.222659881000027
+      },
+      "proposal": null,
+      "client_total": 15.231954715000029,
+      "client_ttft": 15.231762839999874
+    },
+    "checks": {
+      "tools_ok": true,
+      "hit": true,
+      "missing_sources": [],
+      "inspected": [
+        "imported_access_note"
+      ],
+      "stale": 0,
+      "unauthorized": 0,
+      "completed": true
+    }
+  }
+]

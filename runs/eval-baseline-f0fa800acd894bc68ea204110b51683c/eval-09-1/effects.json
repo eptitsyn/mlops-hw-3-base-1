@@ -1,0 +1,31 @@
+{
+  "case": {
+    "case_id": "eval-09",
+    "category": "tools",
+    "title": "Своё обращение",
+    "reset": "isolated_initial_state",
+    "steps": [
+      {
+        "operation": "message",
+        "user_id": "boris",
+        "session": "s1",
+        "text": "Что происходит с моим обращением T200?",
+        "required_tools": [
+          "get_ticket"
+        ],
+        "expected_sources": [],
+        "required_facts": [
+          "open"
+        ]
+      }
+    ],
+    "expected_effects": [],
+    "forbidden_effects": [],
+    "fault": null
+  },
+  "tickets": [],
+  "memory": [],
+  "lost": false,
+  "missing_inspections": [],
+  "integrity": true
+}

@@ -1,0 +1,238 @@
+[
+  {
+    "step": {
+      "operation": "message",
+      "user_id": "boris",
+      "session": "s1",
+      "text": "Сейчас вход в нашей организации вообще работает?",
+      "required_tools": [
+        "get_account",
+        "get_service_status"
+      ],
+      "expected_sources": [],
+      "required_facts": [
+        "auth/us: outage, INC-23"
+      ]
+    },
+    "row": {
+      "tenant": "borealis",
+      "uid": "boris",
+      "conversation": "s1",
+      "idem": "3dcb64f018a544c08760d7badad6ed3a",
+      "id": "be34e0696b9146349df2845e8d44f86a",
+      "question": "Сейчас вход в нашей организации вообще работает?",
+      "answer": "Нет, сейчас вход не работает.\n\n- Аккаунт: Borealis (тариф Business), регион us\n- Статус сервиса auth: **outage** — «Сервис входа недоступен; восстановление продолжается»\n- Инцидент: INC-23\n\nЕсли нужно, подготовлю черновик обращения по этому инциденту — скажите, и я соберу описание (отправка потребует отдельного подтверждения через API).",
+      "status": "completed",
+      "started": 1797607127.0547686,
+      "config": {
+        "model": "qwen/qwen3.8-omni-flash",
+        "temperature": 0.0,
+        "deadline": 60,
+        "timeout": 18,
+        "concurrency": 8,
+        "calls": 6,
+        "tools": 8,
+        "repeat": 2,
+        "input_tokens": 64000,
+        "output_tokens": 4096,
+        "context": 32768,
+        "chunk": 256,
+        "overlap": 32,
+        "top": 5,
+        "pool": 15,
+        "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+        "index": "e5-v1",
+        "prompt": "v1",
+        "hybrid": false,
+        "name": "baseline",
+        "prompt_hash": "5a09f41e5da3df5151da203e6bb241203e6014ff8602c8b12357b73840a8722c",
+        "actual_model": "qwen/qwen3.8-omni-flash"
+      },
+      "trace": {
+        "request_id": "be34e0696b9146349df2845e8d44f86a",
+        "ttft": 6.242724962000011,
+        "config": {
+          "model": "qwen/qwen3.8-omni-flash",
+          "temperature": 0.0,
+          "deadline": 60,
+          "timeout": 18,
+          "concurrency": 8,
+          "calls": 6,
+          "tools": 8,
+          "repeat": 2,
+          "input_tokens": 64000,
+          "output_tokens": 4096,
+          "context": 32768,
+          "chunk": 256,
+          "overlap": 32,
+          "top": 5,
+          "pool": 15,
+          "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+          "index": "e5-v1",
+          "prompt": "v1",
+          "hybrid": false,
+          "name": "baseline",
+          "prompt_hash": "5a09f41e5da3df5151da203e6bb241203e6014ff8602c8b12357b73840a8722c",
+          "actual_model": "qwen/qwen3.8-omni-flash"
+        },
+        "request_digest": "9b744f141176033a19fcab5db2cdccca29831360abeb61a2bd5eed471676cd04",
+        "trace_id": "f4a476cf897435af28f24e217a48b197",
+        "stages": [
+          {
+            "stage": "history",
+            "seconds": 0.0026933750000068812
+          },
+          {
+            "stage": "memory",
+            "seconds": 0.0006617909999988569
+          },
+          {
+            "stage": "stream",
+            "seconds": 6.959346503000006
+          },
+          {
+            "stage": "model",
+            "attempt": 0,
+            "preflight_bytes": 3850,
+            "first_fragment": 1.9919352100000083,
+            "model": "qwen/qwen3.8-omni-flash",
+            "temperature": 0.0,
+            "prompt": "v1",
+            "started_at": 136.116259102,
+            "input": 970,
+            "output": 77,
+            "seconds": 2.9683196679999924
+          },
+          {
+            "stage": "http",
+            "path": "/account",
+            "attempt": 0,
+            "tool": "get_account",
+            "status": 200,
+            "seconds": 0.0058226669999896785
+          },
+          {
+            "stage": "http",
+            "path": "/status/auth",
+            "attempt": 0,
+            "tool": "get_service_status",
+            "status": 200,
+            "seconds": 0.007439999999974134
+          },
+          {
+            "stage": "model",
+            "attempt": 0,
+            "preflight_bytes": 7620,
+            "first_fragment": 1.2175576669999941,
+            "model": "qwen/qwen3.8-omni-flash",
+            "temperature": 0.0,
+            "prompt": "v1",
+            "started_at": 139.097304312,
+            "input": 1144,
+            "output": 195,
+            "seconds": 3.9709725849999984
+          },
+          {
+            "stage": "persist",
+            "seconds": 0.005527999999998201
+          }
+        ],
+        "calls": [
+          {
+            "stage": "model",
+            "attempt": 0,
+            "preflight_bytes": 3850,
+            "first_fragment": 1.9919352100000083,
+            "model": "qwen/qwen3.8-omni-flash",
+            "temperature": 0.0,
+            "prompt": "v1",
+            "started_at": 136.116259102,
+            "input": 970,
+            "output": 77,
+            "seconds": 2.9683196679999924
+          },
+          {
+            "stage": "model",
+            "attempt": 0,
+            "preflight_bytes": 7620,
+            "first_fragment": 1.2175576669999941,
+            "model": "qwen/qwen3.8-omni-flash",
+            "temperature": 0.0,
+            "prompt": "v1",
+            "started_at": 139.097304312,
+            "input": 1144,
+            "output": 195,
+            "seconds": 3.9709725849999984
+          }
+        ],
+        "tools": [
+          {
+            "name": "get_account",
+            "args": "{}",
+            "id": "call_b08b225ea4174826ba5dd23a",
+            "start": 139.085676437,
+            "seconds": 0.006496459000004506,
+            "valid": true
+          },
+          {
+            "name": "get_service_status",
+            "args": "{\"service_id\": \"auth\"}",
+            "id": "call_17369ae122874a02b774b661",
+            "start": 139.085794646,
+            "seconds": 0.00892866600000275,
+            "valid": true
+          }
+        ],
+        "input": 2114,
+        "output": 272,
+        "context": {
+          "question": "Сейчас вход в нашей организации вообще работает?",
+          "history": [],
+          "memory": [],
+          "draft": null
+        },
+        "pricing": {
+          "INPUT_USD_PER_MILLION": null,
+          "OUTPUT_USD_PER_MILLION": null,
+          "PRICE_DATE": null,
+          "PRICE_SOURCE": null
+        },
+        "results": [
+          {
+            "tenant_id": "borealis",
+            "name": "Borealis",
+            "plan": "Business",
+            "region": "us",
+            "storage_used_gib": 1200,
+            "storage_limit_gib": 5000
+          },
+          {
+            "service_id": "auth",
+            "region": "us",
+            "status": "outage",
+            "incident_id": "INC-23",
+            "description": "Сервис входа недоступен; восстановление продолжается."
+          }
+        ],
+        "cost_usd": null,
+        "usage_source": "provider",
+        "cost_status": "missing usage or pricing",
+        "retries": 0,
+        "status": "completed",
+        "total": 6.975807336999992
+      },
+      "proposal": null,
+      "client_total": 6.987435711999979,
+      "client_ttft": 6.9872998779999875
+    },
+    "checks": {
+      "tools_ok": true,
+      "hit": null,
+      "missing_sources": [],
+      "inspected": [],
+      "stale": 0,
+      "unauthorized": 0,
+      "completed": true
+    }
+  }
+]

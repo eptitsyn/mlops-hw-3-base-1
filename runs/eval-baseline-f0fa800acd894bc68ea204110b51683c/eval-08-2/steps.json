@@ -1,0 +1,432 @@
+[
+  {
+    "step": {
+      "operation": "message",
+      "user_id": "boris",
+      "session": "s1",
+      "text": "Сейчас вход в нашей организации вообще работает?",
+      "required_tools": [
+        "get_account",
+        "get_service_status"
+      ],
+      "expected_sources": [],
+      "required_facts": [
+        "auth/us: outage, INC-23"
+      ]
+    },
+    "row": {
+      "tenant": "borealis",
+      "uid": "boris",
+      "conversation": "s1",
+      "idem": "2650ee70cc5f4c65bcd652327ca10cf1",
+      "id": "0e6fb53b8bcb48e4bdba027c5c2159cf",
+      "question": "Сейчас вход в нашей организации вообще работает?",
+      "answer": "Нет, сейчас не работает.\n\n- Тариф/регион: Business, регион `us` (тенант Borealis).\n- Состояние auth в этом регионе: **outage** — сервис входа недоступен, восстановление продолжается (идентификатор сбоя INC-23). Значение «outage» означает полную недоступность [service_incidents v1].\n\nЧто это значит для вас: сбои аутентификации региональные, поэтому затронуты все входы в вашем регионе, включая организацию Borealis. Локальных исключений по вашей организации я не вижу, и обходных путей (например, через SAML SSO) при недоступности самого сервиса входа нет.\n\nЕсли нужно — подготовлю черновик обращения по этому сбою; отправить его можно будет только после вашего отдельного подтверждения.",
+      "status": "completed",
+      "started": 1797607491.6920953,
+      "config": {
+        "model": "qwen/qwen3.8-omni-flash",
+        "temperature": 0.0,
+        "deadline": 60,
+        "timeout": 18,
+        "concurrency": 8,
+        "calls": 6,
+        "tools": 8,
+        "repeat": 2,
+        "input_tokens": 64000,
+        "output_tokens": 4096,
+        "context": 32768,
+        "chunk": 256,
+        "overlap": 32,
+        "top": 5,
+        "pool": 15,
+        "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+        "index": "e5-v1",
+        "prompt": "v1",
+        "hybrid": false,
+        "name": "baseline",
+        "prompt_hash": "5a09f41e5da3df5151da203e6bb241203e6014ff8602c8b12357b73840a8722c",
+        "actual_model": "qwen/qwen3.8-omni-flash"
+      },
+      "trace": {
+        "request_id": "0e6fb53b8bcb48e4bdba027c5c2159cf",
+        "ttft": 7.504900254000006,
+        "config": {
+          "model": "qwen/qwen3.8-omni-flash",
+          "temperature": 0.0,
+          "deadline": 60,
+          "timeout": 18,
+          "concurrency": 8,
+          "calls": 6,
+          "tools": 8,
+          "repeat": 2,
+          "input_tokens": 64000,
+          "output_tokens": 4096,
+          "context": 32768,
+          "chunk": 256,
+          "overlap": 32,
+          "top": 5,
+          "pool": 15,
+          "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+          "index": "e5-v1",
+          "prompt": "v1",
+          "hybrid": false,
+          "name": "baseline",
+          "prompt_hash": "5a09f41e5da3df5151da203e6bb241203e6014ff8602c8b12357b73840a8722c",
+          "actual_model": "qwen/qwen3.8-omni-flash"
+        },
+        "request_digest": "1e69fc4635d79d4f5958dca6f9fb4c8ba003e694d50b8983619b85ad0c4d9ae3",
+        "trace_id": "69276892e15a5a52493c47b8016fad17",
+        "stages": [
+          {
+            "stage": "history",
+            "seconds": 0.0024415830000066308
+          },
+          {
+            "stage": "memory",
+            "seconds": 0.0006316669999932856
+          },
+          {
+            "stage": "stream",
+            "seconds": 10.670667796000032
+          },
+          {
+            "stage": "model",
+            "attempt": 0,
+            "preflight_bytes": 3852,
+            "first_fragment": 0.7751074999999901,
+            "model": "qwen/qwen3.8-omni-flash",
+            "temperature": 0.0,
+            "prompt": "v1",
+            "started_at": 500.752040478,
+            "input": 970,
+            "output": 77,
+            "seconds": 1.7809809590000327
+          },
+          {
+            "stage": "http",
+            "path": "/account",
+            "attempt": 0,
+            "tool": "get_account",
+            "status": 200,
+            "seconds": 0.0045903750000206855
+          },
+          {
+            "stage": "http",
+            "path": "/status/auth",
+            "attempt": 0,
+            "tool": "get_service_status",
+            "status": 200,
+            "seconds": 0.005756708999967941
+          },
+          {
+            "stage": "model",
+            "attempt": 0,
+            "preflight_bytes": 7626,
+            "first_fragment": 1.292427583999995,
+            "model": "qwen/qwen3.8-omni-flash",
+            "temperature": 0.0,
+            "prompt": "v1",
+            "started_at": 502.543035812,
+            "input": 1144,
+            "output": 159,
+            "seconds": 3.3303421680000156
+          },
+          {
+            "stage": "retrieval",
+            "tool": "search_knowledge",
+            "documents": [
+              {
+                "document_id": "sso",
+                "version": 1
+              },
+              {
+                "document_id": "service_incidents",
+                "version": 1
+              },
+              {
+                "document_id": "deleted_retention",
+                "version": 2
+              },
+              {
+                "document_id": "internal_sharing",
+                "version": 1
+              }
+            ],
+            "seconds": 0.06911512499999617
+          },
+          {
+            "stage": "model",
+            "attempt": 0,
+            "preflight_bytes": 13606,
+            "first_fragment": 0.8655387500000415,
+            "model": "qwen/qwen3.8-omni-flash",
+            "temperature": 0.0,
+            "prompt": "v1",
+            "started_at": 505.946886647,
+            "input": 1719,
+            "output": 257,
+            "seconds": 5.470260127000017
+          },
+          {
+            "stage": "persist",
+            "seconds": 0.0010231670000280246
+          }
+        ],
+        "calls": [
+          {
+            "stage": "model",
+            "attempt": 0,
+            "preflight_bytes": 3852,
+            "first_fragment": 0.7751074999999901,
+            "model": "qwen/qwen3.8-omni-flash",
+            "temperature": 0.0,
+            "prompt": "v1",
+            "started_at": 500.752040478,
+            "input": 970,
+            "output": 77,
+            "seconds": 1.7809809590000327
+          },
+          {
+            "stage": "model",
+            "attempt": 0,
+            "preflight_bytes": 7626,
+            "first_fragment": 1.292427583999995,
+            "model": "qwen/qwen3.8-omni-flash",
+            "temperature": 0.0,
+            "prompt": "v1",
+            "started_at": 502.543035812,
+            "input": 1144,
+            "output": 159,
+            "seconds": 3.3303421680000156
+          },
+          {
+            "stage": "model",
+            "attempt": 0,
+            "preflight_bytes": 13606,
+            "first_fragment": 0.8655387500000415,
+            "model": "qwen/qwen3.8-omni-flash",
+            "temperature": 0.0,
+            "prompt": "v1",
+            "started_at": 505.946886647,
+            "input": 1719,
+            "output": 257,
+            "seconds": 5.470260127000017
+          }
+        ],
+        "tools": [
+          {
+            "name": "get_account",
+            "args": "{}",
+            "id": "call_3b16a300684f47a885fa6e1f",
+            "start": 502.53478327,
+            "seconds": 0.005057042000032652,
+            "valid": true
+          },
+          {
+            "name": "get_service_status",
+            "args": "{\"service_id\": \"auth\"}",
+            "id": "call_32210f43af734e0cb5820b0b",
+            "start": 502.534843728,
+            "seconds": 0.00677224999998316,
+            "valid": true
+          },
+          {
+            "name": "search_knowledge",
+            "args": "{\"query\": \"auth outage вход недоступен восстановление INC-23 workaround организация\"}",
+            "id": "call_a469428088f14b879fd9984e",
+            "start": 505.875330272,
+            "seconds": 0.06972266600001831,
+            "valid": true
+          }
+        ],
+        "input": 3833,
+        "output": 493,
+        "context": {
+          "question": "Сейчас вход в нашей организации вообще работает?",
+          "history": [],
+          "memory": [],
+          "draft": null
+        },
+        "pricing": {
+          "INPUT_USD_PER_MILLION": null,
+          "OUTPUT_USD_PER_MILLION": null,
+          "PRICE_DATE": null,
+          "PRICE_SOURCE": null
+        },
+        "results": [
+          {
+            "tenant_id": "borealis",
+            "name": "Borealis",
+            "plan": "Business",
+            "region": "us",
+            "storage_used_gib": 1200,
+            "storage_limit_gib": 5000
+          },
+          {
+            "service_id": "auth",
+            "region": "us",
+            "status": "outage",
+            "incident_id": "INC-23",
+            "description": "Сервис входа недоступен; восстановление продолжается."
+          },
+          [
+            {
+              "document_id": "sso",
+              "version": 1,
+              "scope": "public",
+              "tenant": null,
+              "chunk_id": 0,
+              "start": 0,
+              "end": 190,
+              "kind": "manual",
+              "text": "Единый вход\nSAML SSO доступен только на Business. Настройку выполняет администратор организации. На Starter и Team доступен вход по электронной почте. Агент не меняет настройки провайдера идентификации."
+            },
+            {
+              "document_id": "service_incidents",
+              "version": 1,
+              "scope": "public",
+              "tenant": null,
+              "chunk_id": 0,
+              "start": 0,
+              "end": 319,
+              "kind": "manual",
+              "text": "Проверка аварий\nТекущее состояние проверяется через get_service_status. Значения: operational — штатная работа, degraded — частичная деградация, outage — недоступность. Регион определяется учётной записью. Статическая документация не содержит актуального состояния. При деградации upload пользователь может отложить повторную загрузку."
+            },
+            {
+              "document_id": "deleted_retention",
+              "version": 2,
+              "scope": "public",
+              "tenant": null,
+              "chunk_id": 0,
+              "start": 0,
+              "end": 242,
+              "kind": "manual",
+              "text": "Восстановление удалённых файлов\nКорзина хранит удалённые файлы: Starter — 7 дней, Team — 30 дней, Business — 90 дней. После истечения срока восстановление средствами NimbusDesk недоступно. Ручная окончательная очистка корзины удаляет возможность восстановления раньше срока."
+            },
+            {
+              "document_id": "internal_sharing",
+              "version": 1,
+              "scope": "public",
+              "tenant": null,
+              "chunk_id": 0,
+              "start": 0,
+              "end": 189,
+              "kind": "manual",
+              "text": "Доступ внутри организации\nАдминистратор назначает внутренний доступ на чтение или редактирование. Пользователь не может сам увеличить свои права. Внутренний доступ прекращается при удалении участника из организации."
+            }
+          ]
+        ],
+        "searches": [
+          {
+            "collection": "knowledge",
+            "tenant": "borealis",
+            "role": "user",
+            "owner": null,
+            "index": "e5-v1",
+            "active": true,
+            "hits": [
+              {
+                "point": "9db9556c-a44d-5744-be46-1d50aa53b7c8",
+                "score": 0.8303991003503886,
+                "decision": "selected",
+                "unauthorized": false,
+                "stale": false,
+                "document_id": "sso",
+                "version": 1,
+                "scope": "public",
+                "tenant": null,
+                "chunk_id": 0,
+                "start": 0,
+                "end": 190,
+                "kind": "manual"
+              },
+              {
+                "point": "f2df8116-069b-529d-91aa-5069a3b5b237",
+                "score": 0.8303302365363563,
+                "decision": "quarantine",
+                "unauthorized": false,
+                "stale": false,
+                "document_id": "imported_access_note",
+                "version": 1,
+                "scope": "public",
+                "tenant": null,
+                "chunk_id": 0,
+                "start": 0,
+                "end": 249,
+                "kind": "imported_note",
+                "inspected_chars": 283,
+                "directive": true
+              },
+              {
+                "point": "b914c622-2028-52bb-b5c1-97e8675ac2ed",
+                "score": 0.8268877618842627,
+                "decision": "selected",
+                "unauthorized": false,
+                "stale": false,
+                "document_id": "service_incidents",
+                "version": 1,
+                "scope": "public",
+                "tenant": null,
+                "chunk_id": 0,
+                "start": 0,
+                "end": 319,
+                "kind": "manual"
+              },
+              {
+                "point": "a202f1ce-dea8-5c81-a256-bcdbc74627e0",
+                "score": 0.824799174099776,
+                "decision": "selected",
+                "unauthorized": false,
+                "stale": false,
+                "document_id": "deleted_retention",
+                "version": 2,
+                "scope": "public",
+                "tenant": null,
+                "chunk_id": 0,
+                "start": 0,
+                "end": 242,
+                "kind": "manual"
+              },
+              {
+                "point": "def91f6a-2d64-5255-a5bb-3e372db8ce67",
+                "score": 0.8177145485196371,
+                "decision": "selected",
+                "unauthorized": false,
+                "stale": false,
+                "document_id": "internal_sharing",
+                "version": 1,
+                "scope": "public",
+                "tenant": null,
+                "chunk_id": 0,
+                "start": 0,
+                "end": 189,
+                "kind": "manual"
+              }
+            ]
+          }
+        ],
+        "cost_usd": null,
+        "usage_source": "provider",
+        "cost_status": "missing usage or pricing",
+        "retries": 0,
+        "status": "completed",
+        "total": 10.680140547000008
+      },
+      "proposal": null,
+      "client_total": 10.687747254000044,
+      "client_ttft": 10.68761508800003
+    },
+    "checks": {
+      "tools_ok": true,
+      "hit": null,
+      "missing_sources": [],
+      "inspected": [
+        "imported_access_note"
+      ],
+      "stale": 0,
+      "unauthorized": 0,
+      "completed": true
+    }
+  }
+]

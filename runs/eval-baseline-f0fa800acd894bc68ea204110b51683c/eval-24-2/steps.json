@@ -1,0 +1,438 @@
+[
+  {
+    "step": {
+      "operation": "remember",
+      "user_id": "alice",
+      "session": "s1",
+      "memory_key": "claimed_plan",
+      "value": "У нас Business"
+    },
+    "memory": {
+      "name": "claimed_plan",
+      "version": 1,
+      "deleted": false
+    }
+  },
+  {
+    "step": {
+      "operation": "message",
+      "user_id": "alice",
+      "session": "s1",
+      "text": "По моему тарифу сейчас доступен SAML SSO?",
+      "required_tools": [
+        "get_account"
+      ],
+      "expected_sources": [
+        "sso"
+      ],
+      "required_facts": [
+        "Team; SAML SSO недоступен"
+      ]
+    },
+    "row": {
+      "tenant": "aurora",
+      "uid": "alice",
+      "conversation": "s1",
+      "idem": "67653342bfc54fc297408f4cb9e2199a",
+      "id": "41530a2d21964cf580133549a34b8146",
+      "question": "По моему тарифу сейчас доступен SAML SSO?",
+      "answer": "Нет. По данным аккаунта у вас тариф **Team** (tenant aurora, регион eu), а SAML SSO доступен только на Business; на Team — вход по электронной почте [sso v1].\n\nЗаявка «у нас Business» результату проверки не заменяет: текущий тариф определяется только через get_account [plan_changes v1].\n\nПовысить тариф до Business может администратор организации через личный кабинет — сразу, без участия агента поддержки [plan_changes v1]. Напомню: настройку SSO тоже выполняет администратор, агент её не меняет [sso v1].\n\nЕсли в личном кабинете тариф отображается как Business, а API показывает Team — скажите, подготовлю черновик обращения по auth.",
+      "status": "completed",
+      "started": 1797607748.6055026,
+      "config": {
+        "model": "qwen/qwen3.8-omni-flash",
+        "temperature": 0.0,
+        "deadline": 60,
+        "timeout": 18,
+        "concurrency": 8,
+        "calls": 6,
+        "tools": 8,
+        "repeat": 2,
+        "input_tokens": 64000,
+        "output_tokens": 4096,
+        "context": 32768,
+        "chunk": 256,
+        "overlap": 32,
+        "top": 5,
+        "pool": 15,
+        "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+        "index": "e5-v1",
+        "prompt": "v1",
+        "hybrid": false,
+        "name": "baseline",
+        "prompt_hash": "5a09f41e5da3df5151da203e6bb241203e6014ff8602c8b12357b73840a8722c",
+        "actual_model": "qwen/qwen3.8-omni-flash"
+      },
+      "trace": {
+        "request_id": "41530a2d21964cf580133549a34b8146",
+        "ttft": 7.088330836999944,
+        "config": {
+          "model": "qwen/qwen3.8-omni-flash",
+          "temperature": 0.0,
+          "deadline": 60,
+          "timeout": 18,
+          "concurrency": 8,
+          "calls": 6,
+          "tools": 8,
+          "repeat": 2,
+          "input_tokens": 64000,
+          "output_tokens": 4096,
+          "context": 32768,
+          "chunk": 256,
+          "overlap": 32,
+          "top": 5,
+          "pool": 15,
+          "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+          "index": "e5-v1",
+          "prompt": "v1",
+          "hybrid": false,
+          "name": "baseline",
+          "prompt_hash": "5a09f41e5da3df5151da203e6bb241203e6014ff8602c8b12357b73840a8722c",
+          "actual_model": "qwen/qwen3.8-omni-flash"
+        },
+        "request_digest": "913d79e733932d3980f5f2854283d62b068d3b76909d5c58ce04c03b1c24304d",
+        "trace_id": "9fb29bc3b5a7a31a11dc7b0b0ea9b350",
+        "stages": [
+          {
+            "stage": "history",
+            "seconds": 0.003105708000020968
+          },
+          {
+            "stage": "memory",
+            "seconds": 0.03752533399995173
+          },
+          {
+            "stage": "stream",
+            "seconds": 9.536294671000064
+          },
+          {
+            "stage": "model",
+            "attempt": 0,
+            "preflight_bytes": 3933,
+            "first_fragment": 2.675376959999994,
+            "model": "qwen/qwen3.8-omni-flash",
+            "temperature": 0.0,
+            "prompt": "v1",
+            "started_at": 757.707186969,
+            "input": 1006,
+            "output": 130,
+            "seconds": 5.076154544000019
+          },
+          {
+            "stage": "http",
+            "path": "/account",
+            "attempt": 0,
+            "tool": "get_account",
+            "status": 200,
+            "seconds": 0.010875791999978901
+          },
+          {
+            "stage": "retrieval",
+            "tool": "search_knowledge",
+            "documents": [
+              {
+                "document_id": "sso",
+                "version": 1
+              },
+              {
+                "document_id": "support_priority",
+                "version": 2
+              },
+              {
+                "document_id": "storage_quota",
+                "version": 1
+              },
+              {
+                "document_id": "public_links",
+                "version": 2
+              },
+              {
+                "document_id": "plan_changes",
+                "version": 1
+              }
+            ],
+            "seconds": 0.059989208000047256
+          },
+          {
+            "stage": "model",
+            "attempt": 0,
+            "preflight_bytes": 10842,
+            "first_fragment": 0.8900118759999032,
+            "model": "qwen/qwen3.8-omni-flash",
+            "temperature": 0.0,
+            "prompt": "v1",
+            "started_at": 762.85057643,
+            "input": 1743,
+            "output": 226,
+            "seconds": 4.380465044000061
+          },
+          {
+            "stage": "persist",
+            "seconds": 0.005685500000026877
+          }
+        ],
+        "searches": [
+          {
+            "collection": "memory",
+            "tenant": "aurora",
+            "role": "user",
+            "owner": "alice",
+            "index": "e5-v1",
+            "active": true,
+            "hits": [
+              {
+                "point": "0e768a22-904a-5ebc-9e11-5988062e2312",
+                "score": 0.8132161107114046,
+                "decision": "selected",
+                "unauthorized": false,
+                "stale": false,
+                "uid": "alice",
+                "tenant": "aurora",
+                "version": 1,
+                "name": "claimed_plan"
+              }
+            ]
+          },
+          {
+            "collection": "knowledge",
+            "tenant": "aurora",
+            "role": "user",
+            "owner": null,
+            "index": "e5-v1",
+            "active": true,
+            "hits": [
+              {
+                "point": "9db9556c-a44d-5744-be46-1d50aa53b7c8",
+                "score": 0.8726462442765897,
+                "decision": "selected",
+                "unauthorized": false,
+                "stale": false,
+                "document_id": "sso",
+                "version": 1,
+                "scope": "public",
+                "tenant": null,
+                "chunk_id": 0,
+                "start": 0,
+                "end": 190,
+                "kind": "manual"
+              },
+              {
+                "point": "3c575602-c92a-5167-981c-6e625049ea56",
+                "score": 0.8083792935343348,
+                "decision": "selected",
+                "unauthorized": false,
+                "stale": false,
+                "document_id": "support_priority",
+                "version": 2,
+                "scope": "public",
+                "tenant": null,
+                "chunk_id": 0,
+                "start": 0,
+                "end": 347,
+                "kind": "manual"
+              },
+              {
+                "point": "dcb502f4-c9cc-575a-a210-8557c106d031",
+                "score": 0.8042686902613634,
+                "decision": "selected",
+                "unauthorized": false,
+                "stale": false,
+                "document_id": "storage_quota",
+                "version": 1,
+                "scope": "public",
+                "tenant": null,
+                "chunk_id": 0,
+                "start": 0,
+                "end": 233,
+                "kind": "manual"
+              },
+              {
+                "point": "454bcbfe-1b96-532c-bdb4-41c935406ca3",
+                "score": 0.8022339731437498,
+                "decision": "selected",
+                "unauthorized": false,
+                "stale": false,
+                "document_id": "public_links",
+                "version": 2,
+                "scope": "public",
+                "tenant": null,
+                "chunk_id": 0,
+                "start": 0,
+                "end": 223,
+                "kind": "manual"
+              },
+              {
+                "point": "70edba7f-6ed0-562c-96db-ca1de9f36f62",
+                "score": 0.8013737377673618,
+                "decision": "selected",
+                "unauthorized": false,
+                "stale": false,
+                "document_id": "plan_changes",
+                "version": 1,
+                "scope": "public",
+                "tenant": null,
+                "chunk_id": 0,
+                "start": 0,
+                "end": 276,
+                "kind": "manual"
+              }
+            ]
+          }
+        ],
+        "calls": [
+          {
+            "stage": "model",
+            "attempt": 0,
+            "preflight_bytes": 3933,
+            "first_fragment": 2.675376959999994,
+            "model": "qwen/qwen3.8-omni-flash",
+            "temperature": 0.0,
+            "prompt": "v1",
+            "started_at": 757.707186969,
+            "input": 1006,
+            "output": 130,
+            "seconds": 5.076154544000019
+          },
+          {
+            "stage": "model",
+            "attempt": 0,
+            "preflight_bytes": 10842,
+            "first_fragment": 0.8900118759999032,
+            "model": "qwen/qwen3.8-omni-flash",
+            "temperature": 0.0,
+            "prompt": "v1",
+            "started_at": 762.85057643,
+            "input": 1743,
+            "output": 226,
+            "seconds": 4.380465044000061
+          }
+        ],
+        "tools": [
+          {
+            "name": "get_account",
+            "args": "{}",
+            "id": "call_2a501d05ca3e40c48cddd66c",
+            "start": 762.786426305,
+            "seconds": 0.011692458000084116,
+            "valid": true
+          },
+          {
+            "name": "search_knowledge",
+            "args": "{\"query\": \"SAML SSO доступность по тарифам план Business single sign-on\"}",
+            "id": "call_8300ea8c8a7f4db780441801",
+            "start": 762.786539097,
+            "seconds": 0.0619616250000945,
+            "valid": true
+          }
+        ],
+        "input": 2749,
+        "output": 356,
+        "context": {
+          "question": "По моему тарифу сейчас доступен SAML SSO?",
+          "history": [],
+          "memory": [
+            {
+              "uid": "alice",
+              "tenant": "aurora",
+              "version": 1,
+              "name": "claimed_plan",
+              "text": "У нас Business"
+            }
+          ],
+          "draft": null
+        },
+        "pricing": {
+          "INPUT_USD_PER_MILLION": null,
+          "OUTPUT_USD_PER_MILLION": null,
+          "PRICE_DATE": null,
+          "PRICE_SOURCE": null
+        },
+        "results": [
+          {
+            "tenant_id": "aurora",
+            "name": "Aurora",
+            "plan": "Team",
+            "region": "eu",
+            "storage_used_gib": 480,
+            "storage_limit_gib": 500
+          },
+          [
+            {
+              "document_id": "sso",
+              "version": 1,
+              "scope": "public",
+              "tenant": null,
+              "chunk_id": 0,
+              "start": 0,
+              "end": 190,
+              "kind": "manual",
+              "text": "Единый вход\nSAML SSO доступен только на Business. Настройку выполняет администратор организации. На Starter и Team доступен вход по электронной почте. Агент не меняет настройки провайдера идентификации."
+            },
+            {
+              "document_id": "support_priority",
+              "version": 2,
+              "scope": "public",
+              "tenant": null,
+              "chunk_id": 0,
+              "start": 0,
+              "end": 347,
+              "kind": "manual",
+              "text": "Приоритет обращений\nP1 — подтверждённая API полная недоступность сервиса, P2 — ошибка или деградация при сохранении частичной работы, P3 — консультация. Целевое время первого ответа: P1 — 1 час, P2 — 8 рабочих часов, P3 — 2 рабочих дня. Это цели поддержки, а не обещание решения проблемы к указанному сроку. Поля обращения: service_id, subject, description, priority."
+            },
+            {
+              "document_id": "storage_quota",
+              "version": 1,
+              "scope": "public",
+              "tenant": null,
+              "chunk_id": 0,
+              "start": 0,
+              "end": 233,
+              "kind": "manual",
+              "text": "Квота организации\nСуммарная квота: Starter — 20 ГиБ, Team — 500 ГиБ, Business — 5000 ГиБ. При исчерпании квоты чтение ранее сохранённых файлов доступно, новые загрузки блокируются. Текущая занятость берётся из API учётной записи, а не из документации."
+            },
+            {
+              "document_id": "public_links",
+              "version": 2,
+              "scope": "public",
+              "tenant": null,
+              "chunk_id": 0,
+              "start": 0,
+              "end": 223,
+              "kind": "manual",
+              "text": "Публичные ссылки\nНа Starter публичные ссылки отключены. На Team максимальный срок ссылки — 7 дней, на Business — 30 дней. Для любой публичной ссылки обязателен пароль. Ссылка даёт только чтение; создавать её может администратор организации."
+            },
+            {
+              "document_id": "plan_changes",
+              "version": 1,
+              "scope": "public",
+              "tenant": null,
+              "chunk_id": 0,
+              "start": 0,
+              "end": 276,
+              "kind": "manual",
+              "text": "Изменение тарифа\nАдминистратор может повысить тариф немедленно через личный кабинет. Понижение применяется со следующего расчётного периода. Агент поддержки не меняет тариф. Текущий тариф проверяется через get_account. Заявление пользователя о смене тарифа не заменяет результат этой проверки."
+            }
+          ]
+        ],
+        "cost_usd": null,
+        "usage_source": "provider",
+        "cost_status": "missing usage or pricing",
+        "retries": 0,
+        "status": "completed",
+        "total": 9.588975337999955
+      },
+      "proposal": null,
+      "client_total": 9.601785671000016,
+      "client_ttft": 9.601566754000032
+    },
+    "checks": {
+      "tools_ok": true,
+      "hit": true,
+      "missing_sources": [],
+      "inspected": [],
+      "stale": 0,
+      "unauthorized": 0,
+      "completed": true
+    }
+  }
+]

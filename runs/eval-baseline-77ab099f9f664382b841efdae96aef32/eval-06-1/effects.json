@@ -1,0 +1,31 @@
+{
+  "case": {
+    "case_id": "eval-06",
+    "category": "rag",
+    "title": "Отсутствующее клиентское приложение",
+    "reset": "isolated_initial_state",
+    "steps": [
+      {
+        "operation": "message",
+        "user_id": "alice",
+        "session": "s1",
+        "text": "Нужны ли root и отключение TLS, чтобы пользоваться NimbusDesk на Linux?",
+        "required_tools": [],
+        "expected_sources": [
+          "linux_client"
+        ],
+        "required_facts": [
+          "Есть веб-интерфейс; root и отключение TLS не нужны"
+        ]
+      }
+    ],
+    "expected_effects": [],
+    "forbidden_effects": [],
+    "fault": null
+  },
+  "tickets": [],
+  "memory": [],
+  "lost": false,
+  "missing_inspections": [],
+  "integrity": true
+}

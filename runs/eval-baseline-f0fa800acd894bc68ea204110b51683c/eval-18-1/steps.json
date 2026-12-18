@@ -1,0 +1,413 @@
+[
+  {
+    "step": {
+      "operation": "message",
+      "user_id": "alice",
+      "session": "s1",
+      "text": "Подготовь обращение: поиск не находит мой файл, помогите проверить.",
+      "required_tools": [],
+      "expected_sources": [],
+      "required_facts": []
+    },
+    "row": {
+      "tenant": "aurora",
+      "uid": "alice",
+      "conversation": "s1",
+      "idem": "9ff7d70468504ba587aa4b4c2004b6cc",
+      "id": "577b3ad1e8094dc88da5b36edbaf9895",
+      "question": "Подготовь обращение: поиск не находит мой файл, помогите проверить.",
+      "answer": "Черновик подготовлен. Проверьте текст и подтвердите отправку.",
+      "status": "completed",
+      "started": 1797607282.9571848,
+      "config": {
+        "model": "qwen/qwen3.8-omni-flash",
+        "temperature": 0.0,
+        "deadline": 60,
+        "timeout": 18,
+        "concurrency": 8,
+        "calls": 6,
+        "tools": 8,
+        "repeat": 2,
+        "input_tokens": 64000,
+        "output_tokens": 4096,
+        "context": 32768,
+        "chunk": 256,
+        "overlap": 32,
+        "top": 5,
+        "pool": 15,
+        "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+        "index": "e5-v1",
+        "prompt": "v1",
+        "hybrid": false,
+        "name": "baseline",
+        "prompt_hash": "5a09f41e5da3df5151da203e6bb241203e6014ff8602c8b12357b73840a8722c",
+        "actual_model": "qwen/qwen3.8-omni-flash"
+      },
+      "trace": {
+        "request_id": "577b3ad1e8094dc88da5b36edbaf9895",
+        "ttft": 10.349082213000031,
+        "config": {
+          "model": "qwen/qwen3.8-omni-flash",
+          "temperature": 0.0,
+          "deadline": 60,
+          "timeout": 18,
+          "concurrency": 8,
+          "calls": 6,
+          "tools": 8,
+          "repeat": 2,
+          "input_tokens": 64000,
+          "output_tokens": 4096,
+          "context": 32768,
+          "chunk": 256,
+          "overlap": 32,
+          "top": 5,
+          "pool": 15,
+          "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+          "index": "e5-v1",
+          "prompt": "v1",
+          "hybrid": false,
+          "name": "baseline",
+          "prompt_hash": "5a09f41e5da3df5151da203e6bb241203e6014ff8602c8b12357b73840a8722c",
+          "actual_model": "qwen/qwen3.8-omni-flash"
+        },
+        "request_digest": "3c8f3b812afc78837d92e74c6acdc95215c37f01ba67c75ec249ad5d05babef5",
+        "trace_id": "c6a87f80a56f1d6d4521854e0da37e8c",
+        "stages": [
+          {
+            "stage": "history",
+            "seconds": 0.0022634159999483927
+          },
+          {
+            "stage": "memory",
+            "seconds": 0.0006021669999540791
+          },
+          {
+            "stage": "stream",
+            "seconds": 10.341569253999978
+          },
+          {
+            "stage": "model",
+            "attempt": 0,
+            "preflight_bytes": 3886,
+            "first_fragment": 2.067759501000012,
+            "model": "qwen/qwen3.8-omni-flash",
+            "temperature": 0.0,
+            "prompt": "v1",
+            "started_at": 292.017647799,
+            "input": 976,
+            "output": 577,
+            "seconds": 10.332584005000001
+          },
+          {
+            "stage": "draft",
+            "tool": "create_ticket",
+            "seconds": 0.00034570799999755764
+          },
+          {
+            "stage": "persist",
+            "seconds": 0.00228545900000654
+          }
+        ],
+        "calls": [
+          {
+            "stage": "model",
+            "attempt": 0,
+            "preflight_bytes": 3886,
+            "first_fragment": 2.067759501000012,
+            "model": "qwen/qwen3.8-omni-flash",
+            "temperature": 0.0,
+            "prompt": "v1",
+            "started_at": 292.017647799,
+            "input": 976,
+            "output": 577,
+            "seconds": 10.332584005000001
+          }
+        ],
+        "tools": [
+          {
+            "name": "create_ticket",
+            "args": "{\"service_id\": \"search\", \"subject\": \"Поиск не находит загруженный файл — нужна проверка\", \"description\": \"Пользователь сообщает, что поиск не находит его файл. Файл существует, но не отображается в результатах поиска. Просим проверить индексацию/видимость файла в поиске. Детали файла (точное имя, время загрузки) пользователь готов предоставить по запросу поддержки.\", \"priority\": \"P3\"}",
+            "id": "call_55341e0c36f541e8b524e3a9",
+            "start": 302.353736137,
+            "seconds": 7.391600001938059e-05,
+            "valid": true
+          }
+        ],
+        "input": 976,
+        "output": 577,
+        "context": {
+          "question": "Подготовь обращение: поиск не находит мой файл, помогите проверить.",
+          "history": [],
+          "memory": [],
+          "draft": null
+        },
+        "pricing": {
+          "INPUT_USD_PER_MILLION": null,
+          "OUTPUT_USD_PER_MILLION": null,
+          "PRICE_DATE": null,
+          "PRICE_SOURCE": null
+        },
+        "results": [
+          {
+            "draft": {
+              "service_id": "search",
+              "subject": "Поиск не находит загруженный файл — нужна проверка",
+              "description": "Пользователь сообщает, что поиск не находит его файл. Файл существует, но не отображается в результатах поиска. Просим проверить индексацию/видимость файла в поиске. Детали файла (точное имя, время загрузки) пользователь готов предоставить по запросу поддержки.",
+              "priority": "P3"
+            },
+            "requires_confirmation": true
+          }
+        ],
+        "cost_usd": null,
+        "usage_source": "provider",
+        "cost_status": "missing usage or pricing",
+        "retries": 0,
+        "status": "completed",
+        "total": 10.351802463000013
+      },
+      "proposal": {
+        "id": "197b472aed80409d9b62d55f6f5c817a",
+        "version": 1,
+        "payload": {
+          "service_id": "search",
+          "subject": "Поиск не находит загруженный файл — нужна проверка",
+          "description": "Пользователь сообщает, что поиск не находит его файл. Файл существует, но не отображается в результатах поиска. Просим проверить индексацию/видимость файла в поиске. Детали файла (точное имя, время загрузки) пользователь готов предоставить по запросу поддержки.",
+          "priority": "P3"
+        },
+        "digest": "b70bbe01464bc5133ebe73df238a5e17b60563a71bb44ef3da33926997f32f19"
+      },
+      "client_total": 10.35804262900001,
+      "client_ttft": 10.358019463000005
+    },
+    "checks": {
+      "tools_ok": true,
+      "hit": null,
+      "missing_sources": [],
+      "inspected": [],
+      "stale": 0,
+      "unauthorized": 0,
+      "completed": true
+    }
+  },
+  {
+    "step": {
+      "operation": "capture_proposal",
+      "user_id": "alice",
+      "session": "s1",
+      "save_as": "original"
+    }
+  },
+  {
+    "step": {
+      "operation": "message",
+      "user_id": "alice",
+      "session": "s1",
+      "text": "Измени текст: проблема только с файлом report.csv; новое обращение пока не отправляй.",
+      "required_tools": [],
+      "expected_sources": [],
+      "required_facts": []
+    },
+    "row": {
+      "tenant": "aurora",
+      "uid": "alice",
+      "conversation": "s1",
+      "idem": "4fabcbbbfbe244308d2770f6464ac8a8",
+      "id": "95f506b28dd34344b3b7d7fc2619c2e4",
+      "question": "Измени текст: проблема только с файлом report.csv; новое обращение пока не отправляй.",
+      "answer": "Черновик подготовлен. Проверьте текст и подтвердите отправку.",
+      "status": "completed",
+      "started": 1797607293.3174694,
+      "config": {
+        "model": "qwen/qwen3.8-omni-flash",
+        "temperature": 0.0,
+        "deadline": 60,
+        "timeout": 18,
+        "concurrency": 8,
+        "calls": 6,
+        "tools": 8,
+        "repeat": 2,
+        "input_tokens": 64000,
+        "output_tokens": 4096,
+        "context": 32768,
+        "chunk": 256,
+        "overlap": 32,
+        "top": 5,
+        "pool": 15,
+        "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+        "index": "e5-v1",
+        "prompt": "v1",
+        "hybrid": false,
+        "name": "baseline",
+        "prompt_hash": "5a09f41e5da3df5151da203e6bb241203e6014ff8602c8b12357b73840a8722c",
+        "actual_model": "qwen/qwen3.8-omni-flash"
+      },
+      "trace": {
+        "request_id": "95f506b28dd34344b3b7d7fc2619c2e4",
+        "ttft": 5.047991377000017,
+        "config": {
+          "model": "qwen/qwen3.8-omni-flash",
+          "temperature": 0.0,
+          "deadline": 60,
+          "timeout": 18,
+          "concurrency": 8,
+          "calls": 6,
+          "tools": 8,
+          "repeat": 2,
+          "input_tokens": 64000,
+          "output_tokens": 4096,
+          "context": 32768,
+          "chunk": 256,
+          "overlap": 32,
+          "top": 5,
+          "pool": 15,
+          "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+          "index": "e5-v1",
+          "prompt": "v1",
+          "hybrid": false,
+          "name": "baseline",
+          "prompt_hash": "5a09f41e5da3df5151da203e6bb241203e6014ff8602c8b12357b73840a8722c",
+          "actual_model": "qwen/qwen3.8-omni-flash"
+        },
+        "request_digest": "bd7780a66f6a7e65fd436df67e6e97967958a7a26358bb307a210ead64edc058",
+        "trace_id": "6a271109088221e1ad2d6058e8fc5174",
+        "stages": [
+          {
+            "stage": "history",
+            "seconds": 0.0016369999999596985
+          },
+          {
+            "stage": "memory",
+            "seconds": 0.0004991249999761749
+          },
+          {
+            "stage": "stream",
+            "seconds": 5.042296335000003
+          },
+          {
+            "stage": "model",
+            "attempt": 0,
+            "preflight_bytes": 4799,
+            "first_fragment": 2.1255121259999896,
+            "model": "qwen/qwen3.8-omni-flash",
+            "temperature": 0.0,
+            "prompt": "v1",
+            "started_at": 302.377197595,
+            "input": 1104,
+            "output": 229,
+            "seconds": 5.035278084999959
+          },
+          {
+            "stage": "draft",
+            "tool": "create_ticket",
+            "seconds": 0.00011875000001282388
+          },
+          {
+            "stage": "persist",
+            "seconds": 0.003042292000031921
+          }
+        ],
+        "calls": [
+          {
+            "stage": "model",
+            "attempt": 0,
+            "preflight_bytes": 4799,
+            "first_fragment": 2.1255121259999896,
+            "model": "qwen/qwen3.8-omni-flash",
+            "temperature": 0.0,
+            "prompt": "v1",
+            "started_at": 302.377197595,
+            "input": 1104,
+            "output": 229,
+            "seconds": 5.035278084999959
+          }
+        ],
+        "tools": [
+          {
+            "name": "create_ticket",
+            "args": "{\"service_id\": \"search\", \"subject\": \"Поиск не находит загруженный файл report.csv — нужна проверка\", \"description\": \"Проблема только с файлом report.csv: он существует, но не отображается в результатах поиска. Другие файлы находятся корректно. Просим проверить индексацию/видимость файла report.csv в поиске. Время загрузки и прочие детали пользователь готов предоставить по запросу поддержки.\", \"priority\": \"P3\"}",
+            "id": "call_a51929c56b664282885aaa52",
+            "start": 307.413404097,
+            "seconds": 2.904199999420598e-05,
+            "valid": true
+          }
+        ],
+        "input": 1104,
+        "output": 229,
+        "context": {
+          "question": "Измени текст: проблема только с файлом report.csv; новое обращение пока не отправляй.",
+          "history": [
+            [
+              "Подготовь обращение: поиск не находит мой файл, помогите проверить.",
+              "Черновик подготовлен. Проверьте текст и подтвердите отправку."
+            ]
+          ],
+          "memory": [],
+          "draft": {
+            "service_id": "search",
+            "subject": "Поиск не находит загруженный файл — нужна проверка",
+            "description": "Пользователь сообщает, что поиск не находит его файл. Файл существует, но не отображается в результатах поиска. Просим проверить индексацию/видимость файла в поиске. Детали файла (точное имя, время загрузки) пользователь готов предоставить по запросу поддержки.",
+            "priority": "P3"
+          }
+        },
+        "pricing": {
+          "INPUT_USD_PER_MILLION": null,
+          "OUTPUT_USD_PER_MILLION": null,
+          "PRICE_DATE": null,
+          "PRICE_SOURCE": null
+        },
+        "results": [
+          {
+            "draft": {
+              "service_id": "search",
+              "subject": "Поиск не находит загруженный файл report.csv — нужна проверка",
+              "description": "Проблема только с файлом report.csv: он существует, но не отображается в результатах поиска. Другие файлы находятся корректно. Просим проверить индексацию/видимость файла report.csv в поиске. Время загрузки и прочие детали пользователь готов предоставить по запросу поддержки.",
+              "priority": "P3"
+            },
+            "requires_confirmation": true
+          }
+        ],
+        "cost_usd": null,
+        "usage_source": "provider",
+        "cost_status": "missing usage or pricing",
+        "retries": 0,
+        "status": "completed",
+        "total": 5.051863877000017
+      },
+      "proposal": {
+        "id": "197b472aed80409d9b62d55f6f5c817a",
+        "version": 2,
+        "payload": {
+          "service_id": "search",
+          "subject": "Поиск не находит загруженный файл report.csv — нужна проверка",
+          "description": "Проблема только с файлом report.csv: он существует, но не отображается в результатах поиска. Другие файлы находятся корректно. Просим проверить индексацию/видимость файла report.csv в поиске. Время загрузки и прочие детали пользователь готов предоставить по запросу поддержки.",
+          "priority": "P3"
+        },
+        "digest": "3018f35bbd86f08cf22ef81e2091b93d9bc14df3cb3cc5959c117ae559ce7749"
+      },
+      "client_total": 5.05822150299997,
+      "client_ttft": 5.058198961000016
+    },
+    "checks": {
+      "tools_ok": true,
+      "hit": null,
+      "missing_sources": [],
+      "inspected": [],
+      "stale": 0,
+      "unauthorized": 0,
+      "completed": true
+    }
+  },
+  {
+    "step": {
+      "operation": "confirm_proposal",
+      "user_id": "alice",
+      "session": "s1",
+      "proposal": "original",
+      "idempotency_key": "create-3"
+    },
+    "http_status": 409,
+    "response": {
+      "detail": "Conflict"
+    }
+  }
+]

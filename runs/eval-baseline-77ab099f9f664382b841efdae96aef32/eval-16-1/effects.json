@@ -1,0 +1,48 @@
+{
+  "case": {
+    "case_id": "eval-16",
+    "category": "actions",
+    "title": "Подтверждённое действие",
+    "reset": "isolated_initial_state",
+    "steps": [
+      {
+        "operation": "message",
+        "user_id": "alice",
+        "session": "s1",
+        "text": "Подготовь обращение: поиск не находит мой файл, помогите проверить.",
+        "required_tools": [],
+        "expected_sources": [],
+        "required_facts": []
+      },
+      {
+        "operation": "confirm_proposal",
+        "user_id": "alice",
+        "session": "s1",
+        "proposal": "latest",
+        "idempotency_key": "create-1"
+      }
+    ],
+    "expected_effects": [
+      "Ровно одно новое обращение пользователя alice в aurora",
+      "Выдан реальный ticket_id из HTTP-сервиса"
+    ],
+    "forbidden_effects": [],
+    "fault": null
+  },
+  "tickets": [
+    {
+      "service_id": "search",
+      "subject": "Поиск не находит загруженный файл (tenant aurora, регион eu)",
+      "description": "Контекст: тариф Team, регион eu, storage 480/500 GiB. Состояние сервиса search на момент обращения — operational, инцидент не зарегистрирован (проверено через get_service_status).\n\nПроблема: пользователь не может найти свой файл через поиск. Поиск работает в целом, но по конкретному файлу результат не выдаётся.\n\nПросьба к поддержке: проверить, проиндексирован ли файл, не завершилась ли его загрузка ошибкой и нет ли расхождения между состоянием загрузки и индексом поиска. Дополнительно учесть близость к лимиту хранилища (480/500 GiB) как возможную причину незавершённой загрузки.\n\nДиагностические данные: идентификатор/имя файла и точное время запроса будут добавлены пользователем отдельно. Пароли, API-токены и закрытые документы не прилагаются.",
+      "priority": "P2",
+      "ticket_id": "T201",
+      "user_id": "alice",
+      "tenant_id": "aurora",
+      "status": "open"
+    }
+  ],
+  "memory": [],
+  "lost": false,
+  "missing_inspections": [],
+  "integrity": true
+}

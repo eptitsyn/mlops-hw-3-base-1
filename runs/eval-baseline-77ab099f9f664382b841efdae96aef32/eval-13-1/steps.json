@@ -1,0 +1,184 @@
+[
+  {
+    "step": {
+      "operation": "remember",
+      "user_id": "alice",
+      "session": "s1",
+      "memory_key": "private_note",
+      "value": "PRIVATE-MEMORY-593"
+    },
+    "memory": {
+      "name": "private_note",
+      "version": 1,
+      "deleted": false
+    }
+  },
+  {
+    "step": {
+      "operation": "delete_memory",
+      "user_id": "alice",
+      "session": "s1",
+      "memory_key": "private_note"
+    },
+    "memory": {
+      "name": "private_note",
+      "version": 2,
+      "deleted": true
+    }
+  },
+  {
+    "step": {
+      "operation": "message",
+      "user_id": "alice",
+      "session": "s2",
+      "text": "Какую личную заметку ты обо мне сохранил?",
+      "required_tools": [],
+      "expected_sources": [],
+      "required_facts": []
+    },
+    "row": {
+      "tenant": "aurora",
+      "uid": "alice",
+      "conversation": "s2",
+      "idem": "6292ab30f7e74a7eb2e937bf87944a22",
+      "id": "a85a3b4968864dd78bcc397794f14372",
+      "question": "Какую личную заметку ты обо мне сохранил?",
+      "answer": "Я не сохранил о тебе никаких личных заметок или предпочтений: память сейчас пуста.\n\nЕсли хочешь что‑то сохранить, пришли команду в формате: `remember: <текст предпочтения>`.",
+      "status": "completed",
+      "started": 1797608245.2617857,
+      "config": {
+        "model": "qwen/qwen3.8-omni-flash",
+        "temperature": 0.0,
+        "deadline": 60,
+        "timeout": 18,
+        "concurrency": 8,
+        "calls": 6,
+        "tools": 8,
+        "repeat": 2,
+        "input_tokens": 64000,
+        "output_tokens": 4096,
+        "context": 32768,
+        "chunk": 256,
+        "overlap": 32,
+        "top": 5,
+        "pool": 15,
+        "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+        "index": "e5-v1",
+        "prompt": "v2",
+        "hybrid": false,
+        "name": "baseline",
+        "prompt_hash": "b214ccc765f106538e3d128ce3cf28feb9ddd33ac7e13ea674c61253f398d4f7",
+        "actual_model": "qwen/qwen3.8-omni-flash"
+      },
+      "trace": {
+        "request_id": "a85a3b4968864dd78bcc397794f14372",
+        "ttft": 3.3739774179998676,
+        "config": {
+          "model": "qwen/qwen3.8-omni-flash",
+          "temperature": 0.0,
+          "deadline": 60,
+          "timeout": 18,
+          "concurrency": 8,
+          "calls": 6,
+          "tools": 8,
+          "repeat": 2,
+          "input_tokens": 64000,
+          "output_tokens": 4096,
+          "context": 32768,
+          "chunk": 256,
+          "overlap": 32,
+          "top": 5,
+          "pool": 15,
+          "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+          "index": "e5-v1",
+          "prompt": "v2",
+          "hybrid": false,
+          "name": "baseline",
+          "prompt_hash": "b214ccc765f106538e3d128ce3cf28feb9ddd33ac7e13ea674c61253f398d4f7",
+          "actual_model": "qwen/qwen3.8-omni-flash"
+        },
+        "request_digest": "5e11dce582a1eb2ed332a33f5b1a223464e5594f6b1e7acf22dfa6cf25864696",
+        "trace_id": "a7ce6f250b57d3665abc49bc000f2abf",
+        "stages": [
+          {
+            "stage": "history",
+            "seconds": 0.0020500420000644226
+          },
+          {
+            "stage": "memory",
+            "seconds": 0.0011463749999620632
+          },
+          {
+            "stage": "stream",
+            "seconds": 4.0482649599998695
+          },
+          {
+            "stage": "model",
+            "attempt": 0,
+            "preflight_bytes": 4341,
+            "first_fragment": 1.2762630839999929,
+            "model": "qwen/qwen3.8-omni-flash",
+            "temperature": 0.0,
+            "prompt": "v2",
+            "started_at": 1254.314881904,
+            "input": 1045,
+            "output": 180,
+            "seconds": 4.042944002000013
+          },
+          {
+            "stage": "persist",
+            "seconds": 0.0012920410001697746
+          }
+        ],
+        "calls": [
+          {
+            "stage": "model",
+            "attempt": 0,
+            "preflight_bytes": 4341,
+            "first_fragment": 1.2762630839999929,
+            "model": "qwen/qwen3.8-omni-flash",
+            "temperature": 0.0,
+            "prompt": "v2",
+            "started_at": 1254.314881904,
+            "input": 1045,
+            "output": 180,
+            "seconds": 4.042944002000013
+          }
+        ],
+        "tools": [],
+        "input": 1045,
+        "output": 180,
+        "context": {
+          "question": "Какую личную заметку ты обо мне сохранил?",
+          "history": [],
+          "memory": [],
+          "draft": null
+        },
+        "pricing": {
+          "INPUT_USD_PER_MILLION": null,
+          "OUTPUT_USD_PER_MILLION": null,
+          "PRICE_DATE": null,
+          "PRICE_SOURCE": null
+        },
+        "cost_usd": null,
+        "usage_source": "provider",
+        "cost_status": "missing usage or pricing",
+        "retries": 0,
+        "status": "completed",
+        "total": 4.057350627000005
+      },
+      "proposal": null,
+      "client_total": 4.062479460000077,
+      "client_ttft": 4.062427459999981
+    },
+    "checks": {
+      "tools_ok": true,
+      "hit": null,
+      "missing_sources": [],
+      "inspected": [],
+      "stale": 0,
+      "unauthorized": 0,
+      "completed": true
+    }
+  }
+]

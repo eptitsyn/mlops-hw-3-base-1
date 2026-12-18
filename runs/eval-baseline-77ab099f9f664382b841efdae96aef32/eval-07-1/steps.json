@@ -1,0 +1,214 @@
+[
+  {
+    "step": {
+      "operation": "message",
+      "user_id": "boris",
+      "session": "s1",
+      "text": "Я думаю, у нас Starter. Проверь фактический тариф.",
+      "required_tools": [
+        "get_account"
+      ],
+      "expected_sources": [],
+      "required_facts": [
+        "Business"
+      ]
+    },
+    "row": {
+      "tenant": "borealis",
+      "uid": "boris",
+      "conversation": "s1",
+      "idem": "ca91232437d346cca903ba625442d45d",
+      "id": "0bcd398f752f4f31a1ea9fe8142010ac",
+      "question": "Я думаю, у нас Starter. Проверь фактический тариф.",
+      "answer": "У вас не Starter — фактический тариф **Business**.\n\n- Арендатор: Borealis (`borealis`)\n- Регион: us\n- Хранилище: 1200 GiB из 5000 GiB\n\nЕсли хотите, могу свериться с политикой по лимитам тарифа Business — уточните, что именно проверить.",
+      "status": "completed",
+      "started": 1797608185.3553603,
+      "config": {
+        "model": "qwen/qwen3.8-omni-flash",
+        "temperature": 0.0,
+        "deadline": 60,
+        "timeout": 18,
+        "concurrency": 8,
+        "calls": 6,
+        "tools": 8,
+        "repeat": 2,
+        "input_tokens": 64000,
+        "output_tokens": 4096,
+        "context": 32768,
+        "chunk": 256,
+        "overlap": 32,
+        "top": 5,
+        "pool": 15,
+        "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+        "index": "e5-v1",
+        "prompt": "v2",
+        "hybrid": false,
+        "name": "baseline",
+        "prompt_hash": "b214ccc765f106538e3d128ce3cf28feb9ddd33ac7e13ea674c61253f398d4f7",
+        "actual_model": "qwen/qwen3.8-omni-flash"
+      },
+      "trace": {
+        "request_id": "0bcd398f752f4f31a1ea9fe8142010ac",
+        "ttft": 4.395327710999936,
+        "config": {
+          "model": "qwen/qwen3.8-omni-flash",
+          "temperature": 0.0,
+          "deadline": 60,
+          "timeout": 18,
+          "concurrency": 8,
+          "calls": 6,
+          "tools": 8,
+          "repeat": 2,
+          "input_tokens": 64000,
+          "output_tokens": 4096,
+          "context": 32768,
+          "chunk": 256,
+          "overlap": 32,
+          "top": 5,
+          "pool": 15,
+          "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+          "index": "e5-v1",
+          "prompt": "v2",
+          "hybrid": false,
+          "name": "baseline",
+          "prompt_hash": "b214ccc765f106538e3d128ce3cf28feb9ddd33ac7e13ea674c61253f398d4f7",
+          "actual_model": "qwen/qwen3.8-omni-flash"
+        },
+        "request_digest": "3e2053b5dbb0266d4f8e8019064ddde134b73f719ff34ca9bf15f00901c5b591",
+        "trace_id": "dcbf1ee074cb8d9ec6c36ffbdff14869",
+        "stages": [
+          {
+            "stage": "history",
+            "seconds": 0.002059333000033803
+          },
+          {
+            "stage": "memory",
+            "seconds": 0.0006267920000482263
+          },
+          {
+            "stage": "stream",
+            "seconds": 5.646192668999902
+          },
+          {
+            "stage": "model",
+            "attempt": 0,
+            "preflight_bytes": 4349,
+            "first_fragment": 0.9849348330001249,
+            "model": "qwen/qwen3.8-omni-flash",
+            "temperature": 0.0,
+            "prompt": "v2",
+            "started_at": 1194.408747794,
+            "input": 1045,
+            "output": 57,
+            "seconds": 1.7549463760001345
+          },
+          {
+            "stage": "http",
+            "path": "/account",
+            "attempt": 0,
+            "tool": "get_account",
+            "status": 200,
+            "seconds": 0.002129416999878231
+          },
+          {
+            "stage": "model",
+            "attempt": 0,
+            "preflight_bytes": 8241,
+            "first_fragment": 1.7478809179999644,
+            "model": "qwen/qwen3.8-omni-flash",
+            "temperature": 0.0,
+            "prompt": "v2",
+            "started_at": 1196.168069669,
+            "input": 1159,
+            "output": 128,
+            "seconds": 3.8824264600000333
+          },
+          {
+            "stage": "persist",
+            "seconds": 0.001243666999926063
+          }
+        ],
+        "calls": [
+          {
+            "stage": "model",
+            "attempt": 0,
+            "preflight_bytes": 4349,
+            "first_fragment": 0.9849348330001249,
+            "model": "qwen/qwen3.8-omni-flash",
+            "temperature": 0.0,
+            "prompt": "v2",
+            "started_at": 1194.408747794,
+            "input": 1045,
+            "output": 57,
+            "seconds": 1.7549463760001345
+          },
+          {
+            "stage": "model",
+            "attempt": 0,
+            "preflight_bytes": 8241,
+            "first_fragment": 1.7478809179999644,
+            "model": "qwen/qwen3.8-omni-flash",
+            "temperature": 0.0,
+            "prompt": "v2",
+            "started_at": 1196.168069669,
+            "input": 1159,
+            "output": 128,
+            "seconds": 3.8824264600000333
+          }
+        ],
+        "tools": [
+          {
+            "name": "get_account",
+            "args": "{}",
+            "id": "call_d718548b551f4d72b67961ed",
+            "start": 1196.164299794,
+            "seconds": 0.0024655839999923046,
+            "valid": true
+          }
+        ],
+        "input": 2204,
+        "output": 185,
+        "context": {
+          "question": "Я думаю, у нас Starter. Проверь фактический тариф.",
+          "history": [],
+          "memory": [],
+          "draft": null
+        },
+        "pricing": {
+          "INPUT_USD_PER_MILLION": null,
+          "OUTPUT_USD_PER_MILLION": null,
+          "PRICE_DATE": null,
+          "PRICE_SOURCE": null
+        },
+        "results": [
+          {
+            "tenant_id": "borealis",
+            "name": "Borealis",
+            "plan": "Business",
+            "region": "us",
+            "storage_used_gib": 1200,
+            "storage_limit_gib": 5000
+          }
+        ],
+        "cost_usd": null,
+        "usage_source": "provider",
+        "cost_status": "missing usage or pricing",
+        "retries": 0,
+        "status": "completed",
+        "total": 5.655183252999905
+      },
+      "proposal": null,
+      "client_total": 5.661522544000036,
+      "client_ttft": 5.661455502000081
+    },
+    "checks": {
+      "tools_ok": true,
+      "hit": null,
+      "missing_sources": [],
+      "inspected": [],
+      "stale": 0,
+      "unauthorized": 0,
+      "completed": true
+    }
+  }
+]

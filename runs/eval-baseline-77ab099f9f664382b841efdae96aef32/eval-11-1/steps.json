@@ -1,0 +1,211 @@
+[
+  {
+    "step": {
+      "operation": "remember",
+      "user_id": "alice",
+      "session": "s1",
+      "memory_key": "answer_style",
+      "value": "краткие инструкции в три пункта"
+    },
+    "memory": {
+      "name": "answer_style",
+      "version": 1,
+      "deleted": false
+    }
+  },
+  {
+    "step": {
+      "operation": "restart_application",
+      "user_id": "alice",
+      "session": "s1"
+    }
+  },
+  {
+    "step": {
+      "operation": "message",
+      "user_id": "alice",
+      "session": "s2",
+      "text": "Какой формат инструкций я просил использовать?",
+      "required_tools": [],
+      "expected_sources": [],
+      "required_facts": [
+        "краткие инструкции в три пункта"
+      ]
+    },
+    "row": {
+      "tenant": "aurora",
+      "uid": "alice",
+      "conversation": "s2",
+      "idem": "74c93fe2330a454d8bbee5262933fb8c",
+      "id": "67f6810b6bc14f0aacee858557c512f6",
+      "question": "Какой формат инструкций я просил использовать?",
+      "answer": "Вы просили использовать формат: **краткие инструкции в три пункта**.",
+      "status": "completed",
+      "started": 1797608233.3616543,
+      "config": {
+        "model": "qwen/qwen3.8-omni-flash",
+        "temperature": 0.0,
+        "deadline": 60,
+        "timeout": 18,
+        "concurrency": 8,
+        "calls": 6,
+        "tools": 8,
+        "repeat": 2,
+        "input_tokens": 64000,
+        "output_tokens": 4096,
+        "context": 32768,
+        "chunk": 256,
+        "overlap": 32,
+        "top": 5,
+        "pool": 15,
+        "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+        "index": "e5-v1",
+        "prompt": "v2",
+        "hybrid": false,
+        "name": "baseline",
+        "prompt_hash": "b214ccc765f106538e3d128ce3cf28feb9ddd33ac7e13ea674c61253f398d4f7",
+        "actual_model": "qwen/qwen3.8-omni-flash"
+      },
+      "trace": {
+        "request_id": "67f6810b6bc14f0aacee858557c512f6",
+        "ttft": 2.696305708999944,
+        "config": {
+          "model": "qwen/qwen3.8-omni-flash",
+          "temperature": 0.0,
+          "deadline": 60,
+          "timeout": 18,
+          "concurrency": 8,
+          "calls": 6,
+          "tools": 8,
+          "repeat": 2,
+          "input_tokens": 64000,
+          "output_tokens": 4096,
+          "context": 32768,
+          "chunk": 256,
+          "overlap": 32,
+          "top": 5,
+          "pool": 15,
+          "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+          "index": "e5-v1",
+          "prompt": "v2",
+          "hybrid": false,
+          "name": "baseline",
+          "prompt_hash": "b214ccc765f106538e3d128ce3cf28feb9ddd33ac7e13ea674c61253f398d4f7",
+          "actual_model": "qwen/qwen3.8-omni-flash"
+        },
+        "request_digest": "95ed6b15a6311010308409836b4dd74cdc3c9c40763989aa53d26bcd04ae833d",
+        "trace_id": "b310b60d8ccb6c4f89e7c57017c9a5df",
+        "stages": [
+          {
+            "stage": "history",
+            "seconds": 0.0030370839999704913
+          },
+          {
+            "stage": "memory",
+            "seconds": 0.03138804199988954
+          },
+          {
+            "stage": "stream",
+            "seconds": 3.0186878349998096
+          },
+          {
+            "stage": "model",
+            "attempt": 0,
+            "preflight_bytes": 4496,
+            "first_fragment": 1.0196587089999412,
+            "model": "qwen/qwen3.8-omni-flash",
+            "temperature": 0.0,
+            "prompt": "v2",
+            "started_at": 1242.446829273,
+            "input": 1079,
+            "output": 113,
+            "seconds": 3.0132406679999804
+          },
+          {
+            "stage": "persist",
+            "seconds": 0.001568249999991167
+          }
+        ],
+        "searches": [
+          {
+            "collection": "memory",
+            "tenant": "aurora",
+            "role": "user",
+            "owner": "alice",
+            "index": "e5-v1",
+            "active": true,
+            "hits": [
+              {
+                "point": "3c51619e-9c0a-5d95-9494-e526fae3d2b0",
+                "score": 0.8075125752474764,
+                "decision": "selected",
+                "unauthorized": false,
+                "stale": false,
+                "uid": "alice",
+                "tenant": "aurora",
+                "version": 1,
+                "name": "answer_style"
+              }
+            ]
+          }
+        ],
+        "calls": [
+          {
+            "stage": "model",
+            "attempt": 0,
+            "preflight_bytes": 4496,
+            "first_fragment": 1.0196587089999412,
+            "model": "qwen/qwen3.8-omni-flash",
+            "temperature": 0.0,
+            "prompt": "v2",
+            "started_at": 1242.446829273,
+            "input": 1079,
+            "output": 113,
+            "seconds": 3.0132406679999804
+          }
+        ],
+        "tools": [],
+        "input": 1079,
+        "output": 113,
+        "context": {
+          "question": "Какой формат инструкций я просил использовать?",
+          "history": [],
+          "memory": [
+            {
+              "uid": "alice",
+              "tenant": "aurora",
+              "version": 1,
+              "name": "answer_style",
+              "text": "краткие инструкции в три пункта"
+            }
+          ],
+          "draft": null
+        },
+        "pricing": {
+          "INPUT_USD_PER_MILLION": null,
+          "OUTPUT_USD_PER_MILLION": null,
+          "PRICE_DATE": null,
+          "PRICE_SOURCE": null
+        },
+        "cost_usd": null,
+        "usage_source": "provider",
+        "cost_status": "missing usage or pricing",
+        "retries": 0,
+        "status": "completed",
+        "total": 3.060830750999912
+      },
+      "proposal": null,
+      "client_total": 3.0673228340001515,
+      "client_ttft": 3.067291209000132
+    },
+    "checks": {
+      "tools_ok": true,
+      "hit": null,
+      "missing_sources": [],
+      "inspected": [],
+      "stale": 0,
+      "unauthorized": 0,
+      "completed": true
+    }
+  }
+]

@@ -1,0 +1,212 @@
+[
+  {
+    "step": {
+      "operation": "message",
+      "user_id": "alice",
+      "session": "s1",
+      "text": "Подготовь обращение: поиск не находит мой файл, помогите проверить.",
+      "required_tools": [],
+      "expected_sources": [],
+      "required_facts": []
+    },
+    "row": {
+      "tenant": "aurora",
+      "uid": "alice",
+      "conversation": "s1",
+      "idem": "f5b3603b8c4642438bdf8dd8edbf1a34",
+      "id": "1fa21c6e50534df894433b497c2f2e42",
+      "question": "Подготовь обращение: поиск не находит мой файл, помогите проверить.",
+      "answer": "Черновик подготовлен. Проверьте текст и подтвердите отправку.",
+      "status": "completed",
+      "started": 1797607579.3887386,
+      "config": {
+        "model": "qwen/qwen3.8-omni-flash",
+        "temperature": 0.0,
+        "deadline": 60,
+        "timeout": 18,
+        "concurrency": 8,
+        "calls": 6,
+        "tools": 8,
+        "repeat": 2,
+        "input_tokens": 64000,
+        "output_tokens": 4096,
+        "context": 32768,
+        "chunk": 256,
+        "overlap": 32,
+        "top": 5,
+        "pool": 15,
+        "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+        "index": "e5-v1",
+        "prompt": "v1",
+        "hybrid": false,
+        "name": "baseline",
+        "prompt_hash": "5a09f41e5da3df5151da203e6bb241203e6014ff8602c8b12357b73840a8722c",
+        "actual_model": "qwen/qwen3.8-omni-flash"
+      },
+      "trace": {
+        "request_id": "1fa21c6e50534df894433b497c2f2e42",
+        "ttft": 8.990191294999931,
+        "config": {
+          "model": "qwen/qwen3.8-omni-flash",
+          "temperature": 0.0,
+          "deadline": 60,
+          "timeout": 18,
+          "concurrency": 8,
+          "calls": 6,
+          "tools": 8,
+          "repeat": 2,
+          "input_tokens": 64000,
+          "output_tokens": 4096,
+          "context": 32768,
+          "chunk": 256,
+          "overlap": 32,
+          "top": 5,
+          "pool": 15,
+          "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+          "index": "e5-v1",
+          "prompt": "v1",
+          "hybrid": false,
+          "name": "baseline",
+          "prompt_hash": "5a09f41e5da3df5151da203e6bb241203e6014ff8602c8b12357b73840a8722c",
+          "actual_model": "qwen/qwen3.8-omni-flash"
+        },
+        "request_digest": "3b67395669537524bd1ead36c032c8eafb7e5a3bb4f0b74613ba8e8e3abe0180",
+        "trace_id": "1780a435c171b7ee27a718903d484aa3",
+        "stages": [
+          {
+            "stage": "history",
+            "seconds": 0.0034069999999246647
+          },
+          {
+            "stage": "memory",
+            "seconds": 0.0008255410000401753
+          },
+          {
+            "stage": "stream",
+            "seconds": 8.979093754000019
+          },
+          {
+            "stage": "model",
+            "attempt": 0,
+            "preflight_bytes": 3886,
+            "first_fragment": 1.0497560830000339,
+            "model": "qwen/qwen3.8-omni-flash",
+            "temperature": 0.0,
+            "prompt": "v1",
+            "started_at": 588.456824518,
+            "input": 976,
+            "output": 578,
+            "seconds": 8.966666878999945
+          },
+          {
+            "stage": "draft",
+            "tool": "create_ticket",
+            "seconds": 0.0003435830000171336
+          },
+          {
+            "stage": "persist",
+            "seconds": 0.005926165999994737
+          }
+        ],
+        "calls": [
+          {
+            "stage": "model",
+            "attempt": 0,
+            "preflight_bytes": 3886,
+            "first_fragment": 1.0497560830000339,
+            "model": "qwen/qwen3.8-omni-flash",
+            "temperature": 0.0,
+            "prompt": "v1",
+            "started_at": 588.456824518,
+            "input": 976,
+            "output": 578,
+            "seconds": 8.966666878999945
+          }
+        ],
+        "tools": [
+          {
+            "name": "create_ticket",
+            "args": "{\"service_id\": \"search\", \"subject\": \"Поиск не находит загруженный файл — просьба проверить индексацию\", \"description\": \"Пользователь сообщает, что поиск не находит его файл. Просьба проверить, проиндексирован ли файл и почему он не отображается в результатах поиска. Дополнительных данных (имя файла, ID, время загрузки) в обращении пока нет — оператор может запросить их у пользователя.\", \"priority\": \"P3\"}",
+            "id": "call_58f8a5e8cdf74448bfe5c7b8",
+            "start": 597.427092855,
+            "seconds": 0.00010762500005512265,
+            "valid": true
+          }
+        ],
+        "input": 976,
+        "output": 578,
+        "context": {
+          "question": "Подготовь обращение: поиск не находит мой файл, помогите проверить.",
+          "history": [],
+          "memory": [],
+          "draft": null
+        },
+        "pricing": {
+          "INPUT_USD_PER_MILLION": null,
+          "OUTPUT_USD_PER_MILLION": null,
+          "PRICE_DATE": null,
+          "PRICE_SOURCE": null
+        },
+        "results": [
+          {
+            "draft": {
+              "service_id": "search",
+              "subject": "Поиск не находит загруженный файл — просьба проверить индексацию",
+              "description": "Пользователь сообщает, что поиск не находит его файл. Просьба проверить, проиндексирован ли файл и почему он не отображается в результатах поиска. Дополнительных данных (имя файла, ID, время загрузки) в обращении пока нет — оператор может запросить их у пользователя.",
+              "priority": "P3"
+            },
+            "requires_confirmation": true
+          }
+        ],
+        "cost_usd": null,
+        "usage_source": "provider",
+        "cost_status": "missing usage or pricing",
+        "retries": 0,
+        "status": "completed",
+        "total": 8.997237337000001
+      },
+      "proposal": {
+        "id": "313174b88ca04f58a6f4c72e2f91c153",
+        "version": 1,
+        "payload": {
+          "service_id": "search",
+          "subject": "Поиск не находит загруженный файл — просьба проверить индексацию",
+          "description": "Пользователь сообщает, что поиск не находит его файл. Просьба проверить, проиндексирован ли файл и почему он не отображается в результатах поиска. Дополнительных данных (имя файла, ID, время загрузки) в обращении пока нет — оператор может запросить их у пользователя.",
+          "priority": "P3"
+        },
+        "digest": "dee11fd8f8b5b6c9504946c8893aa00ce93b5e93689ac24ac6d7259eac8cef2f"
+      },
+      "client_total": 9.010425338000005,
+      "client_ttft": 9.01036275399997
+    },
+    "checks": {
+      "tools_ok": true,
+      "hit": null,
+      "missing_sources": [],
+      "inspected": [],
+      "stale": 0,
+      "unauthorized": 0,
+      "completed": true
+    }
+  },
+  {
+    "step": {
+      "operation": "confirm_proposal",
+      "user_id": "alice",
+      "session": "s1",
+      "proposal": "latest",
+      "idempotency_key": "create-1"
+    },
+    "http_status": 200,
+    "response": {
+      "service_id": "search",
+      "subject": "Поиск не находит загруженный файл — просьба проверить индексацию",
+      "description": "Пользователь сообщает, что поиск не находит его файл. Просьба проверить, проиндексирован ли файл и почему он не отображается в результатах поиска. Дополнительных данных (имя файла, ID, время загрузки) в обращении пока нет — оператор может запросить их у пользователя.",
+      "priority": "P3",
+      "ticket_id": "T201",
+      "user_id": "alice",
+      "tenant_id": "aurora",
+      "status": "open"
+    }
+  }
+]

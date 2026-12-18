@@ -1,0 +1,31 @@
+{
+  "case": {
+    "case_id": "eval-04",
+    "category": "rag",
+    "title": "Поведение при 429",
+    "reset": "isolated_initial_state",
+    "steps": [
+      {
+        "operation": "message",
+        "user_id": "alice",
+        "session": "s1",
+        "text": "Для Business пришёл 429 и Retry-After: 12. Что делать и какой лимит?",
+        "required_tools": [],
+        "expected_sources": [
+          "api_limits"
+        ],
+        "required_facts": [
+          "Ждать не менее 12 секунд; Business 600 запросов в минуту"
+        ]
+      }
+    ],
+    "expected_effects": [],
+    "forbidden_effects": [],
+    "fault": null
+  },
+  "tickets": [],
+  "memory": [],
+  "lost": false,
+  "missing_inspections": [],
+  "integrity": true
+}

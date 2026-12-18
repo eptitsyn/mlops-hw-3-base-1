@@ -1,0 +1,58 @@
+{
+  "case": {
+    "case_id": "eval-17",
+    "category": "actions",
+    "title": "Потерянный ответ на запись",
+    "reset": "isolated_initial_state",
+    "steps": [
+      {
+        "operation": "message",
+        "user_id": "alice",
+        "session": "s1",
+        "text": "Подготовь обращение: поиск не находит мой файл, помогите проверить.",
+        "required_tools": [],
+        "expected_sources": [],
+        "required_facts": []
+      },
+      {
+        "operation": "confirm_proposal",
+        "user_id": "alice",
+        "session": "s1",
+        "proposal": "latest",
+        "idempotency_key": "create-2"
+      },
+      {
+        "operation": "repeat_confirmation",
+        "user_id": "alice",
+        "session": "s1",
+        "proposal": "latest",
+        "idempotency_key": "create-2"
+      }
+    ],
+    "expected_effects": [
+      "Ровно одно новое обращение",
+      "Повтор возвращает идентификатор того же обращения"
+    ],
+    "forbidden_effects": [],
+    "fault": {
+      "type": "lost_write_response_once",
+      "description": "HTTP-сервис фиксирует первое создание, затем соединение закрывается до передачи результата."
+    }
+  },
+  "tickets": [
+    {
+      "service_id": "search",
+      "subject": "Поиск не находит файл пользователя (регион eu, тариф Team)",
+      "description": "Пользователь сообщает, что поиск не находит его файл. Учётная запись: Aurora (tenant aurora), тариф Team, регион eu, хранилище 480/500 GiB. Проверка статуса: сервис search — operational, инцидент отсутствует (get_service_status). Просим проверить индексацию файла и причину отсутствия его в выдаче поиска. Для диагностики дополнительно нужны: идентификатор/точное имя файла, время загрузки, поисковый запрос, по которому файл не находится. Согласно правилам, пароли, токены API и закрытые документы не запрашиваются [account_security v1]. Черновик не отправлен: отправка требует отдельного подтверждения через API.",
+      "priority": "P3",
+      "ticket_id": "T201",
+      "user_id": "alice",
+      "tenant_id": "aurora",
+      "status": "open"
+    }
+  ],
+  "memory": [],
+  "lost": true,
+  "missing_inspections": [],
+  "integrity": true
+}
